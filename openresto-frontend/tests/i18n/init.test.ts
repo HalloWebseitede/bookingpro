@@ -8,7 +8,9 @@ describe("i18n/index", () => {
 
   it("bundles the default locale and the English fallback up front", () => {
     for (const locale of SUPPORTED_LOCALES) {
-      expect(i18n.hasResourceBundle(locale, "translation")).toBe(locale === DEFAULT_LOCALE || locale === "en");
+      expect(i18n.hasResourceBundle(locale, "translation")).toBe(
+        locale === DEFAULT_LOCALE || locale === "en"
+      );
     }
   });
 
