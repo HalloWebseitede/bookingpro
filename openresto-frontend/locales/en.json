@@ -1592,7 +1592,7 @@
       "brandIdentity": {
         "title": "Brand Identity",
         "blockedEmptyName": "Not saved: the app name can't be empty.",
-        "blockedInvalidColor": "Not saved: waiting for a full hex colour, like #0f766e.",
+        "blockedInvalidColor": "Not saved: waiting for a full hex colour, like #1d4ed8.",
         "appNameLabel": "App Name",
         "appNamePlaceholder": "BookingPro",
         "charCount": "{{count}}/{{max}}",
@@ -1601,7 +1601,7 @@
         "subtitleHint": "Tagline shown under the app name. Leave blank for the default text.",
         "primaryColorLabel": "Primary Color",
         "primaryColorOptionLabel": "Primary color {{color}}",
-        "hexPlaceholder": "#0f766e",
+        "hexPlaceholder": "#1d4ed8",
         "faviconLabel": "Favicon Icon",
         "faviconDeselectHint": "{{label}} · tap to deselect"
       },

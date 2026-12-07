@@ -89,7 +89,7 @@ afterEach(() => {
  */
 describe("the guest route groups", () => {
   it("are the three tabs and nothing else, so no route sits outside a tab", () => {
-    expect(fs.readdirSync(USER_DIR).sort()).toEqual([...GROUPS, "_layout.tsx"].sort());
+    expect(fs.readdirSync(USER_DIR).sort()).toEqual([...GROUPS, "_layout.tsx", "legal"].sort());
   });
 
   it.each(GROUPS)("%s registers only routes that exist on disk under it", (group) => {

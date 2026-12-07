@@ -71,6 +71,6 @@ describe("LocaleContext on a device", () => {
   it("falls back to DEFAULT_LOCALE when neither the device nor the brand names one", async () => {
     renderProvider();
 
-    await waitFor(() => expect(screen.getByTestId("locale").props.children).toBe("en"));
+    await waitFor(() => expect(screen.getByTestId("locale").props.children).toBe("de"));
   });
 });

@@ -1592,7 +1592,7 @@
       "brandIdentity": {
         "title": "Huisstijl",
         "blockedEmptyName": "Niet opgeslagen: de appnaam mag niet leeg zijn.",
-        "blockedInvalidColor": "Niet opgeslagen: voer een volledige hexadecimale kleurcode in, zoals #0f766e.",
+        "blockedInvalidColor": "Niet opgeslagen: voer een volledige hexadecimale kleurcode in, zoals #1d4ed8.",
         "appNameLabel": "Appnaam",
         "appNamePlaceholder": "BookingPro",
         "charCount": "{{count}}/{{max}}",
@@ -1601,7 +1601,7 @@
         "subtitleHint": "Tekst onder de appnaam. Laat leeg voor de standaardtekst.",
         "primaryColorLabel": "Primaire kleur",
         "primaryColorOptionLabel": "Primaire kleur {{color}}",
-        "hexPlaceholder": "#0f766e",
+        "hexPlaceholder": "#1d4ed8",
         "faviconLabel": "Favicon",
         "faviconDeselectHint": "{{label}} · tik om selectie op te heffen"
       },
