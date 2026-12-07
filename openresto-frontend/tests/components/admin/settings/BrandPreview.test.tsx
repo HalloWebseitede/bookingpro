@@ -17,7 +17,7 @@ jest.mock("@expo/vector-icons", () => ({
 
 let mockBrandData: Record<string, unknown> = {
   primaryColor: "#0a7ea4",
-  appName: "Open Resto",
+  appName: "BookingPro",
 };
 
 jest.mock("@/context/BrandContext", () => ({
@@ -61,7 +61,7 @@ describe("BrandPreview", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro" };
   });
 
   afterEach(() => {
@@ -72,7 +72,7 @@ describe("BrandPreview", () => {
     renderWithDraft();
     expect(screen.getByTestId("brand-preview-frame")).toBeTruthy();
     // Once in the tab, once as the hero title.
-    expect(screen.getAllByText("Open Resto").length).toBeGreaterThan(1);
+    expect(screen.getAllByText("BookingPro").length).toBeGreaterThan(1);
   });
 
   it("falls back to the home page's default subtitle when none is set", () => {
@@ -146,7 +146,7 @@ describe("BrandPreview", () => {
   it("falls back to a generated copyright line", () => {
     renderWithDraft();
     const year = new Date().getFullYear();
-    expect(screen.getByText(`© ${year} Open Resto. All rights reserved.`)).toBeTruthy();
+    expect(screen.getByText(`© ${year} BookingPro. All rights reserved.`)).toBeTruthy();
   });
 
   it("shows published copyright text and social links in the footer", () => {

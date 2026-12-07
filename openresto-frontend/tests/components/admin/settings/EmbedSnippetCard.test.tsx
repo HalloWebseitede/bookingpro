@@ -12,7 +12,7 @@ import type { Brand } from "@/types";
 jest.mock("@/api/restaurants", () => ({ fetchRestaurants: jest.fn() }));
 jest.mock("@/utils/embedProbe", () => ({ probeEmbed: jest.fn() }));
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ appName: "Open Resto", primaryColor: "#0a7ea4" }) as Brand,
+  useBrand: () => ({ appName: "BookingPro", primaryColor: "#0a7ea4" }) as Brand,
 }));
 jest.mock("@/hooks/use-persisted-state", () => ({
   usePersistedState: (_key: string, defaultValue: unknown) => {

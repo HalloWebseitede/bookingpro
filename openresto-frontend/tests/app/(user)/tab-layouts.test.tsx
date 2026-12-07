@@ -21,7 +21,7 @@ jest.mock("react-native-safe-area-context", () => {
 });
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ appName: "Open Resto", primaryColor: "#0a7ea4" }),
+  useBrand: () => ({ appName: "BookingPro", primaryColor: "#0a7ea4" }),
 }));
 
 jest.mock("@/api/restaurants", () => ({ fetchSocialLinks: jest.fn().mockResolvedValue([]) }));
@@ -111,7 +111,7 @@ describe("the Home tab", () => {
     expect(optionsFor("index")).toMatchObject({
       headerShown: false,
       gestureEnabled: false,
-      title: "Open Resto",
+      title: "BookingPro",
     });
   });
 

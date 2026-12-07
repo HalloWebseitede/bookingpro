@@ -6,7 +6,7 @@ jest.mock("@expo/vector-icons", () => ({
   Ionicons: () => null,
 }));
 
-const mockUseBrand = jest.fn(() => ({ primaryColor: "#0a7ea4", appName: "Open Resto" }));
+const mockUseBrand = jest.fn(() => ({ primaryColor: "#0a7ea4", appName: "BookingPro" }));
 jest.mock("@/context/BrandContext", () => ({
   useBrand: () => mockUseBrand(),
 }));
@@ -64,9 +64,9 @@ describe("ExtendBookingActions", () => {
   });
 
   it("falls back to COLORS.primary when brand primaryColor is empty", () => {
-    mockUseBrand.mockReturnValueOnce({ primaryColor: "", appName: "Open Resto" });
+    mockUseBrand.mockReturnValueOnce({ primaryColor: "", appName: "BookingPro" });
     render(<ExtendBookingActions {...baseProps} />);
     expect(screen.getByText("+30 min")).toBeTruthy();
-    mockUseBrand.mockReturnValue({ primaryColor: "#0a7ea4", appName: "Open Resto" });
+    mockUseBrand.mockReturnValue({ primaryColor: "#0a7ea4", appName: "BookingPro" });
   });
 });

@@ -36,7 +36,7 @@ import { BrandProvider } from "@/context/BrandContext";
 global.fetch = jest.fn(() =>
   Promise.resolve({
     ok: true,
-    json: () => Promise.resolve({ appName: "Open Resto", primaryColor: "#0a7ea4" }),
+    json: () => Promise.resolve({ appName: "BookingPro", primaryColor: "#0a7ea4" }),
   })
 ) as jest.Mock;
 

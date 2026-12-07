@@ -8,7 +8,7 @@
 # To pin a specific release version instead of latest:
 #   OPENRESTO_VERSION=1.0.0 docker compose -f docker-compose.release.yml up -d
 #
-# Backup: see https://docs.openres.to/self-hosting/backup-restore/
+# Backup: see https://hallo-webseite.de/bookingpro/dokumentation/self-hosting/backup-restore/
 # This file uses pre-built images from GHCR — no local build required.
 
 volumes:
@@ -17,7 +17,7 @@ volumes:
 
 services:
   backend:
-    image: ghcr.io/karanshukla/openresto-backend:${OPENRESTO_VERSION:-latest}
+    image: ghcr.io/HalloWebseitede/bookingpro-backend:${OPENRESTO_VERSION:-latest}
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - PORT=8080
@@ -34,7 +34,7 @@ services:
       - Vapid__PublicKey=${VAPID_PUBLIC_KEY:-}
       - Vapid__PrivateKey=${VAPID_PRIVATE_KEY:-}
       - Vapid__Subject=${VAPID_SUBJECT:-}
-      # Optional guest booking reminders — see https://docs.openres.to/guides/native-app/
+      # Optional guest booking reminders — see https://hallo-webseite.de/bookingpro/dokumentation/guides/native-app/
       - GuestPush__ReminderLeadHours=${GUEST_PUSH_REMINDER_LEAD_HOURS:-24,2}
       - GuestPush__ExpoAccessToken=${EXPO_ACCESS_TOKEN:-}
       # Optional wallet passes — mount the certificate files under ./wallet and name them here
@@ -71,7 +71,7 @@ services:
       - db_data:/data
       - media_data:/app/wwwroot/media
       # Wallet signing material (Apple .p12 + WWDR .cer, Google service-account JSON) —
-      # optional; see https://docs.openres.to/guides/native-app/
+      # optional; see https://hallo-webseite.de/bookingpro/dokumentation/guides/native-app/
       - ./wallet:/wallet:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
@@ -82,7 +82,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: ghcr.io/karanshukla/openresto-frontend:${OPENRESTO_VERSION:-latest}
+    image: ghcr.io/HalloWebseitede/bookingpro-frontend:${OPENRESTO_VERSION:-latest}
     environment:
       - EXPO_PUBLIC_API_URL=/api
     healthcheck:
@@ -93,7 +93,7 @@ services:
     restart: unless-stopped
 
   reverse-proxy:
-    image: ghcr.io/karanshukla/openresto-nginx:${OPENRESTO_VERSION:-latest}
+    image: ghcr.io/HalloWebseitede/bookingpro-nginx:${OPENRESTO_VERSION:-latest}
     ports:
       # Expose on port 80 by default. Put a TLS-terminating reverse proxy (Nginx
       # Proxy Manager, Traefik, Caddy, Cloudflare Tunnel) in front for HTTPS.
@@ -107,7 +107,7 @@ services:
     volumes:
       - media_data:/usr/share/nginx/html/media:ro
       # Universal Links / App Links verification files for a native guest app you publish
-      # yourself (see https://docs.openres.to/guides/native-app/). Leave the directory empty if you have no app.
+      # yourself (see https://hallo-webseite.de/bookingpro/dokumentation/guides/native-app/). Leave the directory empty if you have no app.
       - ./well-known:/usr/share/nginx/html/.well-known:ro
     depends_on:
       backend:

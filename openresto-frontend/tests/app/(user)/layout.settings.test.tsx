@@ -32,12 +32,12 @@ jest.mock("expo-router", () => {
 });
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ appName: "Open Resto", primaryColor: "#0a7ea4" }),
+  useBrand: () => ({ appName: "BookingPro", primaryColor: "#0a7ea4" }),
 }));
 
 jest.mock("@/hooks/use-app-theme", () => ({
   useAppTheme: () => ({
-    brand: { appName: "Open Resto", primaryColor: "#0a7ea4" },
+    brand: { appName: "BookingPro", primaryColor: "#0a7ea4" },
     colors: { muted: "#666", input: "#f5f5f5", card: "#fff", border: "#ccc", surfaceAlt: "#eee" },
     primaryColor: "#0a7ea4",
     isDark: false,

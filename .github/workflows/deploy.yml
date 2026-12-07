@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ENVIRONMENT: "Demo - Main"
-      ENVIRONMENT_URL: "https://openres.to"
+      ENVIRONMENT_URL: "https://hallo-webseite.de"
 
     steps:
       - name: Create GitHub deployment record

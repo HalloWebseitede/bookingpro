@@ -20,7 +20,7 @@ beforeEach(() => setActiveLocale("en"));
 afterEach(() => setActiveLocale(undefined));
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "Open Resto" }),
+  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "BookingPro" }),
 }));
 
 jest.mock("@/hooks/use-persisted-state", () => ({

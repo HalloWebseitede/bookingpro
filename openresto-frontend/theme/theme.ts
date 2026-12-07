@@ -7,9 +7,9 @@
  */
 export const theme = {
   colors: {
-    primary: "#c2562b",
-    primaryDark: "#a94822",
-    primaryLight: "#d46a3f",
+    primary: "#1d4ed8",
+    primaryDark: "#1e40af",
+    primaryLight: "#3b82f6",
 
     success: "#16a34a",
     error: "#dc2626",

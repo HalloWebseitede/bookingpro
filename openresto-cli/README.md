@@ -1,12 +1,12 @@
 # openresto-cli
 
-A command-line client for the OpenResto admin API, authenticated with an [admin API key](https://github.com/karanshukla/openresto/blob/main/OpenRestoApi/Controllers/ApiKeysController.cs) instead of a browser session.
+A command-line client for the OpenResto admin API, authenticated with an [admin API key](https://github.com/HalloWebseitede/bookingpro/blob/main/OpenRestoApi/Controllers/ApiKeysController.cs) instead of a browser session.
 
-[OpenResto](https://github.com/karanshukla/openresto) is a self-hosted restaurant booking system: guests browse locations, hold tables in real time, and book, while staff manage reservations, tables, sections, and branding from an admin dashboard. This CLI calls the same admin API from a terminal. If you do not have a server running yet, start at the [main repository](https://github.com/karanshukla/openresto#readme).
+[OpenResto](https://github.com/HalloWebseitede/bookingpro) is a self-hosted restaurant booking system: guests browse locations, hold tables in real time, and book, while staff manage reservations, tables, sections, and branding from an admin dashboard. This CLI calls the same admin API from a terminal. If you do not have a server running yet, start at the [main repository](https://github.com/HalloWebseitede/bookingpro#readme).
 
 `openresto-cli` is versioned alongside the main OpenResto project on every release. Install the version that matches your server.
 
-The API does not require this client: the same API key works in plain HTTP requests from scripts or custom backends. See the [HTTP API guide](https://docs.openres.to/api/authentication/) for direct HTTP usage.
+The API does not require this client: the same API key works in plain HTTP requests from scripts or custom backends. See the [HTTP API guide](https://hallo-webseite.de/bookingpro/dokumentation/api/authentication/) for direct HTTP usage.
 
 ## Install
 
@@ -25,7 +25,7 @@ Requires Node 24+. A global install provides the `openresto` command and stores 
 docker run --rm \
   -e OPENRESTO_URL=https://booking.example.com \
   -e OPENRESTO_API_KEY=orst_1_your-secret \
-  ghcr.io/karanshukla/openresto-cli:<tag> bookings list
+  ghcr.io/HalloWebseitede/bookingpro-cli:<tag> bookings list
 ```
 
 Use `latest` for the newest release, or pin a specific tag (such as `1.9.0`) to match your server. Use this option when Docker is available and Node 24 is not.
@@ -34,9 +34,9 @@ Environment variables are the simplest option for one-off containers because con
 
 ```bash
 docker run --rm -it -v openresto-cli-config:/home/node/.config/openresto \
-  ghcr.io/karanshukla/openresto-cli:<tag> auth login
+  ghcr.io/HalloWebseitede/bookingpro-cli:<tag> auth login
 docker run --rm -v openresto-cli-config:/home/node/.config/openresto \
-  ghcr.io/karanshukla/openresto-cli:<tag> bookings list
+  ghcr.io/HalloWebseitede/bookingpro-cli:<tag> bookings list
 ```
 
 `auth login` requires `-it` so the hidden-input prompt has an interactive terminal; later commands do not.
@@ -46,7 +46,7 @@ docker run --rm -v openresto-cli-config:/home/node/.config/openresto \
 Requires Node 24+.
 
 ```bash
-git clone https://github.com/karanshukla/openresto.git
+git clone https://github.com/HalloWebseitede/bookingpro.git
 cd openresto/openresto-cli
 npm install
 npm run build
@@ -72,7 +72,7 @@ node dist/index.js --help
    Saved profile "default" for https://booking.example.com.
    ```
 
-   **The key is never accepted as a command-line argument** (for the same reason [`scripts/demo_data.py`](https://github.com/karanshukla/openresto/blob/main/scripts/demo_data.py) refuses passwords on `argv`): arguments are visible to other local processes via `ps`. `auth login` either prompts with hidden input or reads the key from stdin when piped:
+   **The key is never accepted as a command-line argument** (for the same reason [`scripts/demo_data.py`](https://github.com/HalloWebseitede/bookingpro/blob/main/scripts/demo_data.py) refuses passwords on `argv`): arguments are visible to other local processes via `ps`. `auth login` either prompts with hidden input or reads the key from stdin when piped:
 
    ```bash
    printf '%s' "$OPENRESTO_KEY" | openresto auth login --url https://booking.example.com
@@ -260,7 +260,7 @@ Create keys with the narrowest scopes required (for example, give a reporting sc
 
 ## Development
 
-Run these commands inside a clone of the [OpenResto repository](https://github.com/karanshukla/openresto), not against the published npm package:
+Run these commands inside a clone of the [OpenResto repository](https://github.com/HalloWebseitede/bookingpro), not against the published npm package:
 
 ```bash
 npm run typecheck   # tsc --noEmit
@@ -272,7 +272,7 @@ npm run build       # compile TypeScript to dist/
 
 `src/generated/api.d.ts` is generated from the backend's OpenAPI document (`openresto-cli/openapi/v1.json`) with [`openapi-typescript`](https://openapi-ts.dev/). It provides request and response types for the hand-written fetch transport (`src/transport.ts`). Generated operation names do not dictate the CLI's command layout; the command tree is designed by hand and mapped to the underlying endpoints.
 
-Both files are committed, and CI's `OpenAPI Drift` job ([`.github/workflows/ci.yml`](https://github.com/karanshukla/openresto/blob/main/.github/workflows/ci.yml)) fails if either is out of date. To regenerate them after an API change:
+Both files are committed, and CI's `OpenAPI Drift` job ([`.github/workflows/ci.yml`](https://github.com/HalloWebseitede/bookingpro/blob/main/.github/workflows/ci.yml)) fails if either is out of date. To regenerate them after an API change:
 
 ```bash
 # from the repo root
@@ -281,4 +281,4 @@ dotnet build
 (cd openresto-cli && npm run generate:types)
 ```
 
-See [`tools/OpenApiExport/Program.cs`](https://github.com/karanshukla/openresto/blob/main/tools/OpenApiExport/Program.cs) for why the OpenAPI document is emitted by booting the API in-process with `WebApplicationFactory` rather than through MSBuild build-time generation.
+See [`tools/OpenApiExport/Program.cs`](https://github.com/HalloWebseitede/bookingpro/blob/main/tools/OpenApiExport/Program.cs) for why the OpenAPI document is emitted by booting the API in-process with `WebApplicationFactory` rather than through MSBuild build-time generation.

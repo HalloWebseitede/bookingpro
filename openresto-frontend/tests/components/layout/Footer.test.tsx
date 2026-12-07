@@ -63,7 +63,7 @@ describe("Footer", () => {
   it("renders a default copyright when none is configured", () => {
     render(<Footer />);
     const year = new Date().getFullYear();
-    expect(screen.getByText(`© ${year} Test App. All rights reserved.`)).toBeTruthy();
+    expect(screen.getByText(`© ${year} Test App. Alle Rechte vorbehalten.`)).toBeTruthy();
   });
 
   it("renders a custom copyright when configured", () => {
@@ -80,9 +80,9 @@ describe("Footer", () => {
     expect(screen.getByText("Admin")).toBeTruthy();
   });
 
-  it("renders no privacy policy link when the brand configures none", () => {
+  it("links the built-in privacy page when the brand configures none", () => {
     render(<Footer />);
-    expect(screen.queryByLabelText("Privacy policy")).toBeNull();
+    expect(screen.getByLabelText("Datenschutzerklärung")).toBeTruthy();
   });
 
   it("renders a privacy policy link when the brand configures one, and opens it externally", () => {
@@ -96,7 +96,7 @@ describe("Footer", () => {
     });
     render(<Footer />);
 
-    fireEvent.press(screen.getByLabelText("Privacy policy"));
+    fireEvent.press(screen.getByLabelText("Datenschutzerklärung"));
 
     expect(openExternal).toHaveBeenCalledWith("https://example.com/privacy");
   });

@@ -3,7 +3,7 @@ import starlight from "@astrojs/starlight";
 import starlightOpenAPI, { openAPISidebarGroups } from "starlight-openapi";
 
 export default defineConfig({
-  site: "https://docs.openres.to",
+  site: "https://hallo-webseite.de/bookingpro/dokumentation",
   integrations: [
     starlight({
       title: "OpenResto Docs",
@@ -16,11 +16,11 @@ export default defineConfig({
         Footer: "./src/components/Footer.astro",
       },
       social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/karanshukla/openresto" },
+        { icon: "github", label: "GitHub", href: "https://github.com/HalloWebseitede/bookingpro" },
         { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/openresto.app/" },
         { icon: "threads", label: "Threads", href: "https://www.threads.com/@openresto.app" },
       ],
-      editLink: { baseUrl: "https://github.com/karanshukla/openresto/edit/main/docs-site/" },
+      editLink: { baseUrl: "https://github.com/HalloWebseitede/bookingpro/edit/main/docs-site/" },
       // One dark theme in both modes: commands sit on the landing page's ink terminal.
       expressiveCode: {
         themes: ["github-dark-default"],

@@ -9,13 +9,13 @@ The backend applies database migrations automatically on startup, so upgrading c
 
 ## Steps
 
-1. **Review the changelog:** Read [CHANGELOG.md](https://github.com/karanshukla/openresto/blob/main/CHANGELOG.md) for every release between your current version and the target version. Check your running version with `docker compose images`.
+1. **Review the changelog:** Read [CHANGELOG.md](https://github.com/HalloWebseitede/bookingpro/blob/main/CHANGELOG.md) for every release between your current version and the target version. Check your running version with `docker compose images`.
 2. **Back up your data:** Take a backup of the database and media volumes before upgrading (see [Backup and restore](/self-hosting/backup-restore/)).
 3. **Update `docker-compose.yml`:** Release compose files pin exact image tags, so download the new release's compose file to move forward (it also includes any new optional environment variables):
 
    ```bash
    cp docker-compose.yml docker-compose.yml.bak
-   curl -fsSLO https://github.com/karanshukla/openresto/releases/latest/download/docker-compose.yml
+   curl -fsSLO https://github.com/HalloWebseitede/bookingpro/releases/latest/download/docker-compose.yml
    ```
 
    To upgrade to a specific tag, replace `latest/download` with `download/v2.4.0` (using your target tag).
@@ -47,6 +47,6 @@ If a database migration fails, the backend exits rather than running in a partia
 2. Restore the previous compose file: `mv docker-compose.yml.bak docker-compose.yml`.
 3. Restart the stack: `docker compose up -d`.
 
-Then [open an issue](https://github.com/karanshukla/openresto/issues) with the backend logs.
+Then [open an issue](https://github.com/HalloWebseitede/bookingpro/issues) with the backend logs.
 
 Always restore your backup when downgrading: an older OpenResto version may not be compatible with a database schema migrated by a newer release.

@@ -23,7 +23,7 @@ let mockBrandData: {
   copyrightText?: string;
 } = {
   primaryColor: "#0a7ea4",
-  appName: "Open Resto",
+  appName: "BookingPro",
 };
 
 jest.mock("@/context/BrandContext", () => ({
@@ -67,7 +67,7 @@ const mockLinks = [
 describe("FooterSettingsCard", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro" };
     (adminApi.adminGetSocialLinks as jest.Mock).mockResolvedValue([]);
   });
 
@@ -102,7 +102,7 @@ describe("FooterSettingsCard", () => {
     });
     render(<FooterSettingsCard {...baseProps} />);
     fireEvent.changeText(
-      screen.getByPlaceholderText(`© ${new Date().getFullYear()} Open Resto. All rights reserved.`),
+      screen.getByPlaceholderText(`© ${new Date().getFullYear()} BookingPro. All rights reserved.`),
       "© 2026 My Resto"
     );
     await waitFor(
@@ -126,7 +126,7 @@ describe("FooterSettingsCard", () => {
     (adminApi.saveBrandSettings as jest.Mock).mockResolvedValue(null);
     render(<FooterSettingsCard {...baseProps} />);
     fireEvent.changeText(
-      screen.getByPlaceholderText(`© ${new Date().getFullYear()} Open Resto. All rights reserved.`),
+      screen.getByPlaceholderText(`© ${new Date().getFullYear()} BookingPro. All rights reserved.`),
       "© 2026"
     );
     await waitFor(() => expect(screen.getByText("Couldn't reach the server.")).toBeTruthy(), {
@@ -138,7 +138,7 @@ describe("FooterSettingsCard", () => {
     const { rerender } = render(<FooterSettingsCard {...baseProps} />);
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       copyrightText: "© 2020 Old Co.",
     };
     await act(async () => {
@@ -348,7 +348,7 @@ describe("FooterSettingsCard", () => {
     render(<FooterSettingsCard {...baseProps} />);
     const longText = "a".repeat(205);
     fireEvent.changeText(
-      screen.getByPlaceholderText(`© ${new Date().getFullYear()} Open Resto. All rights reserved.`),
+      screen.getByPlaceholderText(`© ${new Date().getFullYear()} BookingPro. All rights reserved.`),
       longText
     );
     await waitFor(() => expect(screen.getByText("205/200")).toBeTruthy());
@@ -363,7 +363,7 @@ describe("FooterSettingsCard", () => {
     );
     render(<FooterSettingsCard {...baseProps} />);
     fireEvent.changeText(
-      screen.getByPlaceholderText(`© ${new Date().getFullYear()} Open Resto. All rights reserved.`),
+      screen.getByPlaceholderText(`© ${new Date().getFullYear()} BookingPro. All rights reserved.`),
       "© 2026 In Flight"
     );
     await waitFor(() => expect(screen.getByText("Saving…")).toBeTruthy(), { timeout: 2000 });

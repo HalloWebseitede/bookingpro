@@ -230,8 +230,8 @@ describe("fetchBrand", () => {
         }) as unknown as Response
     );
     await expect(fetchBrand("https://b.example", fetchImpl)).resolves.toEqual({
-      appName: "Open Resto",
-      primaryColor: "#c2562b",
+      appName: "BookingPro",
+      primaryColor: "#1d4ed8",
       hasIcon: false,
     });
     expect(fetchImpl).toHaveBeenCalledWith("https://b.example/api/brand");

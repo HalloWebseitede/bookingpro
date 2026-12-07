@@ -447,7 +447,7 @@ describe("HomeScreen", () => {
       ok: true,
       json: () =>
         Promise.resolve({
-          appName: "Open Resto",
+          appName: "BookingPro",
           primaryColor: "#0a7ea4",
           highlightsHeading: "Why visit us",
           highlightsSubheading: "Hand-picked favourites",

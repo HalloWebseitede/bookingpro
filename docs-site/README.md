@@ -1,6 +1,6 @@
 # OpenResto docs
 
-Source for [docs.openres.to](https://docs.openres.to), built with [Starlight](https://starlight.astro.build).
+Source for [hallo-webseite.de/bookingpro/dokumentation](https://hallo-webseite.de/bookingpro/dokumentation), built with [Starlight](https://starlight.astro.build).
 
 ```bash
 npm install
@@ -12,7 +12,7 @@ Pages are Markdown files in `src/content/docs/`. The API reference under `/api/r
 
 ## Look and feel
 
-The theme matches the landing page at [get.openres.to](https://get.openres.to): warm ink and paper greys, terracotta accent (`#C2562B`), Inter typography, and the utensils brand mark.
+The theme matches the landing page at [get.hallo-webseite.de](https://get.hallo-webseite.de): warm ink and paper greys, terracotta accent (`#C2562B`), Inter typography, and the utensils brand mark.
 
 - `src/styles/theme.css` maps the palette onto Starlight's `--sl-color-*` tokens for dark mode (Starlight's default, on `:root`) and light mode (`:root[data-theme="light"]`).
 - `src/components/` overrides three Starlight components: `SiteTitle` (brand mark plus "OpenResto Docs"), `SocialIcons` (adds Home and the Live demo button), and `Footer` (adds the landing page brand row).
@@ -23,7 +23,7 @@ If the landing page colours change, update the tokens at the top of `theme.css` 
 
 ## Deploying (Cloudflare Workers static assets)
 
-`wrangler.jsonc` serves `dist/` as a Cloudflare Workers static-assets site with `docs.openres.to` as its custom domain, so nothing runs on the VPS. Create it under **Workers & Pages → Create → Import a repository** with these settings:
+`wrangler.jsonc` serves `dist/` as a Cloudflare Workers static-assets site with `hallo-webseite.de/bookingpro/dokumentation` as its custom domain, so nothing runs on the VPS. Create it under **Workers & Pages → Create → Import a repository** with these settings:
 
 | Setting         | Value                                                     |
 | --------------- | --------------------------------------------------------- |

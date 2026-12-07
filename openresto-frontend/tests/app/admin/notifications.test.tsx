@@ -31,7 +31,7 @@ jest.mock("@expo/vector-icons", () => ({
 }));
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ appName: "Open Resto", primaryColor: "#0a7ea4" }),
+  useBrand: () => ({ appName: "BookingPro", primaryColor: "#0a7ea4" }),
 }));
 
 jest.mock("@/hooks/use-color-scheme", () => ({

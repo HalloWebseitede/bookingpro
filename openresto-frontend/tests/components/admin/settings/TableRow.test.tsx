@@ -19,7 +19,7 @@ jest.mock("@/utils/colors", () => ({
 }));
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: jest.fn(() => ({ primaryColor: "#0a7ea4", appName: "Open Resto" })),
+  useBrand: jest.fn(() => ({ primaryColor: "#0a7ea4", appName: "BookingPro" })),
 }));
 
 jest.mock("@/hooks/use-color-scheme", () => ({
@@ -220,7 +220,7 @@ describe("TableRow", () => {
   });
 
   it("falls back to the default primary color when the brand has none", () => {
-    (useBrand as jest.Mock).mockReturnValueOnce({ primaryColor: "", appName: "Open Resto" });
+    (useBrand as jest.Mock).mockReturnValueOnce({ primaryColor: "", appName: "BookingPro" });
     render(<TableRow {...baseProps} />);
     act(() => {
       fireEvent.press(screen.getByTestId("table-edit-btn-5"));

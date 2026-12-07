@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Open Resto",
-    "slug": "openresto-frontend",
+    "name": "BookingPro",
+    "slug": "bookingpro-frontend",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
-    "scheme": "openrestofrontend",
+    "scheme": "bookingprofrontend",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#c2562b",
+        "backgroundColor": "#0f766e",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -21,10 +21,10 @@
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png",
-      "name": "Open Resto",
+      "name": "BookingPro",
       "shortName": "OpenResto",
       "description": "Restaurant table booking system",
-      "themeColor": "#c2562b",
+      "themeColor": "#0f766e",
       "backgroundColor": "#16130f"
     },
     "plugins": [
@@ -35,7 +35,7 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#c2562b",
+          "backgroundColor": "#0f766e",
           "dark": {
             "backgroundColor": "#16130f"
           }

@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-This page documents how OpenResto's booking features work along with the API fields, error codes, CLI commands, and settings behind them. See the [changelog](https://github.com/karanshukla/openresto/blob/main/CHANGELOG.md) for release history, the [API guide](/api/authentication/) for calling the API, and the [native app guide](/guides/native-app/) for mobile builds, reminders, and Wallet passes.
+This page documents how OpenResto's booking features work along with the API fields, error codes, CLI commands, and settings behind them. See the [changelog](https://github.com/HalloWebseitede/bookingpro/blob/main/CHANGELOG.md) for release history, the [API guide](/api/authentication/) for calling the API, and the [native app guide](/guides/native-app/) for mobile builds, reminders, and Wallet passes.
 
 When the API rejects a request, the JSON response includes a machine-readable `code` field and a localized error `message`.
 

@@ -74,7 +74,7 @@ BRAND = {
     "FaviconIcon": "pizza",
     "HeaderImageUrl": None,
     "HeaderImageFit": "Cover",
-    "WebsiteUrl": "https://openres.to",
+    "WebsiteUrl": "https://hallo-webseite.de",
     "PhoneNumber": "+1 215 555 0100",
     "EmailAddress": "bookings@paddyspub.example",
     "CopyrightText": "Paddy's Pub Inc. — established 2006, incorporated reluctantly.",
@@ -84,7 +84,7 @@ BRAND = {
     # Native-app settings (#388). A privacy policy is what the store listings need, so the
     # demo has one; MinimumAppVersion stays NULL so the readiness screen shows the
     # "every build accepted" state rather than a version nobody can install.
-    "PrivacyPolicyUrl": "https://openres.to/privacy",
+    "PrivacyPolicyUrl": "https://hallo-webseite.de/privacy",
     "MinimumAppVersion": None,
 }
 

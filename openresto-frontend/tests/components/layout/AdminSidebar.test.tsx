@@ -20,7 +20,7 @@ jest.mock("react-native-safe-area-context", () => ({
 
 const mockBrand: { primaryColor: string; appName: string; faviconIcon?: string } = {
   primaryColor: "#0a7ea4",
-  appName: "Open Resto",
+  appName: "BookingPro",
 };
 
 jest.mock("@/context/BrandContext", () => ({
@@ -58,7 +58,7 @@ describe("AdminSidebar", () => {
         <AdminSidebar />
       </AuthProvider>
     );
-    await waitFor(() => expect(screen.getByText("Open Resto")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("BookingPro")).toBeTruthy());
   });
 
   it("shows location count after data loads", async () => {

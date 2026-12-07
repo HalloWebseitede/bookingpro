@@ -6,7 +6,7 @@
   runsettings/CLI only — it ignores the csproj's coverlet.msbuild <Exclude> — so without this
   file CI counts EF migrations (generated code, ~6 points of coverage) that the csproj
   deliberately strips. Keep the <Exclude> value in sync with the csproj if either changes.
-  See https://github.com/karanshukla/openresto/issues/290.
+  See https://github.com/HalloWebseitede/bookingpro/issues/290.
 -->
 <RunSettings>
   <DataCollectionRunSettings>

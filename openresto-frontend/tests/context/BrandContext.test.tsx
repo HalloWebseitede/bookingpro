@@ -46,8 +46,8 @@ describe("BrandContext", () => {
       </BrandProvider>
     );
 
-    expect(screen.getByTestId("name").props.children).toBe("Open Resto");
-    expect(screen.getByTestId("color").props.children).toBe("#c2562b");
+    expect(screen.getByTestId("name").props.children).toBe("BookingPro");
+    expect(screen.getByTestId("color").props.children).toBe("#1d4ed8");
   });
 
   it("fetches from /api/brand and updates context values", async () => {
@@ -92,8 +92,8 @@ describe("BrandContext", () => {
       expect(mockFetch).toHaveBeenCalledTimes(1);
     });
 
-    expect(screen.getByTestId("name").props.children).toBe("Open Resto");
-    expect(screen.getByTestId("color").props.children).toBe("#c2562b");
+    expect(screen.getByTestId("name").props.children).toBe("BookingPro");
+    expect(screen.getByTestId("color").props.children).toBe("#1d4ed8");
   });
 
   it("keeps defaults when fetch throws", async () => {
@@ -109,8 +109,8 @@ describe("BrandContext", () => {
       expect(mockFetch).toHaveBeenCalledTimes(1);
     });
 
-    expect(screen.getByTestId("name").props.children).toBe("Open Resto");
-    expect(screen.getByTestId("color").props.children).toBe("#c2562b");
+    expect(screen.getByTestId("name").props.children).toBe("BookingPro");
+    expect(screen.getByTestId("color").props.children).toBe("#1d4ed8");
   });
 
   it("falls back to defaults for missing fields in response", async () => {
@@ -133,13 +133,13 @@ describe("BrandContext", () => {
     });
 
     // Empty strings are falsy, so should fall back to defaults
-    expect(screen.getByTestId("name").props.children).toBe("Open Resto");
-    expect(screen.getByTestId("color").props.children).toBe("#c2562b");
+    expect(screen.getByTestId("name").props.children).toBe("BookingPro");
+    expect(screen.getByTestId("color").props.children).toBe("#1d4ed8");
     expect(screen.getByTestId("accent").props.children).toBe("none");
   });
 
   it("sets document title when it matches the default app name", async () => {
-    document.title = "Open Resto";
+    document.title = "BookingPro";
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: async () => ({ appName: "My Resto", primaryColor: "#ff5500" }),
@@ -318,7 +318,7 @@ describe("BrandContext", () => {
 
     it("still resolves a locale when the brand fetch fails", async () => {
       renderWithBrand(Promise.reject(new Error("offline")));
-      await waitFor(() => expect(i18n.loadLanguages).toHaveBeenCalledWith("en"));
+      await waitFor(() => expect(i18n.loadLanguages).toHaveBeenCalledWith("de"));
     });
   });
 

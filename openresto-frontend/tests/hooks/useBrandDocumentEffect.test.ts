@@ -27,7 +27,7 @@ describe("useBrandDocumentEffect", () => {
   });
 
   it("sets document.title when title still equals the default app name", () => {
-    document.title = "Open Resto"; // DEFAULT_BRAND.appName
+    document.title = "BookingPro"; // DEFAULT_BRAND.appName
     renderHook(() => useBrandDocumentEffect(baseBrand));
     expect(document.title).toBe("My Resto");
   });

@@ -42,7 +42,7 @@ jest.mock("react-native-safe-area-context", () => {
 
 jest.mock("@/hooks/use-app-theme", () => ({
   useAppTheme: () => ({
-    brand: { appName: "Open Resto", primaryColor: "#0a7ea4" },
+    brand: { appName: "BookingPro", primaryColor: "#0a7ea4" },
     colors: { muted: "#666", card: "#fff", border: "#ccc", page: "#fafafa", surfaceAlt: "#eee" },
     primaryColor: "#0a7ea4",
     isDark: false,

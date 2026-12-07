@@ -54,7 +54,7 @@ test.describe("Customer navigation", () => {
     await expect(page.getByText("Find my booking")).toBeVisible({ timeout: 15_000 });
 
     // The brand wordmark in the navbar — click it to go home.
-    await page.getByRole("link", { name: "Open Resto" }).first().click();
+    await page.getByRole("link", { name: "BookingPro" }).first().click();
     await page.waitForURL("**/", { timeout: 10_000 });
   });
 

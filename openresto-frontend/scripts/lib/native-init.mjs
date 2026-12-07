@@ -259,7 +259,7 @@ export async function fetchBrand(serverUrl, fetchImpl) {
   }
   const brand = await response.json();
   return {
-    appName: brand.appName || "Open Resto",
+    appName: brand.appName || "BookingPro",
     primaryColor: brand.primaryColor || "#c2562b",
     hasIcon: Boolean(brand.faviconIcon),
   };

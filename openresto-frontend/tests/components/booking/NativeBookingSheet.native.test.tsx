@@ -4,7 +4,7 @@ import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { NativeBookingSheet } from "@/components/booking/NativeBookingSheet.native";
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ appName: "Open Resto", primaryColor: "#0a7ea4" }),
+  useBrand: () => ({ appName: "BookingPro", primaryColor: "#0a7ea4" }),
 }));
 
 const sheetProps = () =>

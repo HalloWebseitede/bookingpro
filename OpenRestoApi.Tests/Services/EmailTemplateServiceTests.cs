@@ -10,11 +10,11 @@ public class EmailTemplateServiceTests
 
     private static readonly BrandSettings _defaultBrand = new()
     {
-        AppName = "Open Resto",
+        AppName = "BookingPro",
         PrimaryColor = "#0a7ea4",
     };
 
-    private const string DefaultWebsiteUrl = "https://openres.to";
+    private const string DefaultWebsiteUrl = "https://hallo-webseite.de";
 
     private static Restaurant MakeRestaurant(string? imageUrl = null, string? address = null) => new()
     {
@@ -66,7 +66,7 @@ public class EmailTemplateServiceTests
 
         string html = _svc.BuildConfirmationEmail(MakeBooking(), restaurant, _defaultBrand, DefaultWebsiteUrl);
 
-        Assert.Contains("https://openres.to/media/restaurant.jpg", html);
+        Assert.Contains("https://hallo-webseite.de/media/restaurant.jpg", html);
     }
 
     [Fact]
@@ -102,7 +102,7 @@ public class EmailTemplateServiceTests
 
         // The lookup URL is /booking-confirmation/{ref}?email={email}; both segments are
         // Uri.EscapeDataString-escaped. Hyphens survive (unreserved); '@' becomes %40.
-        Assert.Contains("https://openres.to/booking-confirmation/REF-XYZ?email=guest%40example.com", html);
+        Assert.Contains("https://hallo-webseite.de/booking-confirmation/REF-XYZ?email=guest%40example.com", html);
     }
 
     [Fact]
@@ -110,10 +110,10 @@ public class EmailTemplateServiceTests
     {
         var restaurant = MakeRestaurant();
 
-        string html = _svc.BuildConfirmationEmail(MakeBooking(), restaurant, _defaultBrand, "https://openres.to/");
+        string html = _svc.BuildConfirmationEmail(MakeBooking(), restaurant, _defaultBrand, "https://hallo-webseite.de/");
 
-        Assert.Contains("https://openres.to/booking-confirmation/", html);
-        Assert.DoesNotContain("openres.to//booking", html);
+        Assert.Contains("https://hallo-webseite.de/booking-confirmation/", html);
+        Assert.DoesNotContain("hallo-webseite.de//booking", html);
     }
 
     // ── Optional blocks ─────────────────────────────────────────────────────────
@@ -279,7 +279,7 @@ public class EmailTemplateServiceTests
 
         string html = _svc.BuildConfirmationEmail(MakeBooking(), restaurant, brand, DefaultWebsiteUrl);
 
-        Assert.Contains("#c2562b", html);
+        Assert.Contains("#1d4ed8", html);
     }
 
     [Fact]
@@ -290,7 +290,7 @@ public class EmailTemplateServiceTests
 
         string html = _svc.BuildConfirmationEmail(MakeBooking(), restaurant, brand, DefaultWebsiteUrl);
 
-        Assert.Contains("Open Resto", html);
+        Assert.Contains("BookingPro", html);
     }
 
 
@@ -313,7 +313,7 @@ public class EmailTemplateServiceTests
         Assert.Contains("T4", html);
         Assert.Contains("Window seat", html);
         Assert.Contains("REF-XYZ", html);
-        Assert.Contains("https://openres.to/admin/bookings?query=REF-XYZ", html);
+        Assert.Contains("https://hallo-webseite.de/admin/bookings?query=REF-XYZ", html);
     }
 
     [Fact]
@@ -354,7 +354,7 @@ public class EmailTemplateServiceTests
     [Fact]
     public void BuildRestaurantAlertEmail_UsesTheBrandIconHeader_WhenAFaviconIsSet()
     {
-        var brand = new BrandSettings { AppName = "Open Resto", PrimaryColor = "#0a7ea4", FaviconIcon = "utensils" };
+        var brand = new BrandSettings { AppName = "BookingPro", PrimaryColor = "#0a7ea4", FaviconIcon = "utensils" };
 
         string html = _svc.BuildRestaurantAlertEmail(MakeBooking(), MakeRestaurant(), brand, DefaultWebsiteUrl, RestaurantAlertKind.Created);
 

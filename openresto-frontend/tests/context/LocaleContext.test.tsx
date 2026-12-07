@@ -58,9 +58,9 @@ describe("LocaleContext", () => {
       </LocaleProvider>
     );
 
-    await waitFor(() => expect(screen.getByTestId("locale").props.children).toBe("en"));
-    expect(i18n.changeLanguage).toHaveBeenCalledWith("en");
-    expect(setActiveLocale).toHaveBeenCalledWith("en");
+    await waitFor(() => expect(screen.getByTestId("locale").props.children).toBe("de"));
+    expect(i18n.changeLanguage).toHaveBeenCalledWith("de");
+    expect(setActiveLocale).toHaveBeenCalledWith("de");
   });
 
   it("resolves brand.defaultLocale when localStorage has no saved pick", async () => {
@@ -142,7 +142,7 @@ describe("LocaleContext", () => {
       </LocaleProvider>
     );
 
-    await waitFor(() => expect(screen.getByTestId("locale").props.children).toBe("en"));
+    await waitFor(() => expect(screen.getByTestId("locale").props.children).toBe("de"));
   });
 
   it("sets document.documentElement.lang and dir from the active locale on web", async () => {
@@ -174,7 +174,7 @@ describe("LocaleContext", () => {
 
   it("useLocale defaults to DEFAULT_LOCALE outside a provider", () => {
     render(<TestConsumer />);
-    expect(screen.getByTestId("locale").props.children).toBe("en");
+    expect(screen.getByTestId("locale").props.children).toBe("de");
   });
 
   it("setLocale updates the context live, persists the pick, and re-applies i18next/formatters", async () => {
@@ -183,7 +183,7 @@ describe("LocaleContext", () => {
         <TestConsumer />
       </LocaleProvider>
     );
-    await waitFor(() => expect(screen.getByTestId("locale").props.children).toBe("en"));
+    await waitFor(() => expect(screen.getByTestId("locale").props.children).toBe("de"));
     jest.clearAllMocks();
 
     fireEvent.press(screen.getByTestId("switch-to-fr"));

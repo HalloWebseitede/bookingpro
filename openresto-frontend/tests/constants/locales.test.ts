@@ -7,11 +7,11 @@ import {
 
 describe("constants/locales", () => {
   it("lists all supported locales", () => {
-    expect(SUPPORTED_LOCALES).toEqual(["en", "fr", "es", "de", "nl"]);
+    expect(SUPPORTED_LOCALES).toEqual(["de", "en", "fr", "es", "nl"]);
   });
 
-  it("defaults to en", () => {
-    expect(DEFAULT_LOCALE).toBe("en");
+  it("defaults to de", () => {
+    expect(DEFAULT_LOCALE).toBe("de");
     expect(SUPPORTED_LOCALES).toContain(DEFAULT_LOCALE);
   });
 

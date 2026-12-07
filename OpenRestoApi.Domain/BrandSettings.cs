@@ -7,8 +7,8 @@ public class BrandSettings
     public int Id { get; set; }
 
     [StringLength(32)]
-    public string AppName { get; set; } = "Open Resto";
-    public string PrimaryColor { get; set; } = "#c2562b";
+    public string AppName { get; set; } = "BookingPro";
+    public string PrimaryColor { get; set; } = "#0f766e";
     public string? AccentColor { get; set; }
 
     public string? HeaderImageUrl { get; set; }

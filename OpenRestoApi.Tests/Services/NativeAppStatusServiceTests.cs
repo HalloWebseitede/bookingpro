@@ -106,7 +106,7 @@ public class NativeAppStatusServiceTests
         AppName = "Paddy's Pub",
         PrimaryColor = "#059669",
         FaviconIcon = "pizza",
-        PrivacyPolicyUrl = "https://openres.to/privacy",
+        PrivacyPolicyUrl = "https://hallo-webseite.de/privacy",
     };
 
     [Fact]
@@ -219,7 +219,7 @@ public class NativeAppStatusServiceTests
 
         NativeAppCheckDto passed = Check(await StatusAsync(Ready()), NativeAppChecks.PrivacyPolicy);
         Assert.Equal(NativeAppChecks.Pass, passed.Status);
-        Assert.Equal("https://openres.to/privacy", passed.Url);
+        Assert.Equal("https://hallo-webseite.de/privacy", passed.Url);
     }
 
     [Fact]

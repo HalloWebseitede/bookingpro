@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "description": "Prints reservation tickets (new, updated, cancelled, and test) to local ESC/POS thermal printers via an outbound HTTPS pull agent.",
   "author": "OpenResto",
-  "homepageUrl": "https://github.com/karanshukla/openresto/tree/main/plugins/receipt-printer",
+  "homepageUrl": "https://github.com/HalloWebseitede/bookingpro/tree/main/plugins/receipt-printer",
   "transport": "pull",
   "events": ["booking.created", "booking.updated", "booking.cancelled"],
   "scopes": [
