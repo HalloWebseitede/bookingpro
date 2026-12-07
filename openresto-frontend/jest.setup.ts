@@ -14,7 +14,6 @@
 // screen directly, without going through `_layout.tsx` or `LocaleProvider`, so `t()` would
 // otherwise hit an uninitialized instance.
 import i18n from "@/i18n";
-import "@/i18n";
 
 // Theme hook — every screen/component reads color scheme via this. Pinned to
 // "light" so snapshot/text assertions are deterministic across the suite.
@@ -176,5 +175,4 @@ jest.mock("expo-router/unstable-native-tabs", () => {
 
 // German is the product default, but the unit suite asserts against the English catalog.
 // Both bundles ship statically, so switching language here resolves synchronously.
-// German is the product default; the unit suite asserts against the English catalog.
 i18n.changeLanguage("en");
