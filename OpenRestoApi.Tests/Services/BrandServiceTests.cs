@@ -403,15 +403,15 @@ public class BrandServiceTests
     }
 
     [Fact]
-    public void GetDefaultLocale_FallsBackToEnglish_WhenEnvVarUnsupported()
+    public void GetDefaultLocale_FallsBackToDefault_WhenEnvVarUnsupported()
     {
-        var svc = CreateService(TestDbFactory.Create(nameof(GetDefaultLocale_FallsBackToEnglish_WhenEnvVarUnsupported)));
+        var svc = CreateService(TestDbFactory.Create(nameof(GetDefaultLocale_FallsBackToDefault_WhenEnvVarUnsupported)));
         Environment.SetEnvironmentVariable("OPENRESTO_DEFAULT_LOCALE", "klingon");
 
         try
         {
             string result = svc.GetDefaultLocale();
-            Assert.Equal("en", result);
+            Assert.Equal("de", result);
         }
         finally
         {
@@ -420,14 +420,14 @@ public class BrandServiceTests
     }
 
     [Fact]
-    public void GetDefaultLocale_FallsBackToEnglish_WhenUnset()
+    public void GetDefaultLocale_FallsBackToDefault_WhenUnset()
     {
-        var svc = CreateService(TestDbFactory.Create(nameof(GetDefaultLocale_FallsBackToEnglish_WhenUnset)));
+        var svc = CreateService(TestDbFactory.Create(nameof(GetDefaultLocale_FallsBackToDefault_WhenUnset)));
         Environment.SetEnvironmentVariable("OPENRESTO_DEFAULT_LOCALE", null);
 
         string result = svc.GetDefaultLocale();
 
-        Assert.Equal("en", result);
+        Assert.Equal("de", result);
     }
 
     [Fact]

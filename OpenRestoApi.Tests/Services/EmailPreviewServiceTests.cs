@@ -103,7 +103,7 @@ public class EmailPreviewServiceTests
 
         EmailPreviewResult result = await Service(location).BuildConfirmationPreviewAsync(null);
 
-        Assert.Equal(new EmailTemplateService().BuildConfirmationSubject(location), result.Subject);
+        Assert.Equal(new EmailTemplateService().BuildConfirmationSubject(location, "de"), result.Subject);
     }
 
     [Fact]
