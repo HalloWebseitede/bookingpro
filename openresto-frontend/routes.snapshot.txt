@@ -22,6 +22,8 @@
 /(user)/book/[restaurantId]
 /(user)/booking-confirmation/[bookingRef]
 /(user)/index
+/(user)/legal/datenschutz
+/(user)/legal/impressum
 /(user)/locations/[id]
 /(user)/locations/index
 /(user)/lookup
@@ -52,6 +54,8 @@
 /booking-confirmation/[bookingRef]
 /embed
 /index
+/legal/datenschutz
+/legal/impressum
 /locations/[id]
 /locations/index
 /lookup

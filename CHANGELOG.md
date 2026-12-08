@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 How each feature behaves, its API fields and its error codes are in
-[feature reference](https://docs.openres.to/guides/features/).
+[feature reference](https://hallo-webseite.de/bookingpro/dokumentation/guides/features/).
 
 ## [Unreleased]
 
@@ -14,35 +14,35 @@ How each feature behaves, its API fields and its error codes are in
 
 ### Added
 
-- Dutch (`nl`), covering the guest pages, the admin and the reservation emails. Thanks to Jmschuitmaker-YAK for contributing it. ([#572](https://github.com/karanshukla/openresto/pull/572), [#573](https://github.com/karanshukla/openresto/pull/573))
+- Dutch (`nl`), covering the guest pages, the admin and the reservation emails. Thanks to Jmschuitmaker-YAK for contributing it. ([#572](https://github.com/HalloWebseitede/bookingpro/pull/572), [#573](https://github.com/HalloWebseitede/bookingpro/pull/573))
 
 ### Changed
 
-- The booking form has one time picker: the **All** tab is now **Other** and holds the time dropdown, and the separate time field is gone. ([#577](https://github.com/karanshukla/openresto/issues/577))
-- Online bookings and holds must start on the location's booking slot interval, counted from the start of the service. An off-interval time is refused with `booking.off_slot_interval`. Staff bookings are exempt. ([#577](https://github.com/karanshukla/openresto/issues/577))
-- Sheets and dialogs dim the page behind them, and mobile sheets have a shadow and a border. ([#586](https://github.com/karanshukla/openresto/pull/586), [#589](https://github.com/karanshukla/openresto/pull/589))
-- The website loads faster: it downloads only the visitor's language and much less JavaScript and font data, and the home page no longer jumps when highlights arrive. ([#574](https://github.com/karanshukla/openresto/pull/574), [#575](https://github.com/karanshukla/openresto/pull/575), [#576](https://github.com/karanshukla/openresto/pull/576))
+- The booking form has one time picker: the **All** tab is now **Other** and holds the time dropdown, and the separate time field is gone. ([#577](https://github.com/HalloWebseitede/bookingpro/issues/577))
+- Online bookings and holds must start on the location's booking slot interval, counted from the start of the service. An off-interval time is refused with `booking.off_slot_interval`. Staff bookings are exempt. ([#577](https://github.com/HalloWebseitede/bookingpro/issues/577))
+- Sheets and dialogs dim the page behind them, and mobile sheets have a shadow and a border. ([#586](https://github.com/HalloWebseitede/bookingpro/pull/586), [#589](https://github.com/HalloWebseitede/bookingpro/pull/589))
+- The website loads faster: it downloads only the visitor's language and much less JavaScript and font data, and the home page no longer jumps when highlights arrive. ([#574](https://github.com/HalloWebseitede/bookingpro/pull/574), [#575](https://github.com/HalloWebseitede/bookingpro/pull/575), [#576](https://github.com/HalloWebseitede/bookingpro/pull/576))
 - The nginx images moved to nginx 1.31.10, and dependencies were updated.
 
 ### Fixed
 
-- After the day's last slot has passed, the booking form suggests the next date and time the location takes bookings. ([#569](https://github.com/karanshukla/openresto/pull/569))
-- The admin New Booking dialog starts on the selected location instead of the first one. ([#578](https://github.com/karanshukla/openresto/issues/578))
+- After the day's last slot has passed, the booking form suggests the next date and time the location takes bookings. ([#569](https://github.com/HalloWebseitede/bookingpro/pull/569))
+- The admin New Booking dialog starts on the selected location instead of the first one. ([#578](https://github.com/HalloWebseitede/bookingpro/issues/578))
 
 ### Security
 
-- Two simultaneous online bookings can no longer both take the last table or the last covers of a slot, and a booking without a hold is refused outside opening hours. ([#565](https://github.com/karanshukla/openresto/pull/565))
-- Deactivating an account revokes its sessions, and sign-in response time no longer reveals whether an email address has an account. ([#565](https://github.com/karanshukla/openresto/pull/565))
-- Changing the SMTP host, port or username, or turning SSL off, requires entering the SMTP password again. ([#565](https://github.com/karanshukla/openresto/pull/565))
-- An API key without `guests:read` is now refused when it searches by guest email or free text; the filter used to be ignored. ([#565](https://github.com/karanshukla/openresto/pull/565))
-- Further hardening of the outbound well-known check, email templates, brand text links, the native app setup command and the admin reset script. ([#565](https://github.com/karanshukla/openresto/pull/565))
-- The nginx content security policy no longer allows `unsafe-eval` or inline scripts beyond one pinned by hash. If you build `nginx/` or `nginx-vps/` yourself, rebuild them with this release. ([#566](https://github.com/karanshukla/openresto/issues/566))
+- Two simultaneous online bookings can no longer both take the last table or the last covers of a slot, and a booking without a hold is refused outside opening hours. ([#565](https://github.com/HalloWebseitede/bookingpro/pull/565))
+- Deactivating an account revokes its sessions, and sign-in response time no longer reveals whether an email address has an account. ([#565](https://github.com/HalloWebseitede/bookingpro/pull/565))
+- Changing the SMTP host, port or username, or turning SSL off, requires entering the SMTP password again. ([#565](https://github.com/HalloWebseitede/bookingpro/pull/565))
+- An API key without `guests:read` is now refused when it searches by guest email or free text; the filter used to be ignored. ([#565](https://github.com/HalloWebseitede/bookingpro/pull/565))
+- Further hardening of the outbound well-known check, email templates, brand text links, the native app setup command and the admin reset script. ([#565](https://github.com/HalloWebseitede/bookingpro/pull/565))
+- The nginx content security policy no longer allows `unsafe-eval` or inline scripts beyond one pinned by hash. If you build `nginx/` or `nginx-vps/` yourself, rebuild them with this release. ([#566](https://github.com/HalloWebseitede/bookingpro/issues/566))
 
 ## [2.7.1] - 2026-11-20
 
 ### Security
 
-- The nginx images are pinned to nginx 1.31.9, which fixes the nginx2root remote code execution CVEs (CVE-2026-123007, CVE-2026-123633, CVE-2026-121810, CVE-2026-123634, CVE-2026-113425). They previously built from an unpinned `nginx:alpine`, so the version depended on the build host's cache. The shipped configs don't enable the affected features, but a proxy with `http2` added to a `listen` line was exploitable. If you build `nginx/` or `nginx-vps/` yourself, rebuild them. ([#563](https://github.com/karanshukla/openresto/issues/563))
+- The nginx images are pinned to nginx 1.31.9, which fixes the nginx2root remote code execution CVEs (CVE-2026-123007, CVE-2026-123633, CVE-2026-121810, CVE-2026-123634, CVE-2026-113425). They previously built from an unpinned `nginx:alpine`, so the version depended on the build host's cache. The shipped configs don't enable the affected features, but a proxy with `http2` added to a `listen` line was exploitable. If you build `nginx/` or `nginx-vps/` yourself, rebuild them. ([#563](https://github.com/HalloWebseitede/bookingpro/issues/563))
 
 ### Changed
 
@@ -52,18 +52,18 @@ How each feature behaves, its API fields and its error codes are in
 
 ### Added
 
-- Guests who pick a section can keep **Any table** and have the best free table in that section assigned to them, instead of having to choose one. ([#174](https://github.com/karanshukla/openresto/issues/174))
-- A location can let guests choose only a section, never a table, in **Booking Settings → Tables & references → Guests choose**. The booking form then shows no table list, and a hold or booking that names a table is declined. Staff bookings and the waitlist are unaffected. ([#174](https://github.com/karanshukla/openresto/issues/174))
-- Walk-in locations on the front page now have a **Join waitlist** button on their card, shown while the location is open. It opens that location's waitlist with the card's party size. ([#529](https://github.com/karanshukla/openresto/pull/529))
+- Guests who pick a section can keep **Any table** and have the best free table in that section assigned to them, instead of having to choose one. ([#174](https://github.com/HalloWebseitede/bookingpro/issues/174))
+- A location can let guests choose only a section, never a table, in **Booking Settings → Tables & references → Guests choose**. The booking form then shows no table list, and a hold or booking that names a table is declined. Staff bookings and the waitlist are unaffected. ([#174](https://github.com/HalloWebseitede/bookingpro/issues/174))
+- Walk-in locations on the front page now have a **Join waitlist** button on their card, shown while the location is open. It opens that location's waitlist with the card's party size. ([#529](https://github.com/HalloWebseitede/bookingpro/pull/529))
 
 ### Changed
 
-- **Tonight** seats a waitlist party from its own card. Each party has one seating button that names the table: **Seat at D2** when one table fits, or **Choose table** with the fitting tables listed under the party, smallest first. Arrivals get the same list. The floor's **Seat here** tiles still work, and picking a table no longer switches tabs on a portrait tablet. ([#531](https://github.com/karanshukla/openresto/pull/531))
+- **Tonight** seats a waitlist party from its own card. Each party has one seating button that names the table: **Seat at D2** when one table fits, or **Choose table** with the fitting tables listed under the party, smallest first. Arrivals get the same list. The floor's **Seat here** tiles still work, and picking a table no longer switches tabs on a portrait tablet. ([#531](https://github.com/HalloWebseitede/bookingpro/pull/531))
 - Backend dependencies moved to MailKit 5, Magick.NET 15 and Microsoft.Extensions 11; npm dependencies updated to their latest releases within Expo SDK 57.
 
 ### Fixed
 
-- A location open all day (`00:00–00:00`) no longer shows as Closed on its front page card, and overnight hours show the right open state. ([#529](https://github.com/karanshukla/openresto/pull/529))
+- A location open all day (`00:00–00:00`) no longer shows as Closed on its front page card, and overnight hours show the right open state. ([#529](https://github.com/HalloWebseitede/bookingpro/pull/529))
 
 ## [2.6.0] - 2026-11-07
 
@@ -71,32 +71,32 @@ Hey everyone, just a small update here to add a bit more customisation options t
 
 ### Added
 
-- A booking widget for the restaurant's own website: one line of HTML puts the booking form on another site, sized to fit, and shows the booking reference when it's done. An Owner chooses which sites may show it in **Settings → Website widget**; every other page still refuses to be framed. ([#513](https://github.com/karanshukla/openresto/issues/513))
-- **Tonight**, a host view for a tablet at the door: every table as a tile showing whether it's free, booked soon, seated (with minutes left) or overdue, tonight's arrivals grouped as late, due now and next hour, and the walk-in waitlist, on one screen that refreshes itself. Choose a party, then tap **Seat here** on a table to seat them there; finishing a table, checking a party in and marking a no-show are one press each, with an undo. ([#457](https://github.com/karanshukla/openresto/issues/457))
-- A booking pause can run until the end of today's service instead of a set number of minutes, so "no more arrivals tonight" is one action rather than arithmetic. The pause response now says when it lifts. CLI: `locations pause --rest-of-today`. ([#520](https://github.com/karanshukla/openresto/issues/520))
-- Date exceptions: a location can close on one date, run special hours on it with its own last booking time, or take walk-ins only that day, without touching the weekly schedule. Past dates are dropped on save, and bookings already taken on a date that is later closed, or outside its special hours, show up as schedule conflicts. CLI: `locations dates`. ([#521](https://github.com/karanshukla/openresto/issues/521))
-- Online booking limits: how far ahead guests may book, the least notice they must give, and the smallest and largest party that may book online. Larger parties are asked to get in touch instead; staff bookings are never limited. CLI: `locations update`. ([#522](https://github.com/karanshukla/openresto/issues/522))
+- A booking widget for the restaurant's own website: one line of HTML puts the booking form on another site, sized to fit, and shows the booking reference when it's done. An Owner chooses which sites may show it in **Settings → Website widget**; every other page still refuses to be framed. ([#513](https://github.com/HalloWebseitede/bookingpro/issues/513))
+- **Tonight**, a host view for a tablet at the door: every table as a tile showing whether it's free, booked soon, seated (with minutes left) or overdue, tonight's arrivals grouped as late, due now and next hour, and the walk-in waitlist, on one screen that refreshes itself. Choose a party, then tap **Seat here** on a table to seat them there; finishing a table, checking a party in and marking a no-show are one press each, with an undo. ([#457](https://github.com/HalloWebseitede/bookingpro/issues/457))
+- A booking pause can run until the end of today's service instead of a set number of minutes, so "no more arrivals tonight" is one action rather than arithmetic. The pause response now says when it lifts. CLI: `locations pause --rest-of-today`. ([#520](https://github.com/HalloWebseitede/bookingpro/issues/520))
+- Date exceptions: a location can close on one date, run special hours on it with its own last booking time, or take walk-ins only that day, without touching the weekly schedule. Past dates are dropped on save, and bookings already taken on a date that is later closed, or outside its special hours, show up as schedule conflicts. CLI: `locations dates`. ([#521](https://github.com/HalloWebseitede/bookingpro/issues/521))
+- Online booking limits: how far ahead guests may book, the least notice they must give, and the smallest and largest party that may book online. Larger parties are asked to get in touch instead; staff bookings are never limited. CLI: `locations update`. ([#522](https://github.com/HalloWebseitede/bookingpro/issues/522))
 
 ## [2.5.0] - 2026-10-27
 
 ### Added
 
-- A location can set a last booking time, separate from its closing time, for the whole week or per day. Guests still see the real opening hours, but no slot after it is offered or accepted; a service that runs past midnight carries its cutoff with it. ([#505](https://github.com/karanshukla/openresto/issues/505))
-- The restaurant can be emailed when a booking is made or cancelled, as a second toggle beside the guest confirmation in **Settings → Email**. The alert goes to the location's contact address, falling back to the brand's, and links to the booking in the admin. ([#504](https://github.com/karanshukla/openresto/issues/504))
+- A location can set a last booking time, separate from its closing time, for the whole week or per day. Guests still see the real opening hours, but no slot after it is offered or accepted; a service that runs past midnight carries its cutoff with it. ([#505](https://github.com/HalloWebseitede/bookingpro/issues/505))
+- The restaurant can be emailed when a booking is made or cancelled, as a second toggle beside the guest confirmation in **Settings → Email**. The alert goes to the location's contact address, falling back to the brand's, and links to the booking in the admin. ([#504](https://github.com/HalloWebseitede/bookingpro/issues/504))
 
 ### Fixed
 
-- In Safari, pressing Space in the admin New Booking dialog's guest name or email field no longer closes the dialog and discards what was typed. ([#503](https://github.com/karanshukla/openresto/pull/503))
+- In Safari, pressing Space in the admin New Booking dialog's guest name or email field no longer closes the dialog and discards what was typed. ([#503](https://github.com/HalloWebseitede/bookingpro/pull/503))
 
 ### Security
 
-- Documentation site build dependencies updated to clear the `vite` and `postcss-selector-parser` advisories. ([#501](https://github.com/karanshukla/openresto/pull/501))
+- Documentation site build dependencies updated to clear the `vite` and `postcss-selector-parser` advisories. ([#501](https://github.com/HalloWebseitede/bookingpro/pull/501))
 
 ## [2.4.1] - 2026-10-14
 
 ### Changed
 
-- The documentation site now matches the look of [get.openres.to](https://get.openres.to): the same warm palette, terracotta accent, Inter type and brand mark, in light and dark.
+- The documentation site now matches the look of [get.hallo-webseite.de](https://get.hallo-webseite.de): the same warm palette, terracotta accent, Inter type and brand mark, in light and dark.
 
 ### Fixed
 
@@ -114,7 +114,7 @@ Hey everyone, just a small update here to add a bit more customisation options t
 
 ### Added
 
-- **Documentation site** at [docs.openres.to](https://docs.openres.to), built from `docs-site/` in this repository. It adds a self-hosting guide (install, configuration reference, HTTPS, email, push notifications, admin recovery, upgrading, troubleshooting) and renders the API reference from the committed OpenAPI contract. Setup guides cover VAPID keys, which URL setting does what, and a native app overview.
+- **Documentation site** at [hallo-webseite.de/bookingpro/dokumentation](https://hallo-webseite.de/bookingpro/dokumentation), built from `docs-site/` in this repository. It adds a self-hosting guide (install, configuration reference, HTTPS, email, push notifications, admin recovery, upgrading, troubleshooting) and renders the API reference from the committed OpenAPI contract. Setup guides cover VAPID keys, which URL setting does what, and a native app overview.
 
 ### Changed
 
@@ -199,7 +199,7 @@ I think I've fully realised the vision I had for it, and it will keep being main
 
 ### Added
 
-- **Native guest app** that self-hosters can build and publish to the App Store and Play Store under their own accounts (#388). See [native app guide](https://docs.openres.to/guides/native-app/).
+- **Native guest app** that self-hosters can build and publish to the App Store and Play Store under their own accounts (#388). See [native app guide](https://hallo-webseite.de/bookingpro/dokumentation/guides/native-app/).
 - **Booking reminders** by push notification, in the native app and in browsers (#419).
 - **Apple Wallet and Google Wallet passes** for bookings (#420).
 - **Settings → Native app page** that checks whether the server is ready for the app and shows which app versions are in use. You can also set a minimum app version.
@@ -207,7 +207,7 @@ I think I've fully realised the vision I had for it, and it will keep being main
 - **CLI:** `status`, `bookings extend`, `bookings email`, `locations extend` and `locations conflicts`.
 - **CLI on npm:** `npm install -g openresto-cli`. The Docker image still ships.
 - **Read-only `email` API key scope** to check whether mail is configured and delivering.
-- **API Keys screen** now shows how to use a key, with a curl example and links to the CLI and [API guide](https://docs.openres.to/api/authentication/) (#409).
+- **API Keys screen** now shows how to use a key, with a curl example and links to the CLI and [API guide](https://hallo-webseite.de/bookingpro/dokumentation/api/authentication/) (#409).
 
 ### Changed
 
@@ -511,32 +511,32 @@ Hello! Thanks for reading, and for the 50 stars on GitHub! This release builds o
 - Optional email (SMTP) and push notifications (VAPID).
 - Permanent booking deletion for GDPR.
 - Multi-arch Docker images on GHCR and a pinned `docker-compose.yml` per release.
-- Automatic database migrations on startup. See [backup and restore guide](https://docs.openres.to/self-hosting/backup-restore/).
+- Automatic database migrations on startup. See [backup and restore guide](https://hallo-webseite.de/bookingpro/dokumentation/self-hosting/backup-restore/).
 
-[1.0.0]: https://github.com/karanshukla/openresto/releases/tag/v1.0.0
-[1.1.0]: https://github.com/karanshukla/openresto/releases/tag/v1.1.0
-[1.1.1]: https://github.com/karanshukla/openresto/releases/tag/v1.1.1
-[1.2.0]: https://github.com/karanshukla/openresto/releases/tag/v1.2.0
-[1.2.1]: https://github.com/karanshukla/openresto/releases/tag/v1.2.1
-[1.3.0]: https://github.com/karanshukla/openresto/releases/tag/v1.3.0
-[1.3.1]: https://github.com/karanshukla/openresto/releases/tag/v1.3.1
-[1.4.0]: https://github.com/karanshukla/openresto/releases/tag/v1.4.0
-[1.4.1]: https://github.com/karanshukla/openresto/releases/tag/v1.4.1
-[1.5.0]: https://github.com/karanshukla/openresto/releases/tag/v1.5.0
-[1.6.0]: https://github.com/karanshukla/openresto/releases/tag/v1.6.0
-[1.6.1]: https://github.com/karanshukla/openresto/releases/tag/v1.6.1
-[1.7.0]: https://github.com/karanshukla/openresto/releases/tag/v1.7.0
-[1.8.0]: https://github.com/karanshukla/openresto/releases/tag/v1.8.0
-[1.9.0]: https://github.com/karanshukla/openresto/releases/tag/v1.9.0
-[2.0.0]: https://github.com/karanshukla/openresto/releases/tag/v2.0.0
-[2.0.1]: https://github.com/karanshukla/openresto/releases/tag/v2.0.1
-[2.1.0]: https://github.com/karanshukla/openresto/releases/tag/v2.1.0
-[2.2.0]: https://github.com/karanshukla/openresto/releases/tag/v2.2.0
-[2.3.0]: https://github.com/karanshukla/openresto/releases/tag/v2.3.0
-[2.3.1]: https://github.com/karanshukla/openresto/releases/tag/v2.3.1
-[Unreleased]: https://github.com/karanshukla/openresto/compare/v2.7.0...HEAD
-[2.7.0]: https://github.com/karanshukla/openresto/compare/v2.6.0...v2.7.0
-[2.6.0]: https://github.com/karanshukla/openresto/compare/v2.5.0...v2.6.0
-[2.5.0]: https://github.com/karanshukla/openresto/compare/v2.4.1...v2.5.0
-[2.4.1]: https://github.com/karanshukla/openresto/compare/v2.4.0...v2.4.1
-[2.4.0]: https://github.com/karanshukla/openresto/compare/v2.3.1...v2.4.0
+[1.0.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.0.0
+[1.1.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.1.0
+[1.1.1]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.1.1
+[1.2.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.2.0
+[1.2.1]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.2.1
+[1.3.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.3.0
+[1.3.1]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.3.1
+[1.4.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.4.0
+[1.4.1]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.4.1
+[1.5.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.5.0
+[1.6.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.6.0
+[1.6.1]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.6.1
+[1.7.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.7.0
+[1.8.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.8.0
+[1.9.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v1.9.0
+[2.0.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v2.0.0
+[2.0.1]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v2.0.1
+[2.1.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v2.1.0
+[2.2.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v2.2.0
+[2.3.0]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v2.3.0
+[2.3.1]: https://github.com/HalloWebseitede/bookingpro/releases/tag/v2.3.1
+[Unreleased]: https://github.com/HalloWebseitede/bookingpro/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/HalloWebseitede/bookingpro/compare/v2.6.0...v2.7.0
+[2.6.0]: https://github.com/HalloWebseitede/bookingpro/compare/v2.5.0...v2.6.0
+[2.5.0]: https://github.com/HalloWebseitede/bookingpro/compare/v2.4.1...v2.5.0
+[2.4.1]: https://github.com/HalloWebseitede/bookingpro/compare/v2.4.0...v2.4.1
+[2.4.0]: https://github.com/HalloWebseitede/bookingpro/compare/v2.3.1...v2.4.0

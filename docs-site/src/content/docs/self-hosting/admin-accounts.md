@@ -24,7 +24,7 @@ Accounts can be deactivated without deleting them. At least one active Owner mus
 
 ## API keys
 
-Owners can create API keys under **Settings → API Keys** for scripts, integrations, and [`openresto-cli`](https://github.com/karanshukla/openresto/tree/main/openresto-cli). Each key inherits the permissions of the user who created it and is restricted to its assigned scopes. See [Calling the API](/api/authentication/).
+Owners can create API keys under **Settings → API Keys** for scripts, integrations, and [`openresto-cli`](https://github.com/HalloWebseitede/bookingpro/tree/main/openresto-cli). Each key inherits the permissions of the user who created it and is restricted to its assigned scopes. See [Calling the API](/api/authentication/).
 
 ## Locked out
 
@@ -35,7 +35,7 @@ Because the script looks for `.env` in its parent directory, download it into a 
 ```bash
 cd openresto                      # folder containing docker-compose.yml and .env
 mkdir -p scripts
-curl -fsSLo scripts/reset-admin.sh https://raw.githubusercontent.com/karanshukla/openresto/main/scripts/reset-admin.sh
+curl -fsSLo scripts/reset-admin.sh https://raw.githubusercontent.com/HalloWebseitede/bookingpro/main/scripts/reset-admin.sh
 chmod +x scripts/reset-admin.sh
 ```
 

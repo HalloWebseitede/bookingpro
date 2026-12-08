@@ -18,7 +18,7 @@ import { saveBrandFields } from "./brandAutosave";
 import { SaveStatus } from "./SaveStatus";
 
 const PRESET_COLORS = [
-  "#c2562b",
+  "#1d4ed8",
   "#0a7ea4",
   "#2563eb",
   "#7c3aed",

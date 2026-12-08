@@ -1,13 +1,13 @@
 {
-  "name": "Open Resto",
-  "short_name": "OpenResto",
+  "name": "BookingPro",
+  "short_name": "BookingPro",
   "description": "Restaurant table booking system",
   "start_url": "/",
   "id": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#c2562b",
+  "theme_color": "#0f766e",
   "background_color": "#16130f",
   "icons": [
     {

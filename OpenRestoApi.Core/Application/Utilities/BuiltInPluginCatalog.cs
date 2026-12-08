@@ -24,7 +24,7 @@ public static class BuiltInPluginCatalog
                 Version = "1.0.0",
                 Description = "Prints reservation tickets (new, updated, cancelled, and test) to local ESC/POS thermal printers via an outbound HTTPS pull agent.",
                 Author = "OpenResto",
-                HomepageUrl = "https://github.com/karanshukla/openresto/tree/main/plugins/receipt-printer",
+                HomepageUrl = "https://github.com/HalloWebseitede/bookingpro/tree/main/plugins/receipt-printer",
                 Transport = "pull",
                 Events =
                 [

@@ -34,7 +34,7 @@ export function BrandProvider({ children }: { children: React.ReactNode }) {
             websiteUrl: data.websiteUrl || undefined,
             phoneNumber: data.phoneNumber || undefined,
             emailAddress: data.emailAddress || undefined,
-            copyrightText: data.copyrightText || undefined,
+            copyrightText: data.copyrightText || DEFAULT_BRAND.copyrightText,
             subtitle: data.subtitle || undefined,
             highlightsHeading: data.highlightsHeading || undefined,
             highlightsSubheading: data.highlightsSubheading || undefined,

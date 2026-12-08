@@ -17,7 +17,7 @@ jest.mock("@/api/admin", () => ({
 }));
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: jest.fn(() => ({ primaryColor: "#0a7ea4", appName: "Open Resto" })),
+  useBrand: jest.fn(() => ({ primaryColor: "#0a7ea4", appName: "BookingPro" })),
 }));
 
 jest.mock("@/hooks/use-color-scheme", () => ({
@@ -443,7 +443,7 @@ describe("NewBookingModal", () => {
 
   it("falls back to the default primary color when the brand has none", async () => {
     const { useBrand } = require("@/context/BrandContext");
-    (useBrand as jest.Mock).mockReturnValueOnce({ primaryColor: "", appName: "Open Resto" });
+    (useBrand as jest.Mock).mockReturnValueOnce({ primaryColor: "", appName: "BookingPro" });
     render(<NewBookingModal visible onClose={onClose} onCreated={onCreated} />);
     await waitFor(() => expect(screen.getByText("New Booking")).toBeTruthy());
   });

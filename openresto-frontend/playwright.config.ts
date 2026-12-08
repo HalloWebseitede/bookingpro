@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 import path from "path";
 
 const ADMIN_STATE_FILE = path.join(__dirname, "e2e/.auth/admin.json");
+const GUEST_STATE_FILE = path.join(__dirname, "e2e/.auth/guest.json");
 
 /* Specs that need the admin cookie; everything else runs unauthenticated. */
 const ADMIN_SPECS = [
@@ -64,7 +65,7 @@ export default defineConfig({
     // ── Public / unauthenticated tests ─────────────────────────────────────
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: { ...devices["Desktop Chrome"], storageState: GUEST_STATE_FILE },
       testIgnore: ADMIN_SPECS,
     },
     // ── Admin tests — pre-loaded auth cookie ────────────────────────────────
@@ -79,7 +80,7 @@ export default defineConfig({
     // ── Safari (WebKit) — same split as above ───────────────────────────────
     {
       name: "webkit",
-      use: { ...devices["Desktop Safari"] },
+      use: { ...devices["Desktop Safari"], storageState: GUEST_STATE_FILE },
       testIgnore: ADMIN_SPECS,
     },
     {

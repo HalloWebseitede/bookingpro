@@ -55,4 +55,4 @@ The server is still using the default origin. Set `CORS_ORIGINS` to your public 
 
 ## Still stuck
 
-Search existing [GitHub issues](https://github.com/karanshukla/openresto/issues). If you open a new issue, include your running versions (`docker compose images`), expected behavior, and relevant log excerpts with secrets removed.
+Search existing [GitHub issues](https://github.com/HalloWebseitede/bookingpro/issues). If you open a new issue, include your running versions (`docker compose images`), expected behavior, and relevant log excerpts with secrets removed.

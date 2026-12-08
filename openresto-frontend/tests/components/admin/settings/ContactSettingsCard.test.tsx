@@ -31,7 +31,7 @@ let mockBrandData: {
   privacyPolicyUrl?: string;
 } = {
   primaryColor: "#0a7ea4",
-  appName: "Open Resto",
+  appName: "BookingPro",
 };
 
 jest.mock("@/context/BrandContext", () => ({
@@ -70,7 +70,7 @@ describe("ContactSettingsCard", () => {
       ok: true,
       data: { message: "Saved." },
     });
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro" };
   });
 
   afterEach(() => {
@@ -90,7 +90,7 @@ describe("ContactSettingsCard", () => {
   it("summarises the configured contacts in its subtitle", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       phoneNumber: "+1 555 0100",
       emailAddress: "hi@example.com",
     };
@@ -114,7 +114,7 @@ describe("ContactSettingsCard", () => {
   it("pre-fills Website URL from brand context", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       websiteUrl: "https://mysite.example.com",
     };
     render(<ContactSettingsCard {...baseProps} />);
@@ -138,7 +138,7 @@ describe("ContactSettingsCard", () => {
   it("sends an empty websiteUrl to clear a stored one", async () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       websiteUrl: "https://old.example.com",
     };
     render(<ContactSettingsCard {...baseProps} />);
@@ -152,14 +152,14 @@ describe("ContactSettingsCard", () => {
   it("syncs websiteUrl when brand context updates", async () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       websiteUrl: "https://v1.example.com",
     };
     const { rerender } = render(<ContactSettingsCard {...baseProps} />);
     expect(screen.getByDisplayValue("https://v1.example.com")).toBeTruthy();
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       websiteUrl: "https://v2.example.com",
     };
     await act(async () => {
@@ -177,7 +177,7 @@ describe("ContactSettingsCard", () => {
   it("pre-fills the contact fields from brand context", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       phoneNumber: "+44 20 7946 0958",
       emailAddress: "hello@example.com",
     };
@@ -202,7 +202,7 @@ describe("ContactSettingsCard", () => {
   it("sends an empty string to clear a stored contact field", async () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       phoneNumber: "+1 555 0100",
     };
     render(<ContactSettingsCard {...baseProps} />);
@@ -261,7 +261,7 @@ describe("ContactSettingsCard", () => {
   it("pre-fills the privacy policy URL from brand context", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       privacyPolicyUrl: "https://example.com/privacy",
     };
     render(<ContactSettingsCard {...baseProps} />);
@@ -283,7 +283,7 @@ describe("ContactSettingsCard", () => {
   it("sends an empty privacyPolicyUrl to clear a stored one", async () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       privacyPolicyUrl: "https://old.example.com/privacy",
     };
     render(<ContactSettingsCard {...baseProps} />);
@@ -322,7 +322,7 @@ describe("ContactSettingsCard", () => {
   it("puts every field back when the save is undone", async () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       websiteUrl: "https://old.example.com",
       phoneNumber: "+1 555 0100",
       emailAddress: "old@example.com",

@@ -15,7 +15,7 @@ jest.mock("@/hooks/use-color-scheme", () => ({
 }));
 
 let mockBrandData: { appName: string; primaryColor: string } & Record<string, unknown> = {
-  appName: "Open Resto",
+  appName: "BookingPro",
   primaryColor: "#0a7ea4",
 };
 
@@ -41,7 +41,7 @@ const SOCIAL_LINKS = [
 describe("LargePartyNoticeModal", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    mockBrandData = { appName: "Open Resto", primaryColor: "#0a7ea4" };
+    mockBrandData = { appName: "BookingPro", primaryColor: "#0a7ea4" };
     mockFetchSocialLinks.mockResolvedValue(SOCIAL_LINKS);
   });
 
@@ -64,7 +64,7 @@ describe("LargePartyNoticeModal", () => {
 
   it("prefers the per-restaurant contact over the brand contact", () => {
     mockBrandData = {
-      appName: "Open Resto",
+      appName: "BookingPro",
       primaryColor: "#0a7ea4",
       phoneNumber: "+44 20 7946 0958",
       emailAddress: "global@example.com",
@@ -86,7 +86,7 @@ describe("LargePartyNoticeModal", () => {
 
   it("falls back to the brand contact when the location has none", () => {
     mockBrandData = {
-      appName: "Open Resto",
+      appName: "BookingPro",
       primaryColor: "#0a7ea4",
       phoneNumber: "+44 20 7946 0958",
     };

@@ -6,9 +6,11 @@ describe("i18n/index", () => {
     await i18n.changeLanguage(DEFAULT_LOCALE);
   });
 
-  it("bundles only DEFAULT_LOCALE up front", () => {
+  it("bundles the default locale and the English fallback up front", () => {
     for (const locale of SUPPORTED_LOCALES) {
-      expect(i18n.hasResourceBundle(locale, "translation")).toBe(locale === DEFAULT_LOCALE);
+      expect(i18n.hasResourceBundle(locale, "translation")).toBe(
+        locale === DEFAULT_LOCALE || locale === "en"
+      );
     }
   });
 
@@ -38,7 +40,7 @@ describe("i18n/index", () => {
   });
 
   it("resolves the end-to-end extracted key on the default language", () => {
-    expect(i18n.t("restaurant.home.locationsHeading")).toBe("Our locations");
+    expect(i18n.t("restaurant.home.locationsHeading")).toBe("Unsere Standorte");
   });
 
   it("re-renders through the same key in another supported language on changeLanguage", async () => {

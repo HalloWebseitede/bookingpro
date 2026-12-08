@@ -15,11 +15,11 @@ OpenResto ships as three pre-built multi-arch images (`linux/amd64` and `linux/a
 
 ## 1. Download `docker-compose.yml`
 
-Create a directory on your server and download `docker-compose.yml` from the [latest release](https://github.com/karanshukla/openresto/releases/latest):
+Create a directory on your server and download `docker-compose.yml` from the [latest release](https://github.com/HalloWebseitede/bookingpro/releases/latest):
 
 ```bash
 mkdir openresto && cd openresto
-curl -fsSLO https://github.com/karanshukla/openresto/releases/latest/download/docker-compose.yml
+curl -fsSLO https://github.com/HalloWebseitede/bookingpro/releases/latest/download/docker-compose.yml
 ```
 
 ## 2. Create `.env`
@@ -65,9 +65,9 @@ If the health check fails, wait a minute and retry, then check `docker compose l
 
 | Service         | Image                                    | Role                                                                                                |
 | --------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `backend`       | `ghcr.io/karanshukla/openresto-backend`  | ASP.NET Core API and SQLite database                                                                |
-| `frontend`      | `ghcr.io/karanshukla/openresto-frontend` | Web app served on an internal port                                                                  |
-| `reverse-proxy` | `ghcr.io/karanshukla/openresto-nginx`    | Public entry point: routes `/api` to backend, everything else to frontend, and serves uploaded media |
+| `backend`       | `ghcr.io/HalloWebseitede/bookingpro-backend`  | ASP.NET Core API and SQLite database                                                                |
+| `frontend`      | `ghcr.io/HalloWebseitede/bookingpro-frontend` | Web app served on an internal port                                                                  |
+| `reverse-proxy` | `ghcr.io/HalloWebseitede/bookingpro-nginx`    | Public entry point: routes `/api` to backend, everything else to frontend, and serves uploaded media |
 
 | Storage        | Mounted at                              | Contents                                                                                                                  |
 | -------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -84,7 +84,7 @@ Only `reverse-proxy` exposes a host port (configurable via `HOST_PORT` in `.env`
 
 The `docker-compose.yml` attached to a GitHub release is **pinned to that release** (for example, tag `2.4.0`), so `docker compose pull` alone will not upgrade you to a newer version. See [Upgrading](/self-hosting/upgrading/) when you are ready to move to a new release.
 
-To track releases via an environment variable instead, download [`docker-compose.release.yml`](https://github.com/karanshukla/openresto/blob/main/docker-compose.release.yml) from the repository and save it as `docker-compose.yml`. It defaults to `latest` unless you set `OPENRESTO_VERSION` in `.env`:
+To track releases via an environment variable instead, download [`docker-compose.release.yml`](https://github.com/HalloWebseitede/bookingpro/blob/main/docker-compose.release.yml) from the repository and save it as `docker-compose.yml`. It defaults to `latest` unless you set `OPENRESTO_VERSION` in `.env`:
 
 ```dotenv
 OPENRESTO_VERSION=2.4.0

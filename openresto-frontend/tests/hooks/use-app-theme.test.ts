@@ -42,6 +42,6 @@ describe("useAppTheme", () => {
     (useColorScheme as jest.Mock).mockReturnValue("light");
     const { result } = renderHook(() => useAppTheme());
 
-    expect(result.current.primaryColor).toBe("#c2562b");
+    expect(result.current.primaryColor).toBe("#1d4ed8");
   });
 });

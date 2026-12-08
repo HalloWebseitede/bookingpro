@@ -7,7 +7,7 @@ import type { ReminderRegistration } from "@/api/reminders";
 jest.mock("@expo/vector-icons", () => ({ Ionicons: () => null }));
 jest.mock("@/hooks/use-color-scheme", () => ({ useColorScheme: () => "light" }));
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "Open Resto", webPushPublicKey: "BKEY" }),
+  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "BookingPro", webPushPublicKey: "BKEY" }),
 }));
 jest.mock("@/services/pushRegistration", () => ({
   canRegisterForReminders: jest.fn(),

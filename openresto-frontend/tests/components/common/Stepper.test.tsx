@@ -7,7 +7,7 @@ import { haptics } from "@/utils/haptics";
 import Stepper from "@/components/common/Stepper";
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "Open Resto" }),
+  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "BookingPro" }),
 }));
 
 jest.mock("@/utils/haptics", () => ({

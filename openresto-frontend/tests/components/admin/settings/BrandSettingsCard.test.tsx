@@ -23,7 +23,7 @@ let mockBrandData: {
   subtitle?: string;
 } = {
   primaryColor: "#0a7ea4",
-  appName: "Open Resto",
+  appName: "BookingPro",
   headerImageUrl: null,
 };
 
@@ -63,7 +63,7 @@ describe("BrandSettingsCard", () => {
       ok: true,
       data: { message: "Saved." },
     });
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto", headerImageUrl: null };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro", headerImageUrl: null };
   });
 
   afterEach(() => {
@@ -77,7 +77,7 @@ describe("BrandSettingsCard", () => {
 
   it("shows app name and primary color in subtitle", () => {
     render(<BrandSettingsCard {...baseProps} />);
-    expect(screen.getByText(/Open Resto/)).toBeTruthy();
+    expect(screen.getByText(/BookingPro/)).toBeTruthy();
     expect(screen.getByText(/#0a7ea4/)).toBeTruthy();
   });
 
@@ -96,14 +96,14 @@ describe("BrandSettingsCard", () => {
 
   it("allows changing app name", () => {
     render(<BrandSettingsCard {...baseProps} />);
-    const input = screen.getByDisplayValue("Open Resto");
+    const input = screen.getByDisplayValue("BookingPro");
     fireEvent.changeText(input, "My Resto");
     expect(screen.getByDisplayValue("My Resto")).toBeTruthy();
   });
 
   it("shows character count for app name", () => {
     render(<BrandSettingsCard {...baseProps} />);
-    expect(screen.getByText("10/32")).toBeTruthy(); // "Open Resto" = 10 chars
+    expect(screen.getByText("10/32")).toBeTruthy(); // "BookingPro" = 10 chars
   });
 
   it("selects a preset color when pressed", () => {
@@ -116,7 +116,7 @@ describe("BrandSettingsCard", () => {
 
   it("autosaves the app name once editing stops, and reports it saved", async () => {
     render(<BrandSettingsCard {...baseProps} />);
-    fireEvent.changeText(screen.getByDisplayValue("Open Resto"), "My Resto");
+    fireEvent.changeText(screen.getByDisplayValue("BookingPro"), "My Resto");
     expect(adminApi.saveBrandSettings).not.toHaveBeenCalled();
 
     await flushAutosave();
@@ -132,7 +132,7 @@ describe("BrandSettingsCard", () => {
 
   it("collapses a burst of typing into a single save", async () => {
     render(<BrandSettingsCard {...baseProps} />);
-    const input = screen.getByDisplayValue("Open Resto");
+    const input = screen.getByDisplayValue("BookingPro");
     fireEvent.changeText(input, "M");
     act(() => {
       jest.advanceTimersByTime(300);
@@ -159,7 +159,7 @@ describe("BrandSettingsCard", () => {
       })
     );
     render(<BrandSettingsCard {...baseProps} />);
-    fireEvent.changeText(screen.getByDisplayValue("Open Resto"), "My Resto");
+    fireEvent.changeText(screen.getByDisplayValue("BookingPro"), "My Resto");
     await flushAutosave();
     expect(screen.getByText("Saving…")).toBeTruthy();
     await act(async () => {
@@ -170,7 +170,7 @@ describe("BrandSettingsCard", () => {
   it("reports an unreachable server", async () => {
     (adminApi.saveBrandSettings as jest.Mock).mockResolvedValue(null);
     render(<BrandSettingsCard {...baseProps} />);
-    fireEvent.changeText(screen.getByDisplayValue("Open Resto"), "My Resto");
+    fireEvent.changeText(screen.getByDisplayValue("BookingPro"), "My Resto");
     await flushAutosave();
     expect(screen.getByText("Couldn't reach the server.")).toBeTruthy();
   });
@@ -178,7 +178,7 @@ describe("BrandSettingsCard", () => {
   it("retries the failed save when Retry is pressed", async () => {
     (adminApi.saveBrandSettings as jest.Mock).mockResolvedValueOnce(null);
     render(<BrandSettingsCard {...baseProps} />);
-    fireEvent.changeText(screen.getByDisplayValue("Open Resto"), "My Resto");
+    fireEvent.changeText(screen.getByDisplayValue("BookingPro"), "My Resto");
     await flushAutosave();
 
     await act(async () => {
@@ -191,7 +191,7 @@ describe("BrandSettingsCard", () => {
 
   it("never autosaves an empty app name, and says so", async () => {
     render(<BrandSettingsCard {...baseProps} />);
-    fireEvent.changeText(screen.getByDisplayValue("Open Resto"), "");
+    fireEvent.changeText(screen.getByDisplayValue("BookingPro"), "");
     await flushAutosave();
     expect(adminApi.saveBrandSettings).not.toHaveBeenCalled();
     expect(screen.getByText("Not saved: the app name can't be empty.")).toBeTruthy();
@@ -205,7 +205,7 @@ describe("BrandSettingsCard", () => {
     await flushAutosave();
     expect(adminApi.saveBrandSettings).not.toHaveBeenCalled();
     expect(
-      screen.getByText("Not saved: waiting for a full hex colour, like #c2562b.")
+      screen.getByText("Not saved: waiting for a full hex colour, like #1d4ed8.")
     ).toBeTruthy();
 
     fireEvent.changeText(screen.getByDisplayValue("#16a3"), "#16a34a");
@@ -229,7 +229,7 @@ describe("BrandSettingsCard", () => {
       message: "App name cannot exceed 32 characters.",
     });
     render(<BrandSettingsCard {...baseProps} />);
-    fireEvent.changeText(screen.getByDisplayValue("Open Resto"), "My Resto");
+    fireEvent.changeText(screen.getByDisplayValue("BookingPro"), "My Resto");
     await flushAutosave();
     expect(screen.getByText("App name cannot exceed 32 characters.")).toBeTruthy();
     expect(screen.queryByText("Saved")).toBeNull();
@@ -238,7 +238,7 @@ describe("BrandSettingsCard", () => {
   it("shows favicon icon label in subtitle when faviconIcon is set", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: null,
       faviconIcon: "utensils",
     };
@@ -255,7 +255,7 @@ describe("BrandSettingsCard", () => {
   it("pressing an already-selected favicon icon deselects it", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: null,
       faviconIcon: "utensils",
     };
@@ -279,7 +279,7 @@ describe("BrandSettingsCard", () => {
   it("sends an empty faviconIcon when the selected icon is deselected", async () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: null,
       faviconIcon: "utensils",
     };
@@ -300,7 +300,7 @@ describe("BrandSettingsCard", () => {
   it("pre-fills subtitle from brand context and updates it", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: null,
       subtitle: "Welcome to our table",
     };
@@ -324,7 +324,7 @@ describe("BrandSettingsCard", () => {
   // locally — otherwise every later edit would re-send the fields that already landed.
   it("doesn't re-save fields it has already written", async () => {
     render(<BrandSettingsCard {...baseProps} />);
-    fireEvent.changeText(screen.getByDisplayValue("Open Resto"), "My Resto");
+    fireEvent.changeText(screen.getByDisplayValue("BookingPro"), "My Resto");
     await flushAutosave();
     expect(adminApi.saveBrandSettings).toHaveBeenCalledTimes(1);
 
@@ -334,7 +334,7 @@ describe("BrandSettingsCard", () => {
 
   it("flushes a pending edit when the card unmounts", async () => {
     const { unmount } = render(<BrandSettingsCard {...baseProps} />);
-    fireEvent.changeText(screen.getByDisplayValue("Open Resto"), "My Resto");
+    fireEvent.changeText(screen.getByDisplayValue("BookingPro"), "My Resto");
     await act(async () => {
       unmount();
     });
@@ -345,7 +345,7 @@ describe("BrandSettingsCard", () => {
 
   it("syncs its fields when brand context updates", async () => {
     const { rerender } = render(<BrandSettingsCard {...baseProps} />);
-    expect(screen.getByDisplayValue("Open Resto")).toBeTruthy();
+    expect(screen.getByDisplayValue("BookingPro")).toBeTruthy();
     mockBrandData = { primaryColor: "#0a7ea4", appName: "Renamed", headerImageUrl: null };
     await act(async () => {
       rerender(<BrandSettingsCard {...baseProps} />);

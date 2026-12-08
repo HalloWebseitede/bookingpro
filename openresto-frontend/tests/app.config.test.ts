@@ -66,14 +66,14 @@ describe("loadNativeConfig", () => {
 describe("buildExpoConfig without a native config", () => {
   it("keeps the upstream identity and bundled artwork", () => {
     const config = buildExpoConfig({}, null, dir);
-    expect(config.name).toBe("Open Resto");
+    expect(config.name).toBe("BookingPro");
     expect(config.slug).toBe("openresto-frontend");
     expect(config.scheme).toBe("openrestofrontend");
     expect(config.icon).toBe("./assets/images/icon.png");
     expect(config.ios).toEqual({ supportsTablet: true });
     expect(config.android?.package).toBeUndefined();
     expect(config.android?.intentFilters).toBeUndefined();
-    expect(config.android?.adaptiveIcon?.backgroundColor).toBe("#c2562b");
+    expect(config.android?.adaptiveIcon?.backgroundColor).toBe("#1d4ed8");
     expect(config.extra).toBeUndefined();
     expect(config.owner).toBeUndefined();
   });
@@ -179,7 +179,7 @@ describe("default export", () => {
     expect(
       buildConfig({ config: {}, projectRoot: dir, staticConfigPath: null, packageJsonPath: null })
         .name
-    ).toBe("Open Resto");
+    ).toBe("BookingPro");
   });
 
   it("configures expo-notifications with the brand colour and the adaptive foreground as its icon", () => {

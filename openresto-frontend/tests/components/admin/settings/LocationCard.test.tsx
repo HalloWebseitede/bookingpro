@@ -22,7 +22,7 @@ jest.mock("@/api/admin", () => ({
 }));
 
 jest.mock("@/context/BrandContext", () => {
-  const brand = { primaryColor: "#0a7ea4", appName: "Open Resto" };
+  const brand = { primaryColor: "#0a7ea4", appName: "BookingPro" };
   return { useBrand: () => brand };
 });
 

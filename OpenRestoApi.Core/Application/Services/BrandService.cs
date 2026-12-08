@@ -18,8 +18,8 @@ public class BrandService(
 
     private const string DefaultCliPackageUrl = "https://www.npmjs.com/package/openresto-cli";
     private const string DefaultApiDocsUrl =
-        "https://docs.openres.to/api/authentication/";
-    private const string DefaultRepositoryUrl = "https://github.com/karanshukla/openresto";
+        "https://hallo-webseite.de/bookingpro/dokumentation/api/authentication/";
+    private const string DefaultRepositoryUrl = "https://github.com/HalloWebseitede/bookingpro";
 
     /// <summary>
     /// What <see cref="GetWebsiteUrl"/> falls back to when nothing names a public address. It is
@@ -124,8 +124,8 @@ public class BrandService(
         return await _brandRepository.GetAsync()
             ?? new BrandSettings
             {
-                AppName = "Open Resto",
-                PrimaryColor = "#c2562b"
+                AppName = "BookingPro",
+                PrimaryColor = "#1d4ed8"
             };
     }
 

@@ -39,7 +39,7 @@ const onPlatform = (os: string, body: () => void) => {
 };
 
 function renderWallet(wallet?: { apple: boolean; google: boolean }) {
-  brand.mockReturnValue({ appName: "Open Resto", primaryColor: "#0a7ea4", wallet });
+  brand.mockReturnValue({ appName: "BookingPro", primaryColor: "#0a7ea4", wallet });
   return renderWithProviders(<WalletActions bookingRef="ref-1" email="x@y.z" separator={<></>} />);
 }
 

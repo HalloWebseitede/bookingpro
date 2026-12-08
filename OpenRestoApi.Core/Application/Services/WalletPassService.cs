@@ -19,7 +19,7 @@ public class WalletPassService(
     BrandService brandService,
     ISystemClock clock)
 {
-    private const string DefaultPrimaryColor = "#c2562b";
+    private const string DefaultPrimaryColor = "#1d4ed8";
 
     public WalletAvailabilityResponse Availability() => new()
     {
@@ -97,7 +97,7 @@ public class WalletPassService(
         TimeZoneInfo tz = TimeZoneHelper.Resolve(restaurant.Timezone);
         DateTimeOffset starts = ToOffset(booking.Date, tz);
         DateTimeOffset ends = ToOffset(booking.EndTime ?? booking.Date.AddMinutes(restaurant.DefaultBookingDurationMinutes), tz);
-        string appName = brand.AppName ?? "Open Resto";
+        string appName = brand.AppName ?? "BookingPro";
 
         return Task.FromResult(new PassContent(
             SerialNumber: $"{restaurant.Id}-{booking.BookingRef}",

@@ -71,7 +71,19 @@ export default function Footer() {
             </View>
           )}
 
-          {brand.privacyPolicyUrl && (
+          <Link href={"/legal/impressum" as const} asChild>
+            <Pressable
+              accessibilityRole="link"
+              accessibilityLabel={t("common.footer.imprint")}
+              hitSlop={10}
+              style={styles.adminBtn}
+            >
+              <ThemedText style={[styles.adminText, { color: colors.muted }]}>
+                {t("common.footer.imprint")}
+              </ThemedText>
+            </Pressable>
+          </Link>
+          {brand.privacyPolicyUrl ? (
             <Pressable
               onPress={() => openExternal(brand.privacyPolicyUrl!)}
               accessibilityRole="link"
@@ -84,6 +96,19 @@ export default function Footer() {
                 {t("common.footer.privacyPolicy")}
               </ThemedText>
             </Pressable>
+          ) : (
+            <Link href={"/legal/datenschutz" as const} asChild>
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel={t("common.footer.privacyLabel")}
+                hitSlop={10}
+                style={styles.adminBtn}
+              >
+                <ThemedText style={[styles.adminText, { color: colors.muted }]}>
+                  {t("common.footer.privacyLabel")}
+                </ThemedText>
+              </Pressable>
+            </Link>
           )}
 
           <Link href={"/admin/dashboard" as const} asChild>

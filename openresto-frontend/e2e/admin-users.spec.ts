@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Locator, type Page } from "@playwright/test";
-import { gotoAdminDashboard, expectVisibleWithReload } from "./helpers";
+import { gotoAdminDashboard, expectVisibleWithReload, newEnglishContext } from "./helpers";
 
 /**
  * Owner-only user management: invite a colleague, change their role, deactivate them.
@@ -18,7 +18,7 @@ const INVITED_NAME = "Alex Rivera";
 
 /** A signed-in browser context for the invited user, independent of the Owner's cookie. */
 async function signInAs(browser: Browser, email: string, password: string) {
-  const ctx = await browser.newContext({ baseURL: "http://localhost:5062" });
+  const ctx = await newEnglishContext(browser, { baseURL: "http://localhost:5062" });
   const res = await ctx.request.post("/api/admin/auth/login", { data: { email, password } });
   return { ctx, ok: res.ok(), status: res.status() };
 }

@@ -3,12 +3,12 @@
  * mirrors the backend role matrix. Adding a language is one entry here, one entry in
  * `SupportedLocales.cs`, and one JSON file under `locales/`.
  */
-export const SUPPORTED_LOCALES = ["en", "fr", "es", "de", "nl"] as const;
+export const SUPPORTED_LOCALES = ["de", "en", "fr", "es", "nl"] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
 /** The locale served when nothing configured resolves to a supported value. */
-export const DEFAULT_LOCALE: SupportedLocale = "en";
+export const DEFAULT_LOCALE: SupportedLocale = "de";
 
 /**
  * Each label is written in its OWN language, not translated — the convention every

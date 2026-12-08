@@ -18,7 +18,7 @@ jest.mock("@/utils/reminderRegistry", () => ({
   forgetReminder: jest.fn(),
 }));
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ appName: "Open Resto", primaryColor: "#000", webPushPublicKey: "KEY" }),
+  useBrand: () => ({ appName: "BookingPro", primaryColor: "#000", webPushPublicKey: "KEY" }),
 }));
 jest.mock("@/context/LocaleContext", () => ({
   useLocale: () => ({ locale: "fr", setLocale: jest.fn() }),

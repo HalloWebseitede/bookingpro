@@ -21,7 +21,7 @@ jest.mock("react-native-safe-area-context", () => {
 });
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ appName: "Open Resto", primaryColor: "#0a7ea4" }),
+  useBrand: () => ({ appName: "BookingPro", primaryColor: "#0a7ea4" }),
 }));
 
 jest.mock("@/api/restaurants", () => ({ fetchSocialLinks: jest.fn().mockResolvedValue([]) }));
@@ -89,7 +89,7 @@ afterEach(() => {
  */
 describe("the guest route groups", () => {
   it("are the three tabs and nothing else, so no route sits outside a tab", () => {
-    expect(fs.readdirSync(USER_DIR).sort()).toEqual([...GROUPS, "_layout.tsx"].sort());
+    expect(fs.readdirSync(USER_DIR).sort()).toEqual([...GROUPS, "_layout.tsx", "legal"].sort());
   });
 
   it.each(GROUPS)("%s registers only routes that exist on disk under it", (group) => {
@@ -111,7 +111,7 @@ describe("the Home tab", () => {
     expect(optionsFor("index")).toMatchObject({
       headerShown: false,
       gestureEnabled: false,
-      title: "Open Resto",
+      title: "BookingPro",
     });
   });
 

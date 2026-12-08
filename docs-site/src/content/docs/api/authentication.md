@@ -67,7 +67,7 @@ curl -X POST -H "X-API-Key: $OPENRESTO_API_KEY" -H "Content-Type: application/js
   https://bookings.example.com/api/admin/bookings
 ```
 
-The [API reference](/api/reference/) documents every endpoint, parameter, and response schema. It is generated from the running API and checked in CI for drift. You can also import the committed OpenAPI specification at [`openresto-cli/openapi/v1.json`](https://github.com/karanshukla/openresto/blob/main/openresto-cli/openapi/v1.json) into Postman, Insomnia, or a client generator.
+The [API reference](/api/reference/) documents every endpoint, parameter, and response schema. It is generated from the running API and checked in CI for drift. You can also import the committed OpenAPI specification at [`openresto-cli/openapi/v1.json`](https://github.com/HalloWebseitede/bookingpro/blob/main/openresto-cli/openapi/v1.json) into Postman, Insomnia, or a client generator.
 
 ## Permissions
 
@@ -148,5 +148,5 @@ Requests with an API key receive a higher rate limit than unkeyed traffic (1000 
 
 ## See also
 
-- [`openresto-cli`](https://github.com/karanshukla/openresto/tree/main/openresto-cli): Official CLI client with named profiles, hidden-input login, and table or `--json` output.
+- [`openresto-cli`](https://github.com/HalloWebseitede/bookingpro/tree/main/openresto-cli): Official CLI client with named profiles, hidden-input login, and table or `--json` output.
 - [API reference](/api/reference/): Complete endpoint, parameter, and response documentation generated from the OpenAPI spec.

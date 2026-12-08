@@ -2,6 +2,7 @@ import i18n, { type BackendModule } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { DEFAULT_LOCALE } from "@/constants/locales";
 import { localeLoaders } from "@/i18n/loaders";
+import de from "@/locales/de.json";
 import en from "@/locales/en.json";
 
 /**
@@ -28,7 +29,7 @@ i18n
   .use(lazyLocales)
   .use(initReactI18next)
   .init({
-    resources: { en: { translation: en } },
+    resources: { de: { translation: de }, en: { translation: en } },
     partialBundledLanguages: true,
     lng: DEFAULT_LOCALE,
     fallbackLng: DEFAULT_LOCALE,

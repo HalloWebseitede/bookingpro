@@ -1,5 +1,5 @@
 {
-  "name": "openresto",
+  "name": "bookingpro",
   "version": "2.8.0",
   "description": "A self-hosted restaurant booking management system. Customers browse restaurants, hold tables in real-time, and book instantly. Admins manage reservations, tables, sections, and bookings. Check metrics, map seating, and manage customer notes. This app works locally or in a controlled cloud environment with a simple self-hosted deployment stack.",
   "main": "index.js",
@@ -12,7 +12,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/karanshukla/openresto.git"
+    "url": "git+https://github.com/HalloWebseitede/bookingpro.git"
   },
   "keywords": [],
   "author": "",
@@ -22,9 +22,9 @@
     "node": ">=24.15.0"
   },
   "bugs": {
-    "url": "https://github.com/karanshukla/openresto/issues"
+    "url": "https://github.com/HalloWebseitede/bookingpro/issues"
   },
-  "homepage": "https://github.com/karanshukla/openresto#readme",
+  "homepage": "https://github.com/HalloWebseitede/bookingpro#readme",
   "devDependencies": {
     "concurrently": "^10.1.0",
     "husky": "^9.1.7",

@@ -12,7 +12,9 @@ public sealed class EmailTemplateService : IEmailTemplateService
     // The en-dash (U+2013) is verbatim from the original inline subject and is deliberately not
     // a hyphen.
     public string BuildConfirmationSubject(Restaurant restaurant, string locale = "en") =>
-        IsDutch(locale) ? $"Reservering bevestigd \u2013 {restaurant.Name}" : $"Booking confirmed \u2013 {restaurant.Name}";
+        IsDutch(locale) ? $"Reservering bevestigd \u2013 {restaurant.Name}"
+        : IsGerman(locale) ? $"Buchung best\u00e4tigt \u2013 {restaurant.Name}"
+        : $"Booking confirmed \u2013 {restaurant.Name}";
 
     public string BuildConfirmationEmail(Booking booking, Restaurant restaurant, BrandSettings brand, string websiteUrl, string locale = "en")
     {
@@ -23,8 +25,8 @@ public sealed class EmailTemplateService : IEmailTemplateService
         DateTime localEndDate = TimeZoneHelper.ConvertUtcToLocal(booking.EndTime!.Value, restaurant.Timezone);
         string timeRangeStr = DateFormatter.FormatTimeRange(localDate, localEndDate, locale);
 
-        string primaryColor = brand.PrimaryColor ?? "#c2562b";
-        string appName = brand.AppName ?? "Open Resto";
+        string primaryColor = brand.PrimaryColor ?? "#1d4ed8";
+        string appName = brand.AppName ?? "BookingPro";
         string cleanWebsiteUrl = websiteUrl.TrimEnd('/');
         string lookupUrl = BookingLinks.Confirmation(cleanWebsiteUrl, booking);
 
@@ -166,8 +168,8 @@ public sealed class EmailTemplateService : IEmailTemplateService
             ? DateFormatter.FormatTimeRange(localDate, TimeZoneHelper.ConvertUtcToLocal(end, restaurant.Timezone), locale)
             : DateFormatter.FormatTime(localDate, locale);
 
-        string primaryColor = brand.PrimaryColor ?? "#c2562b";
-        string appName = brand.AppName ?? "Open Resto";
+        string primaryColor = brand.PrimaryColor ?? "#1d4ed8";
+        string appName = brand.AppName ?? "BookingPro";
         string cleanWebsiteUrl = websiteUrl.TrimEnd('/');
         string adminUrl = $"{cleanWebsiteUrl}/admin/bookings?query={Uri.EscapeDataString(booking.BookingRef ?? "")}";
 
@@ -240,8 +242,47 @@ public sealed class EmailTemplateService : IEmailTemplateService
     }
 
     private static bool IsDutch(string? locale) => string.Equals(locale, "nl", StringComparison.OrdinalIgnoreCase);
+    private static bool IsGerman(string? locale) => string.Equals(locale, "de", StringComparison.OrdinalIgnoreCase);
 
-    private static string L(string? locale, string english, string dutch) => IsDutch(locale) ? dutch : english;
+    /// <summary>
+    /// German renderings for every guest- and staff-facing literal in this file, keyed by the
+    /// English source string. Lookup by exact ordinal match with English fallback, so a missed
+    /// key degrades to English instead of breaking the mail.
+    /// </summary>
+    private static readonly Dictionary<string, string> GermanEmailTexts = new(StringComparer.Ordinal)
+    {
+        ["Booking Confirmed"] = "Buchung best\u00e4tigt",
+        ["New booking"] = "Neue Reservierung",
+        ["Booking cancelled"] = "Reservierung storniert",
+        ["A guest has cancelled their booking. The table is free again."] = "Ein Gast hat die Reservierung storniert. Der Tisch ist wieder frei.",
+        ["A guest has just booked a table online."] = "Ein Gast hat soeben online einen Tisch reserviert.",
+        ["Location"] = "Adresse",
+        ["Get directions"] = "Route anzeigen",
+        ["Section"] = "Bereich",
+        ["Table"] = "Tisch",
+        ["Special requests"] = "Besondere W\u00fcnsche",
+        ["You're all set!"] = "Ihre Reservierung ist best\u00e4tigt!",
+        ["You're all set,"] = "Sch\u00f6n, dass Sie kommen,",
+        ["We're looking forward to seeing you."] = "Wir freuen uns auf Ihren Besuch.",
+        ["Reference"] = "Referenz",
+        ["Date"] = "Datum",
+        ["Time"] = "Uhrzeit",
+        ["Guests"] = "G\u00e4ste",
+        ["Guest"] = "Gast",
+        ["guest"] = "Gast",
+        ["guests"] = "G\u00e4ste",
+        ["Manage your booking"] = "Reservierung verwalten",
+        ["Need to change or cancel your reservation?"] = "M\u00f6chten Sie Ihre Reservierung \u00e4ndern oder stornieren?",
+        ["Use the link above or visit our website."] = "Nutzen Sie den Link oben oder rufen Sie unsere Website auf.",
+        ["at"] = "um",
+        ["Party size"] = "Personenanzahl",
+        ["Open in the admin"] = "Im Admin \u00f6ffnen",
+    };
+
+    private static string L(string? locale, string english, string dutch) =>
+        IsDutch(locale) ? dutch
+        : IsGerman(locale) ? GermanEmailTexts.GetValueOrDefault(english, english)
+        : english;
 
     private static string Row(string label, string? value)
         => string.IsNullOrWhiteSpace(value)

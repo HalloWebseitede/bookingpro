@@ -84,7 +84,7 @@ public class RestaurantBookingAlertServiceTests
         await CreateService(db, email, AlertsOn()).SendBookingCreatedAsync(booking);
 
         Assert.Equal("front@bistro.test", to);
-        Assert.StartsWith("New booking", subject);
+        Assert.StartsWith("Neue Reservierung", subject);
         Assert.Contains("Bistro", subject);
         // Reloaded from the row, so the seating the detached entity never carried is in the body.
         Assert.Contains("Terrace", body);
@@ -115,7 +115,7 @@ public class RestaurantBookingAlertServiceTests
 
         await CreateService(db, email, AlertsOn()).SendBookingCancelledAsync(booking);
 
-        Assert.StartsWith("Booking cancelled", subject);
+        Assert.StartsWith("Reservierung storniert", subject);
     }
 
     [Fact]

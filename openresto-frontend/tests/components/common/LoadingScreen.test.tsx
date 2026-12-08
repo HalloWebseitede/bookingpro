@@ -10,14 +10,14 @@ jest.mock("@/hooks/use-color-scheme", () => ({
   useColorScheme: jest.fn(() => "light"),
 }));
 
-const brand = { primaryColor: "#0a7ea4", appName: "Open Resto" };
+const brand = { primaryColor: "#0a7ea4", appName: "BookingPro" };
 
 describe("LoadingScreen", () => {
   it("renders test-mode fallback with default message", () => {
     render(<LoadingScreen brand={brand} />);
     expect(screen.getByTestId("loading-screen")).toBeTruthy();
     expect(screen.getByText("Preparing your table...")).toBeTruthy();
-    expect(screen.getByText("Open Resto")).toBeTruthy();
+    expect(screen.getByText("BookingPro")).toBeTruthy();
   });
 
   it("renders custom message", () => {

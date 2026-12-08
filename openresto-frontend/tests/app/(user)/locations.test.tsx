@@ -40,7 +40,7 @@ jest.mock("@/components/restaurant/LocationsScreen", () => ({
 }));
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ appName: "Open Resto" }),
+  useBrand: () => ({ appName: "BookingPro" }),
 }));
 
 import LocationsIndexScreen from "@/app/(user)/(locations)/locations/index";
@@ -68,7 +68,7 @@ describe("LocationsDetailScreen", () => {
   it("titles the screen with the brand name", () => {
     mockParams = { id: "7" };
     render(<LocationsDetailScreen />);
-    expect(mockScreenOptions).toEqual({ title: "Open Resto" });
+    expect(mockScreenOptions).toEqual({ title: "BookingPro" });
   });
 
   // #428: the detail route is pushed over a tab root and so has a native header above it,

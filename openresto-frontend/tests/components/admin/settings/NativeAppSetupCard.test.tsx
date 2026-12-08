@@ -16,7 +16,7 @@ import type { Brand } from "@/types";
 const colorScheme = { current: "light" as "light" | "dark" };
 jest.mock("@/hooks/use-color-scheme", () => ({ useColorScheme: () => colorScheme.current }));
 
-const brand = { current: { appName: "Open Resto", primaryColor: "#0a7ea4" } as Brand };
+const brand = { current: { appName: "BookingPro", primaryColor: "#0a7ea4" } as Brand };
 jest.mock("@/context/BrandContext", () => ({
   useBrand: () => brand.current,
 }));
@@ -39,7 +39,7 @@ describe("NativeAppSetupCard", () => {
     jest.clearAllMocks();
     asWeb();
     colorScheme.current = "light";
-    brand.current = { appName: "Open Resto", primaryColor: "#0a7ea4" } as Brand;
+    brand.current = { appName: "BookingPro", primaryColor: "#0a7ea4" } as Brand;
     Object.assign(navigator, { clipboard: { writeText: jest.fn().mockResolvedValue(undefined) } });
   });
 
@@ -145,16 +145,16 @@ describe("NativeAppSetupCard", () => {
 
   it("offers the guide at the configured repository", () => {
     brand.current = {
-      appName: "Open Resto",
+      appName: "BookingPro",
       primaryColor: "#0a7ea4",
-      repositoryUrl: "https://github.com/karanshukla/openresto/",
+      repositoryUrl: "https://github.com/HalloWebseitede/bookingpro/",
     } as Brand;
     const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
     render(<NativeAppSetupCard {...baseProps} serverUrl="https://x.example.com" />);
 
     fireEvent.press(screen.getByTestId("native-app-guide-link"));
     expect(openURL).toHaveBeenCalledWith(
-      "https://github.com/karanshukla/openresto/blob/main/docs-site/src/content/docs/guides/native-app.md"
+      "https://github.com/HalloWebseitede/bookingpro/blob/main/docs-site/src/content/docs/guides/native-app.md"
     );
   });
 

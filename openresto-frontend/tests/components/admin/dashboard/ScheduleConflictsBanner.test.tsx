@@ -8,7 +8,7 @@ jest.mock("expo-router", () => ({
 }));
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "Open Resto" }),
+  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "BookingPro" }),
 }));
 
 describe("ScheduleConflictsBanner", () => {

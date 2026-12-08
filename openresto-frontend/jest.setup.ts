@@ -13,7 +13,7 @@
 // imports `LocaleContext`, which imports this module — but most component tests render a
 // screen directly, without going through `_layout.tsx` or `LocaleProvider`, so `t()` would
 // otherwise hit an uninitialized instance.
-import "@/i18n";
+import i18n from "@/i18n";
 
 // Theme hook — every screen/component reads color scheme via this. Pinned to
 // "light" so snapshot/text assertions are deterministic across the suite.
@@ -68,7 +68,7 @@ jest.mock("expo-network", () => ({
 global.fetch = jest.fn(() =>
   Promise.resolve({
     ok: true,
-    json: () => Promise.resolve({ appName: "Open Resto", primaryColor: "#c2562b" }),
+    json: () => Promise.resolve({ appName: "BookingPro", primaryColor: "#1d4ed8" }),
   })
 ) as jest.Mock;
 
@@ -172,3 +172,7 @@ jest.mock("expo-router/unstable-native-tabs", () => {
   };
   act(() => renderer!.unmount());
 }
+
+// German is the product default, but the unit suite asserts against the English catalog.
+// Both bundles ship statically, so switching language here resolves synchronously.
+i18n.changeLanguage("en");

@@ -9,13 +9,13 @@
     "booking",
     "cli"
   ],
-  "homepage": "https://github.com/karanshukla/openresto/tree/main/openresto-cli#readme",
+  "homepage": "https://github.com/HalloWebseitede/bookingpro/tree/main/openresto-cli#readme",
   "bugs": {
-    "url": "https://github.com/karanshukla/openresto/issues"
+    "url": "https://github.com/HalloWebseitede/bookingpro/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/karanshukla/openresto.git",
+    "url": "git+https://github.com/HalloWebseitede/bookingpro.git",
     "directory": "openresto-cli"
   },
   "license": "MIT",

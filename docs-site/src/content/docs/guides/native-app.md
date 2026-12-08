@@ -63,7 +63,7 @@ Each build is bound to one server URL. If you change domains later, you must reb
 
 - **Public HTTPS server:** Universal Links and iOS App Transport Security require `https`. The generator only permits plain `http` for `localhost`.
 - **Brand icon:** Pick an icon under **Admin → Settings → Brand** so the generator can download both app icons from your server. Without one, OpenResto's default artwork is used, or you can pass custom PNGs in step 1.
-- **Node 24 and matching repo checkout:** Clone the repository at the same release tag as your server (`git clone --branch v2.4.0 https://github.com/karanshukla/openresto`). The app version comes from `openresto-frontend/package.json`, so a `v2.4.0` checkout produces version `2.4.0`.
+- **Node 24 and matching repo checkout:** Clone the repository at the same release tag as your server (`git clone --branch v2.4.0 https://github.com/HalloWebseitede/bookingpro`). The app version comes from `openresto-frontend/package.json`, so a `v2.4.0` checkout produces version `2.4.0`.
 - **[Expo account](https://expo.dev):** Required for EAS Build. Cloud builds run from any OS; `eas build --local` works on Linux for Android and macOS for iOS.
 - **Developer accounts:** Google Play Console for Android; Apple Developer Program membership for iOS.
 
@@ -282,7 +282,7 @@ App store updates take longer than `docker compose pull`. Because the guest API 
 
 Guest requests are rate-limited per client IP: 120 requests/minute for browsing and booking, and 10 requests/minute for reference lookups. Mobile devices on the same carrier or venue Wi-Fi often share a public IP, which can trigger `"too many requests"` errors on busy nights.
 
-These limits are built in and not configurable via `.env`. First confirm your reverse proxy forwards `X-Forwarded-For` (see [HTTPS](/self-hosting/https/)); if guests still hit limits, [open an issue](https://github.com/karanshukla/openresto/issues).
+These limits are built in and not configurable via `.env`. First confirm your reverse proxy forwards `X-Forwarded-For` (see [HTTPS](/self-hosting/https/)); if guests still hit limits, [open an issue](https://github.com/HalloWebseitede/bookingpro/issues).
 
 ## Reference
 

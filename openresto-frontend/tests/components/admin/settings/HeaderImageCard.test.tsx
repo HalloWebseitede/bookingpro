@@ -23,7 +23,7 @@ let mockBrandData: {
   headerImageFit?: string;
 } = {
   primaryColor: "#0a7ea4",
-  appName: "Open Resto",
+  appName: "BookingPro",
   headerImageUrl: null,
 };
 
@@ -68,7 +68,7 @@ describe("HeaderImageCard", () => {
       ok: true,
       data: { message: "Saved." },
     });
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto", headerImageUrl: null };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro", headerImageUrl: null };
   });
 
   it("renders with the Homepage Header title", () => {
@@ -84,7 +84,7 @@ describe("HeaderImageCard", () => {
   it("summarises the image and its fit once one is set", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: "https://example.com/hero.jpg",
       headerImageFit: "Contain",
     };
@@ -168,7 +168,7 @@ describe("HeaderImageCard", () => {
   it("shows Change and Remove buttons when a hero image exists", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: "https://example.com/hero.jpg",
     };
     render(<HeaderImageCard {...baseProps} />);
@@ -179,7 +179,7 @@ describe("HeaderImageCard", () => {
   it("calls deleteHeroImage and shows success message when Remove is pressed", async () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: "https://example.com/hero.jpg",
     };
     (adminApi.deleteHeroImage as jest.Mock).mockResolvedValue(true);
@@ -210,7 +210,7 @@ describe("HeaderImageCard", () => {
   it("pre-fills headerImageFit from brand context", () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: null,
       headerImageFit: "Contain",
     };
@@ -243,7 +243,7 @@ describe("HeaderImageCard", () => {
     expect(screen.getByText(/No image/)).toBeTruthy();
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       headerImageUrl: "https://example.com/hero.jpg",
       headerImageFit: "Contain",
     };

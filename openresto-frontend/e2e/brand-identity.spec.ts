@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { gotoAdminDashboard } from "./helpers";
 
 const TEST_APP_NAME = "E2E Bränd Café";
-const TEST_PRIMARY = "#16a34a"; // Tailwind green-600 — distinct from the seeded #c2562b
+const TEST_PRIMARY = "#16a34a"; // Tailwind green-600 — distinct from the seeded #1d4ed8
 
 interface BrandDto {
   appName: string;
@@ -53,10 +53,10 @@ test.describe("Brand identity (UI)", () => {
 
     // The Brand Identity card's App Name + Primary Color inputs. `exact` matters on the app
     // name: getByPlaceholder is a substring match, and the Footer card's copyright placeholder
-    // is built from the app name ("© 2026 Open Resto. All rights reserved."), so both inputs
+    // is built from the app name ("© 2026 BookingPro. All rights reserved."), so both inputs
     // match once that card is expanded.
-    await page.getByPlaceholder("Open Resto", { exact: true }).fill(TEST_APP_NAME);
-    await page.getByPlaceholder("#c2562b").fill(TEST_PRIMARY);
+    await page.getByPlaceholder("BookingPro", { exact: true }).fill(TEST_APP_NAME);
+    await page.getByPlaceholder("#1d4ed8").fill(TEST_PRIMARY);
 
     // There is no Save button: the card writes itself once typing stops, and its status
     // corner is the only signal that the write landed.

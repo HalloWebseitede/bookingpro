@@ -12,7 +12,7 @@ jest.mock("@/hooks/use-color-scheme", () => ({
 }));
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: jest.fn(() => ({ appName: "Open Resto", primaryColor: "#0a7ea4" })),
+  useBrand: jest.fn(() => ({ appName: "BookingPro", primaryColor: "#0a7ea4" })),
 }));
 
 describe("AlertModal", () => {
@@ -25,7 +25,7 @@ describe("AlertModal", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     (useColorScheme as jest.Mock).mockReturnValue("light");
-    (useBrand as jest.Mock).mockReturnValue({ appName: "Open Resto", primaryColor: "#0a7ea4" });
+    (useBrand as jest.Mock).mockReturnValue({ appName: "BookingPro", primaryColor: "#0a7ea4" });
   });
 
   it("renders title and message when visible", () => {
@@ -62,7 +62,7 @@ describe("AlertModal", () => {
   });
 
   it("falls back to the default button color when the brand has no primary color", () => {
-    (useBrand as jest.Mock).mockReturnValue({ appName: "Open Resto", primaryColor: "" });
+    (useBrand as jest.Mock).mockReturnValue({ appName: "BookingPro", primaryColor: "" });
     render(<AlertModal {...defaultProps} />);
     expect(screen.getByText("OK")).toBeTruthy();
   });

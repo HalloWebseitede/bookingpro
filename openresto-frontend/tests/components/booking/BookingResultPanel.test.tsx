@@ -236,7 +236,7 @@ describe("BookingResultPanel", () => {
       Object.defineProperty(Platform, "OS", { get: () => "ios", configurable: true });
       (global.fetch as jest.Mock) = jest.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({ appName: "Open Resto", websiteUrl: "https://bookings.example.com/" }),
+        json: async () => ({ appName: "BookingPro", websiteUrl: "https://bookings.example.com/" }),
       });
       const shareSpy = jest
         .spyOn(Share, "share")
@@ -474,7 +474,7 @@ describe("BookingResultPanel", () => {
     const brandFetch = jest.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
-        appName: "Open Resto",
+        appName: "BookingPro",
         primaryColor: "#0a7ea4",
         wallet: { apple: true, google: true },
       }),

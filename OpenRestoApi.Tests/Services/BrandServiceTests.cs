@@ -28,7 +28,7 @@ public class BrandServiceTests
         using AppDbContext db = TestDbFactory.Create(nameof(GetAsync_ReturnsDefault_WhenEmpty));
         var svc = CreateService(db);
         BrandSettings result = await svc.GetAsync();
-        Assert.Equal("Open Resto", result.AppName);
+        Assert.Equal("BookingPro", result.AppName);
     }
 
     [Fact]
@@ -403,15 +403,15 @@ public class BrandServiceTests
     }
 
     [Fact]
-    public void GetDefaultLocale_FallsBackToEnglish_WhenEnvVarUnsupported()
+    public void GetDefaultLocale_FallsBackToDefault_WhenEnvVarUnsupported()
     {
-        var svc = CreateService(TestDbFactory.Create(nameof(GetDefaultLocale_FallsBackToEnglish_WhenEnvVarUnsupported)));
+        var svc = CreateService(TestDbFactory.Create(nameof(GetDefaultLocale_FallsBackToDefault_WhenEnvVarUnsupported)));
         Environment.SetEnvironmentVariable("OPENRESTO_DEFAULT_LOCALE", "klingon");
 
         try
         {
             string result = svc.GetDefaultLocale();
-            Assert.Equal("en", result);
+            Assert.Equal("de", result);
         }
         finally
         {
@@ -420,14 +420,14 @@ public class BrandServiceTests
     }
 
     [Fact]
-    public void GetDefaultLocale_FallsBackToEnglish_WhenUnset()
+    public void GetDefaultLocale_FallsBackToDefault_WhenUnset()
     {
-        var svc = CreateService(TestDbFactory.Create(nameof(GetDefaultLocale_FallsBackToEnglish_WhenUnset)));
+        var svc = CreateService(TestDbFactory.Create(nameof(GetDefaultLocale_FallsBackToDefault_WhenUnset)));
         Environment.SetEnvironmentVariable("OPENRESTO_DEFAULT_LOCALE", null);
 
         string result = svc.GetDefaultLocale();
 
-        Assert.Equal("en", result);
+        Assert.Equal("de", result);
     }
 
     [Fact]
@@ -549,10 +549,10 @@ public class BrandServiceTests
     {
         var svc = CreateService(TestDbFactory.Create(nameof(GetRepositoryUrl_FallsBackToUpstream_WhenUnset)));
 
-        Assert.Equal("https://github.com/karanshukla/openresto", svc.GetRepositoryUrl());
+        Assert.Equal("https://github.com/HalloWebseitede/bookingpro", svc.GetRepositoryUrl());
         Assert.Equal("https://www.npmjs.com/package/openresto-cli", svc.GetCliPackageUrl());
         Assert.Equal(
-            "https://docs.openres.to/api/authentication/",
+            "https://hallo-webseite.de/bookingpro/dokumentation/api/authentication/",
             svc.GetApiDocsUrl());
     }
 
@@ -563,7 +563,7 @@ public class BrandServiceTests
         config.Setup(c => c["Links:Repository"]).Returns("javascript:alert(1)");
         var svc = CreateService(TestDbFactory.Create(nameof(GetRepositoryUrl_IgnoresNonWebScheme)), config.Object);
 
-        Assert.Equal("https://github.com/karanshukla/openresto", svc.GetRepositoryUrl());
+        Assert.Equal("https://github.com/HalloWebseitede/bookingpro", svc.GetRepositoryUrl());
     }
 
     [Fact]
@@ -573,14 +573,14 @@ public class BrandServiceTests
         config.Setup(c => c["Links:Repository"]).Returns("   ");
         var svc = CreateService(TestDbFactory.Create(nameof(GetRepositoryUrl_IgnoresBlankValue)), config.Object);
 
-        Assert.Equal("https://github.com/karanshukla/openresto", svc.GetRepositoryUrl());
+        Assert.Equal("https://github.com/HalloWebseitede/bookingpro", svc.GetRepositoryUrl());
     }
 
     [Theory]
-    [InlineData("openres.to/privacy")]
+    [InlineData("hallo-webseite.de/privacy")]
     [InlineData("/privacy")]
     [InlineData("javascript:alert(1)")]
-    [InlineData("mailto:privacy@openres.to")]
+    [InlineData("mailto:privacy@hallo-webseite.de")]
     public async Task SaveAsync_Throws_WhenPrivacyPolicyUrlIsNotAnAbsoluteWebUrl(string url)
     {
         using AppDbContext db = TestDbFactory.Create(
@@ -599,9 +599,9 @@ public class BrandServiceTests
         using AppDbContext db = TestDbFactory.Create(nameof(SaveAsync_PersistsPrivacyPolicyUrl));
         var svc = CreateService(db);
 
-        await svc.SaveAsync(null, null, null, privacyPolicyUrl: " https://openres.to/privacy ");
+        await svc.SaveAsync(null, null, null, privacyPolicyUrl: " https://hallo-webseite.de/privacy ");
 
-        Assert.Equal("https://openres.to/privacy", (await svc.GetAsync()).PrivacyPolicyUrl);
+        Assert.Equal("https://hallo-webseite.de/privacy", (await svc.GetAsync()).PrivacyPolicyUrl);
     }
 
     [Fact]
@@ -609,7 +609,7 @@ public class BrandServiceTests
     {
         using AppDbContext db = TestDbFactory.Create(nameof(SaveAsync_ClearsPrivacyPolicyUrl_WhenBlank));
         var svc = CreateService(db);
-        await svc.SaveAsync(null, null, null, privacyPolicyUrl: "https://openres.to/privacy");
+        await svc.SaveAsync(null, null, null, privacyPolicyUrl: "https://hallo-webseite.de/privacy");
 
         await svc.SaveAsync(null, null, null, privacyPolicyUrl: "");
 

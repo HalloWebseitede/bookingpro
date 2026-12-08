@@ -80,9 +80,9 @@ describe("Footer", () => {
     expect(screen.getByText("Admin")).toBeTruthy();
   });
 
-  it("renders no privacy policy link when the brand configures none", () => {
+  it("links the built-in privacy page when the brand configures none", () => {
     render(<Footer />);
-    expect(screen.queryByLabelText("Privacy policy")).toBeNull();
+    expect(screen.getByLabelText("Privacy policy")).toBeTruthy();
   });
 
   it("renders a privacy policy link when the brand configures one, and opens it externally", () => {

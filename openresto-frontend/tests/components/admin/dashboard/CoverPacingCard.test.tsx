@@ -4,7 +4,7 @@ import { CoverPacingCard } from "@/components/admin/dashboard/CoverPacingCard";
 import type { LocationPacingDto } from "@/api/admin";
 
 jest.mock("@/context/BrandContext", () => ({
-  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "Open Resto" }),
+  useBrand: () => ({ primaryColor: "#0a7ea4", appName: "BookingPro" }),
 }));
 
 const capped = (slots: LocationPacingDto["slots"]): LocationPacingDto => ({

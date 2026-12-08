@@ -259,8 +259,8 @@ export async function fetchBrand(serverUrl, fetchImpl) {
   }
   const brand = await response.json();
   return {
-    appName: brand.appName || "Open Resto",
-    primaryColor: brand.primaryColor || "#c2562b",
+    appName: brand.appName || "BookingPro",
+    primaryColor: brand.primaryColor || "#1d4ed8",
     hasIcon: Boolean(brand.faviconIcon),
   };
 }

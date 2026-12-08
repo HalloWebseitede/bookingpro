@@ -10,11 +10,11 @@ jest.mock("@/hooks/use-color-scheme", () => ({ useColorScheme: () => colorScheme
 
 const brand: { current: Brand } = {
   current: {
-    appName: "Open Resto",
+    appName: "BookingPro",
     primaryColor: "#0a7ea4",
     cliPackageUrl: "https://www.npmjs.com/package/openresto-cli",
-    apiDocsUrl: "https://github.com/karanshukla/openresto/blob/main/docs/http-api.md",
-    repositoryUrl: "https://github.com/karanshukla/openresto",
+    apiDocsUrl: "https://github.com/HalloWebseitede/bookingpro/blob/main/docs/http-api.md",
+    repositoryUrl: "https://github.com/HalloWebseitede/bookingpro",
   },
 };
 
@@ -36,11 +36,11 @@ describe("ApiKeyUsageCard", () => {
     Object.defineProperty(Platform, "OS", { get: () => "web", configurable: true });
     colorScheme.current = "light";
     brand.current = {
-      appName: "Open Resto",
+      appName: "BookingPro",
       primaryColor: "#0a7ea4",
       cliPackageUrl: "https://www.npmjs.com/package/openresto-cli",
-      apiDocsUrl: "https://github.com/karanshukla/openresto/blob/main/docs/http-api.md",
-      repositoryUrl: "https://github.com/karanshukla/openresto",
+      apiDocsUrl: "https://github.com/HalloWebseitede/bookingpro/blob/main/docs/http-api.md",
+      repositoryUrl: "https://github.com/HalloWebseitede/bookingpro",
     };
   });
 
@@ -89,9 +89,9 @@ describe("ApiKeyUsageCard", () => {
     expect(openURL).toHaveBeenNthCalledWith(1, "https://www.npmjs.com/package/openresto-cli");
     expect(openURL).toHaveBeenNthCalledWith(
       2,
-      "https://github.com/karanshukla/openresto/blob/main/docs/http-api.md"
+      "https://github.com/HalloWebseitede/bookingpro/blob/main/docs/http-api.md"
     );
-    expect(openURL).toHaveBeenNthCalledWith(3, "https://github.com/karanshukla/openresto");
+    expect(openURL).toHaveBeenNthCalledWith(3, "https://github.com/HalloWebseitede/bookingpro");
   });
 
   it("offers only the destinations the server resolved", () => {
@@ -105,7 +105,7 @@ describe("ApiKeyUsageCard", () => {
 
   it("drops the links section when the server resolved none of them", () => {
     brand.current = {
-      appName: "Open Resto",
+      appName: "BookingPro",
       primaryColor: "#0a7ea4",
     };
     render(<ApiKeyUsageCard {...palette} />);

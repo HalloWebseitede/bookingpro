@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { ADMIN_EMAIL, ADMIN_PASSWORD } from "./helpers";
-import { saveAdminState } from "./global-setup";
+import { writeStates } from "./global-setup";
 
 /**
  * The admin auth-session lifecycle. Every admin spec implicitly depends on the
@@ -30,7 +30,7 @@ test.describe("Admin session lifecycle", { tag: "@smoke" }, () => {
     await ctx.request.post("/api/admin/auth/login", {
       data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD },
     });
-    await saveAdminState(ctx);
+    await writeStates(ctx);
     await ctx.close();
   });
 
@@ -53,6 +53,11 @@ test.describe("Admin session lifecycle", { tag: "@smoke" }, () => {
 
   test("an unauthenticated visit to /dashboard redirects to /login", async ({ browser }) => {
     const ctx = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+    // Fresh contexts bypass the global-setup storage state, so the English catalog
+    // pin ("Sign in" vs "Anmelden") has to ride along as an init script.
+    await ctx.addInitScript(() => {
+      window.localStorage.setItem("openresto.locale", "en");
+    });
     const page = await ctx.newPage();
     await page.goto("/admin/dashboard");
     // The admin layout's checkSession flips authState to "unauthenticated" on

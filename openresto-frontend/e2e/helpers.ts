@@ -1,5 +1,7 @@
 import {
   expect,
+  type Browser,
+  type BrowserContext,
   type Page,
   type APIRequestContext,
   type FrameLocator,
@@ -281,4 +283,22 @@ export function buildUpdateRestaurantBody(
     walkInDays: restaurant.walkInDays,
     ...overrides,
   };
+}
+
+/**
+ * Pins the UI locale to English for freshly created contexts. The product's default is
+ * German, the E2E specs assert against the English catalog (mirroring jest.setup), and
+ * contexts created via `browser.newContext()` bypass the global-setup storage state.
+ */
+export const ENGLISH_LOCALE_INIT = (): void => {
+  window.localStorage.setItem("openresto.locale", "en");
+};
+
+export async function newEnglishContext(
+  browser: Browser,
+  options: Parameters<Browser["newContext"]>[0] = {}
+): Promise<BrowserContext> {
+  const ctx = await browser.newContext(options);
+  await ctx.addInitScript(ENGLISH_LOCALE_INIT);
+  return ctx;
 }

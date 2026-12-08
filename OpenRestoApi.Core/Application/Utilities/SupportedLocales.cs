@@ -8,7 +8,7 @@ namespace OpenRestoApi.Core.Application.Utilities;
 public static class SupportedLocales
 {
     /// <summary>The locale served when nothing configured resolves to a supported value.</summary>
-    public const string Default = "en";
+    public const string Default = "de";
 
     public static readonly IReadOnlySet<string> All =
         new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "en", "fr", "es", "de", "nl" };

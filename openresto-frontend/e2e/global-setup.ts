@@ -4,17 +4,24 @@ import path from "path";
 import { ADMIN_EMAIL, ADMIN_PASSWORD } from "./helpers";
 
 export const ADMIN_STATE_FILE = path.join(__dirname, ".auth/admin.json");
+export const GUEST_STATE_FILE = path.join(__dirname, ".auth/guest.json");
 
 /**
- * Persist the context's admin cookie to ADMIN_STATE_FILE for the admin projects.
- * Outside Development the cookie is Secure, and the E2E stack is plain http://localhost:
- * Chromium sends a Secure cookie to localhost anyway, WebKit doesn't, so the flag is cleared.
+ * The product's default locale is German, but the E2E specs assert against the English
+ * catalog (the same choice the unit suite makes in jest.setup). Pinning the locale via
+ * localStorage in the storage state resolves it deterministically on every page load,
+ * admin and guest projects alike, without touching any spec.
  */
-export async function saveAdminState(ctx: BrowserContext) {
+const LOCALE_ORIGIN = "http://localhost:5062";
+const LOCALE_ENTRY = [{ name: "openresto.locale", value: "en" }];
+
+export async function writeStates(ctx: BrowserContext) {
   const state = await ctx.storageState();
   const cookies = state.cookies.map((c) => ({ ...c, secure: false }));
+  const origins = [{ origin: LOCALE_ORIGIN, localStorage: LOCALE_ENTRY }];
   fs.mkdirSync(path.dirname(ADMIN_STATE_FILE), { recursive: true });
-  fs.writeFileSync(ADMIN_STATE_FILE, JSON.stringify({ ...state, cookies }, null, 2));
+  fs.writeFileSync(ADMIN_STATE_FILE, JSON.stringify({ ...state, cookies, origins }, null, 2));
+  fs.writeFileSync(GUEST_STATE_FILE, JSON.stringify({ cookies: [], origins }, null, 2));
 }
 
 /**
@@ -36,6 +43,6 @@ export default async function globalSetup() {
   }
 
   // Persist cookies so every admin test can load this state
-  await saveAdminState(ctx);
+  await writeStates(ctx);
   await browser.close();
 }

@@ -12,7 +12,7 @@ jest.mock("@/api/admin", () => ({
 
 let mockBrandData: { primaryColor: string; appName: string; minimumAppVersion?: string } = {
   primaryColor: "#0a7ea4",
-  appName: "Open Resto",
+  appName: "BookingPro",
 };
 
 jest.mock("@/context/BrandContext", () => ({
@@ -45,7 +45,7 @@ describe("NativeAppVersionCard", () => {
       ok: true,
       data: { message: "Saved." },
     });
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro" };
   });
 
   afterEach(() => {
@@ -58,7 +58,7 @@ describe("NativeAppVersionCard", () => {
   });
 
   it("pre-fills the stored floor and names it in the subtitle", () => {
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto", minimumAppVersion: "1.8.0" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro", minimumAppVersion: "1.8.0" };
     render(<NativeAppVersionCard {...baseProps} />);
     expect(screen.getByDisplayValue("1.8.0")).toBeTruthy();
     expect(screen.getByText("1.8.0")).toBeTruthy();
@@ -98,7 +98,7 @@ describe("NativeAppVersionCard", () => {
   // An omitted field means "leave it alone" to the API, so emptying the input has to travel
   // as an explicit empty string or the stored floor survives the clear.
   it("sends an empty string to clear the floor", async () => {
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto", minimumAppVersion: "1.8.0" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro", minimumAppVersion: "1.8.0" };
     render(<NativeAppVersionCard {...baseProps} />);
     fireEvent.changeText(field(), "");
     await flushAutosave();
@@ -107,9 +107,9 @@ describe("NativeAppVersionCard", () => {
   });
 
   it("syncs the field when brand context updates", async () => {
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto", minimumAppVersion: "1.8.0" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro", minimumAppVersion: "1.8.0" };
     const { rerender } = render(<NativeAppVersionCard {...baseProps} />);
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto", minimumAppVersion: "1.9.0" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro", minimumAppVersion: "1.9.0" };
     await act(async () => {
       rerender(<NativeAppVersionCard {...baseProps} />);
     });
@@ -137,7 +137,7 @@ describe("NativeAppVersionCard", () => {
   });
 
   it("puts the previous floor back when the save is undone", async () => {
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto", minimumAppVersion: "1.8.0" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro", minimumAppVersion: "1.8.0" };
     render(<NativeAppVersionCard {...baseProps} />);
     fireEvent.changeText(field(), "1.9.0");
     await flushAutosave();

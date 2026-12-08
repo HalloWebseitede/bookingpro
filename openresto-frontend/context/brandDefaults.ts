@@ -7,7 +7,8 @@ import { DEFAULT_LOCALE } from "@/constants/locales";
  * LoadingScreen so they all agree on the pre-fetch identity.
  */
 export const DEFAULT_BRAND: Brand = {
-  appName: "Open Resto",
-  primaryColor: "#c2562b",
+  appName: "BookingPro",
+  copyrightText: "© 2026 BookingPro · Hallo-Webseite.de",
+  primaryColor: "#1d4ed8",
   defaultLocale: DEFAULT_LOCALE,
 };

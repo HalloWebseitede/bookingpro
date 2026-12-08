@@ -20,7 +20,7 @@ let mockBrandData: {
   appName: string;
   highlightsHeading?: string;
   highlightsSubheading?: string;
-} = { primaryColor: "#0a7ea4", appName: "Open Resto" };
+} = { primaryColor: "#0a7ea4", appName: "BookingPro" };
 
 jest.mock("@/context/BrandContext", () => ({
   useBrand: () => mockBrandData,
@@ -63,7 +63,7 @@ const mockHighlights = [
 describe("HighlightsCard", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    mockBrandData = { primaryColor: "#0a7ea4", appName: "Open Resto" };
+    mockBrandData = { primaryColor: "#0a7ea4", appName: "BookingPro" };
     (adminApi.adminGetHighlights as jest.Mock).mockResolvedValue([]);
   });
 
@@ -400,7 +400,7 @@ describe("HighlightsCard", () => {
   it("pre-fills the section copy from brand context", async () => {
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       highlightsHeading: "What we love",
       highlightsSubheading: "Hand-picked",
     };
@@ -444,7 +444,7 @@ describe("HighlightsCard", () => {
     await waitFor(() => expect(screen.getByText("Section Heading")).toBeTruthy());
     mockBrandData = {
       primaryColor: "#0a7ea4",
-      appName: "Open Resto",
+      appName: "BookingPro",
       highlightsHeading: "Fresh copy",
     };
     await act(async () => {
