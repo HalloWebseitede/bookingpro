@@ -19,9 +19,13 @@ jobs:
     env:
       ENVIRONMENT: "Demo - Main"
       ENVIRONMENT_URL: "https://hallo-webseite.de"
+      # Deploy targets (VPS_HOST/VPS_USER/VPS_SSH_KEY) are repo secrets. On a fresh fork
+      # without them every step below skips, so CI stays green instead of failing SSH.
+      VPS_CONFIGURED: ${{ secrets.VPS_HOST != '' }}
 
     steps:
       - name: Create GitHub deployment record
+        if: env.VPS_CONFIGURED == 'true'
         id: deployment
         continue-on-error: true
         env:
@@ -60,6 +64,7 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/deployments/$DEPLOYMENT_ID/statuses"
 
       - name: Deploy via SSH
+        if: env.VPS_CONFIGURED == 'true'
         uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         with:
           host: ${{ secrets.VPS_HOST }}
@@ -130,6 +135,7 @@ jobs:
             echo "==> Deployment complete."
 
       - name: Update deployment status (success)
+        if: env.VPS_CONFIGURED == 'true'
         if: ${{ success() && steps.deployment.outcome == 'success' }}
         continue-on-error: true
         env:
@@ -148,6 +154,7 @@ jobs:
           echo "==> Live site: $ENVIRONMENT_URL"
 
       - name: Update deployment status (failure)
+        if: env.VPS_CONFIGURED == 'true'
         if: ${{ failure() && steps.deployment.outcome == 'success' }}
         continue-on-error: true
         env:
