@@ -135,8 +135,7 @@ jobs:
             echo "==> Deployment complete."
 
       - name: Update deployment status (success)
-        if: env.VPS_CONFIGURED == 'true'
-        if: ${{ success() && steps.deployment.outcome == 'success' }}
+        if: ${{ env.VPS_CONFIGURED == 'true' && success() && steps.deployment.outcome == 'success' }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -154,8 +153,7 @@ jobs:
           echo "==> Live site: $ENVIRONMENT_URL"
 
       - name: Update deployment status (failure)
-        if: env.VPS_CONFIGURED == 'true'
-        if: ${{ failure() && steps.deployment.outcome == 'success' }}
+        if: ${{ env.VPS_CONFIGURED == 'true' && failure() && steps.deployment.outcome == 'success' }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
