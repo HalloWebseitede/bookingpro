@@ -1,5 +1,5 @@
 import { test, expect, type Browser } from "@playwright/test";
-import { buildUpdateRestaurantBody } from "./helpers";
+import { buildUpdateRestaurantBody, newEnglishContext } from "./helpers";
 import { ADMIN_STATE_FILE } from "./global-setup";
 
 const PASTA_PLACE_ID = 1;
@@ -17,7 +17,7 @@ test.describe("Walk-in waitlist", () => {
   let original: Record<string, unknown> | undefined;
 
   async function putRestaurant(browser: Browser, body: Record<string, unknown>) {
-    const ctx = await browser.newContext({ storageState: ADMIN_STATE_FILE });
+    const ctx = await newEnglishContext(browser, { storageState: ADMIN_STATE_FILE });
     const page = await ctx.newPage();
     const res = await page.request.put(`/api/restaurants/${PASTA_PLACE_ID}`, { data: body });
     expect(res.ok()).toBeTruthy();
@@ -25,7 +25,7 @@ test.describe("Walk-in waitlist", () => {
   }
 
   test.beforeAll(async ({ browser }) => {
-    const ctx = await browser.newContext();
+    const ctx = await newEnglishContext(browser);
     const page = await ctx.newPage();
     const res = await page.request.get(`/api/restaurants/${PASTA_PLACE_ID}`);
     original = (await res.json()) as Record<string, unknown>;

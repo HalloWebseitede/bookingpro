@@ -1,5 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
-import { ADMIN_EMAIL, gotoAdminDashboard, expectVisibleWithReload } from "./helpers";
+import {
+  ADMIN_EMAIL,
+  gotoAdminDashboard,
+  expectVisibleWithReload,
+  newEnglishContext,
+} from "./helpers";
 
 /**
  * The admin activity trail, end to end.
@@ -126,7 +131,7 @@ test.describe("Admin activity trail", () => {
     expect(before.items.filter((e) => e.action === "auth.login")).toHaveLength(0);
 
     // A context of its own, with no stored cookie: this signs in the way a person does.
-    const ctx = await browser.newContext({ baseURL: "http://localhost:5062" });
+    const ctx = await newEnglishContext(browser, { baseURL: "http://localhost:5062" });
     const theirPage = await ctx.newPage();
     await theirPage.goto("/admin/login");
     await theirPage.locator("input[type=email]").fill(email);
@@ -186,7 +191,7 @@ test.describe("Admin activity trail", () => {
     const attempted = `e2e-nobody-${Date.now()}@example.com`;
     const secret = `WrongPassword-${Date.now()}`;
 
-    const ctx = await browser.newContext({ baseURL: "http://localhost:5062" });
+    const ctx = await newEnglishContext(browser, { baseURL: "http://localhost:5062" });
     const login = await ctx.request.post("/api/admin/auth/login", {
       data: { email: attempted, password: secret },
     });
@@ -219,7 +224,7 @@ test.describe("Admin activity trail", () => {
     });
     expect(created.ok()).toBeTruthy();
 
-    const ctx = await browser.newContext({ baseURL: "http://localhost:5062" });
+    const ctx = await newEnglishContext(browser, { baseURL: "http://localhost:5062" });
     const login = await ctx.request.post("/api/admin/auth/login", { data: { email, password } });
     expect(login.ok()).toBeTruthy();
 
