@@ -186,7 +186,7 @@ func (a *agent) readResult(deliveryRef string) (result, error) {
 }
 
 // Write the intent before sending any printer bytes. A crash after that point is
-// deliberately ambiguous: do not silently print a second copy. OpenResto keeps
+// deliberately ambiguous: do not silently print a second copy. BookingPro keeps
 // uncertain deliveries for explicit operator replay with a new deliveryRef.
 func (a *agent) saveResult(deliveryRef string, r result) error {
 	b, err := json.Marshal(r)
@@ -326,7 +326,7 @@ func main() {
 		return
 	}
 	if len(os.Args) != 2 {
-		log.Fatal("usage: openresto-print-agent CONFIG.json | --preview 58|80")
+		log.Fatal("usage: bookingpro-print-agent CONFIG.json | --preview 58|80")
 	}
 	b, err := os.ReadFile(os.Args[1])
 	if err != nil {

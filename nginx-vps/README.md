@@ -70,4 +70,4 @@ docker compose -f docker-compose.vps.yml up -d
 | `ADMIN_PASSWORD`     | Initial admin login password                                                    |
 | `SSL_CERT_PATH`      | _(Optional)_ Path inside the container. Defaults to `/etc/nginx/ssl/server.crt` |
 | `SSL_KEY_PATH`       | _(Optional)_ Path inside the container. Defaults to `/etc/nginx/ssl/server.key` |
-| `CONNECTION_STRING`  | _(Optional)_ SQLite path. Defaults to `Data Source=/data/openresto.db`          |
+| `CONNECTION_STRING`  | _(Optional)_ SQLite path. Defaults to `Data Source=/data/bookingpro.db`          |

@@ -185,9 +185,9 @@ Hey everyone, just a small update here to add a bit more customisation options t
 
 Hey everyone,
 
-This is a massive update for OpenResto. When I started this project a few months ago, I just wanted something that let restaurants take table bookings online. As I've built it, I've learned a lot about software and what people expect from a product, and this release is the result. The highlights are a native app that self-hosters can publish themselves, and translations into multiple languages.
+This is a massive update for BookingPro. When I started this project a few months ago, I just wanted something that let restaurants take table bookings online. As I've built it, I've learned a lot about software and what people expect from a product, and this release is the result. The highlights are a native app that self-hosters can publish themselves, and translations into multiple languages.
 
-With the native app, the CLI and the API, OpenResto is truly "open": the booking logic is the product, and any frontend can use it. The web frontend is still the priority for the admin.
+With the native app, the CLI and the API, BookingPro is truly "open": the booking logic is the product, and any frontend can use it. The web frontend is still the priority for the admin.
 
 I think I've fully realised the vision I had for it, and it will keep being maintained and improved. I hope you enjoy using it as much as I enjoyed building it!
 
@@ -205,7 +205,7 @@ I think I've fully realised the vision I had for it, and it will keep being main
 - **Settings → Native app page** that checks whether the server is ready for the app and shows which app versions are in use. You can also set a minimum app version.
 - **Privacy policy URL** in brand settings, linked from the guest footer.
 - **CLI:** `status`, `bookings extend`, `bookings email`, `locations extend` and `locations conflicts`.
-- **CLI on npm:** `npm install -g openresto-cli`. The Docker image still ships.
+- **CLI on npm:** `npm install -g bookingpro-cli`. The Docker image still ships.
 - **Read-only `email` API key scope** to check whether mail is configured and delivering.
 - **API Keys screen** now shows how to use a key, with a curl example and links to the CLI and [API guide](https://hallo-webseite.de/bookingpro/dokumentation/api/authentication/) (#409).
 
@@ -242,11 +242,11 @@ I think I've fully realised the vision I had for it, and it will keep being main
 
 ## [1.9.0] - 2026-08-27
 
-Hi all! The headline this time is languages: OpenResto now speaks English, French, Spanish and German across the guest site and the admin. The admin timetable has also been rebuilt, and changing a location's hours now tells you which bookings no longer fit.
+Hi all! The headline this time is languages: BookingPro now speaks English, French, Spanish and German across the guest site and the admin. The admin timetable has also been rebuilt, and changing a location's hours now tells you which bookings no longer fit.
 
 ### Added
 
-- **French, Spanish and German translations**, with a language switcher (#368, #374). Set the default language with `OPENRESTO_DEFAULT_LOCALE`.
+- **French, Spanish and German translations**, with a language switcher (#368, #374). Set the default language with `BOOKINGPRO_DEFAULT_LOCALE`.
 - **Error messages from the server are translated** too (#375).
 - **Schedule conflicts:** after narrowing a location's hours, the admin lists the upcoming bookings that no longer fit, and the dashboard shows the total (#359).
 - Moving a booking pre-fills an email telling the guest about the change.

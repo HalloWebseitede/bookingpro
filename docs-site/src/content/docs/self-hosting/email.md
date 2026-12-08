@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-OpenResto sends booking confirmation emails through any SMTP account. Email is optional; without SMTP configured, bookings still work normally without sending mail.
+BookingPro sends booking confirmation emails through any SMTP account. Email is optional; without SMTP configured, bookings still work normally without sending mail.
 
 ## Configure it in the admin
 

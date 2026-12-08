@@ -1,15 +1,15 @@
 [Unit]
-Description=OpenResto reservation receipt printer plugin agent
+Description=BookingPro reservation receipt printer plugin agent
 Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=simple
 DynamicUser=yes
-StateDirectory=openresto-print-agent
+StateDirectory=bookingpro-print-agent
 StateDirectoryMode=0700
-LoadCredential=token:/etc/openresto-print-agent/token
-ExecStart=/usr/local/bin/openresto-print-agent /etc/openresto-print-agent/config.json
+LoadCredential=token:/etc/bookingpro-print-agent/token
+ExecStart=/usr/local/bin/bookingpro-print-agent /etc/bookingpro-print-agent/config.json
 Restart=on-failure
 RestartSec=5s
 NoNewPrivileges=yes

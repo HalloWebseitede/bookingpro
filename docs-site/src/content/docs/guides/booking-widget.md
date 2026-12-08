@@ -1,11 +1,11 @@
 ---
 title: Booking widget for your website
-description: Put the OpenResto booking form on your restaurant's own website with one line of HTML.
+description: Put the BookingPro booking form on your restaurant's own website with one line of HTML.
 sidebar:
   order: 4
 ---
 
-The booking widget embeds the OpenResto booking form directly into your restaurant's website so guests can book without leaving your site. It uses your brand colour, holds the table while the guest enters their details, and displays the booking reference on completion.
+The booking widget embeds the BookingPro booking form directly into your restaurant's website so guests can book without leaving your site. It uses your brand colour, holds the table while the guest enters their details, and displays the booking reference on completion.
 
 ## 1. Allow your site
 
@@ -29,7 +29,7 @@ Copy the code from **Snippet** on the same screen and paste it where you want th
 ></script>
 ```
 
-- `src`: Your OpenResto instance URL.
+- `src`: Your BookingPro instance URL.
 - `data-location`: Pins the widget to a single location ID. Omit it to let guests choose from all locations. Selecting a location in the admin populates this attribute automatically.
 
 The script inserts the form where the tag is placed and resizes it automatically as the guest moves through the booking steps.
@@ -46,12 +46,12 @@ If your website builder strips `<script>` tags, use the **Link only** snippet in
 
 ## What guests see
 
-The widget displays the party size, date, time, and guest details form without the OpenResto header or footer. After booking, it shows the booking reference and a **View booking** button that opens the full confirmation page in a new tab.
+The widget displays the party size, date, time, and guest details form without the BookingPro header or footer. After booking, it shows the booking reference and a **View booking** button that opens the full confirmation page in a new tab.
 
-Because browsers restrict third-party cookies inside iframes, bookings made through the widget do not appear in the "recent bookings" list on your OpenResto site. Guests can look them up using their reference and email under **My Bookings**.
+Because browsers restrict third-party cookies inside iframes, bookings made through the widget do not appear in the "recent bookings" list on your BookingPro site. Guests can look them up using their reference and email under **My Bookings**.
 
 ## Using your own reverse proxy
 
 The bundled nginx sends `frame-ancestors` with your allowed origins on `/embed` only; all other routes keep `X-Frame-Options: DENY` and `frame-ancestors 'none'`. Nginx fetches the allowed list from `GET /api/embed/frame-ancestors`, which returns `204` with the header value in `X-Frame-Ancestors` (`'none'` when empty).
 
-If you place your own reverse proxy in front of OpenResto, apply the same `frame-ancestors` header to `/embed` and serve `/embed.js` with `Cross-Origin-Resource-Policy: cross-origin` so external sites can load it. Use the `/embed` blocks in `nginx/default.conf.template` as a reference.
+If you place your own reverse proxy in front of BookingPro, apply the same `frame-ancestors` header to `/embed` and serve `/embed.js` with `Cross-Origin-Resource-Policy: cross-origin` so external sites can load it. Use the `/embed` blocks in `nginx/default.conf.template` as a reference.

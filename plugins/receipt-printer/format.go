@@ -192,7 +192,7 @@ func formatClaimReceipt(c claimedDelivery, pcfg pluginConfig) (string, error) {
 		} else if td.PluginName != "" {
 			lines = append(lines, td.PluginName)
 		} else {
-			lines = append(lines, "OpenResto")
+			lines = append(lines, "BookingPro")
 		}
 		lines = append(lines, "--------------------------------")
 		ts := parseTime(c.OccurredAt, "UTC")
@@ -200,7 +200,7 @@ func formatClaimReceipt(c claimedDelivery, pcfg pluginConfig) (string, error) {
 		lines = append(lines, ts.Format("02-01-2006 15:04"))
 		msg := strings.TrimSpace(td.Message)
 		if msg == "" {
-			msg = "OpenResto plugin connectivity test"
+			msg = "BookingPro plugin connectivity test"
 		}
 		lines = append(lines, msg)
 		return strings.Join(lines, "\n"), nil

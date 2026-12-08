@@ -1,11 +1,11 @@
 ---
 title: Install with Docker
-description: Run OpenResto from the pre-built images with Docker Compose.
+description: Run BookingPro from the pre-built images with Docker Compose.
 sidebar:
   order: 1
 ---
 
-OpenResto ships as three pre-built multi-arch images (`linux/amd64` and `linux/arm64`) on GHCR: the API, the web frontend, and an nginx reverse proxy. No external database or storage service is needed. All persistent data lives in two Docker volumes, so a small VPS, NAS, or Raspberry Pi is enough.
+BookingPro ships as three pre-built multi-arch images (`linux/amd64` and `linux/arm64`) on GHCR: the API, the web frontend, and an nginx reverse proxy. No external database or storage service is needed. All persistent data lives in two Docker volumes, so a small VPS, NAS, or Raspberry Pi is enough.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ OpenResto ships as three pre-built multi-arch images (`linux/amd64` and `linux/a
 Create a directory on your server and download `docker-compose.yml` from the [latest release](https://github.com/HalloWebseitede/bookingpro/releases/latest):
 
 ```bash
-mkdir openresto && cd openresto
+mkdir bookingpro && cd bookingpro
 curl -fsSLO https://github.com/HalloWebseitede/bookingpro/releases/latest/download/docker-compose.yml
 ```
 
@@ -84,10 +84,10 @@ Only `reverse-proxy` exposes a host port (configurable via `HOST_PORT` in `.env`
 
 The `docker-compose.yml` attached to a GitHub release is **pinned to that release** (for example, tag `2.4.0`), so `docker compose pull` alone will not upgrade you to a newer version. See [Upgrading](/self-hosting/upgrading/) when you are ready to move to a new release.
 
-To track releases via an environment variable instead, download [`docker-compose.release.yml`](https://github.com/HalloWebseitede/bookingpro/blob/main/docker-compose.release.yml) from the repository and save it as `docker-compose.yml`. It defaults to `latest` unless you set `OPENRESTO_VERSION` in `.env`:
+To track releases via an environment variable instead, download [`docker-compose.release.yml`](https://github.com/HalloWebseitede/bookingpro/blob/main/docker-compose.release.yml) from the repository and save it as `docker-compose.yml`. It defaults to `latest` unless you set `BOOKINGPRO_VERSION` in `.env`:
 
 ```dotenv
-OPENRESTO_VERSION=2.4.0
+BOOKINGPRO_VERSION=2.4.0
 ```
 
 Container images are tagged `X.Y.Z`, `X.Y`, and `latest` (without a leading `v`).

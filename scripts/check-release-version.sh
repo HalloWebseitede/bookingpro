@@ -25,10 +25,10 @@ fi
 VERSIONED_FILES=(
   package.json
   package-lock.json
-  openresto-frontend/package.json
-  openresto-frontend/package-lock.json
-  openresto-cli/package.json
-  openresto-cli/package-lock.json
+  bookingpro-frontend/package.json
+  bookingpro-frontend/package-lock.json
+  bookingpro-cli/package.json
+  bookingpro-cli/package-lock.json
 )
 
 failures=0
@@ -43,7 +43,7 @@ for file in "${VERSIONED_FILES[@]}"; do
   fi
 done
 
-CSPROJ_FILE="OpenRestoApi/OpenRestoApi.csproj"
+CSPROJ_FILE="BookingProApi/BookingProApi.csproj"
 # Read <Version> with sed rather than an XML tool: this ran on xmllint, which the
 # GitHub runner image stopped shipping, and the `2>/dev/null` around it reported the
 # missing binary as a missing version — so v2.0.0's release failed telling the
@@ -73,8 +73,8 @@ if [ "$failures" -gt 0 ]; then
   cat >&2 <<EOF
 
 $failures check(s) failed. To fix:
-  - bump "version" in package.json, openresto-frontend/package.json, and openresto-cli/package.json to $VERSION
-  - bump <Version> in OpenRestoApi/OpenRestoApi.csproj to $VERSION
+  - bump "version" in package.json, bookingpro-frontend/package.json, and bookingpro-cli/package.json to $VERSION
+  - bump <Version> in BookingProApi/BookingProApi.csproj to $VERSION
   - run 'npm install --package-lock-only' in each of those directories
   - add a '## [$VERSION] - YYYY-MM-DD' section to CHANGELOG.md
 EOF

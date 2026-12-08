@@ -1,6 +1,6 @@
 ---
 title: Upgrading
-description: Move to a new OpenResto release safely.
+description: Move to a new BookingPro release safely.
 sidebar:
   order: 8
 ---
@@ -20,7 +20,7 @@ The backend applies database migrations automatically on startup, so upgrading c
 
    To upgrade to a specific tag, replace `latest/download` with `download/v2.4.0` (using your target tag).
 
-   If you use `docker-compose.release.yml` from the repository instead, skip this step and update `OPENRESTO_VERSION` in `.env` (or leave it unset to track `latest`).
+   If you use `docker-compose.release.yml` from the repository instead, skip this step and update `BOOKINGPRO_VERSION` in `.env` (or leave it unset to track `latest`).
 
 4. **Pull and restart:**
 
@@ -49,4 +49,4 @@ If a database migration fails, the backend exits rather than running in a partia
 
 Then [open an issue](https://github.com/HalloWebseitede/bookingpro/issues) with the backend logs.
 
-Always restore your backup when downgrading: an older OpenResto version may not be compatible with a database schema migrated by a newer release.
+Always restore your backup when downgrading: an older BookingPro version may not be compatible with a database schema migrated by a newer release.

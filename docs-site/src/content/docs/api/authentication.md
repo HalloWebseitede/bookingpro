@@ -3,7 +3,7 @@ title: Calling the API with an API key
 description: Create an API key, send it with requests, and pick the smallest set of permissions.
 ---
 
-This guide covers calling the OpenResto admin API directly over HTTP using an API key. While [`openresto-cli`](https://www.npmjs.com/package/openresto-cli) provides a terminal client, it is optional. Any HTTP client (`curl`, a cron script, a Zapier webhook, or a custom backend) can call the same endpoints by passing the key in a request header.
+This guide covers calling the BookingPro admin API directly over HTTP using an API key. While [`bookingpro-cli`](https://www.npmjs.com/package/bookingpro-cli) provides a terminal client, it is optional. Any HTTP client (`curl`, a cron script, a Zapier webhook, or a custom backend) can call the same endpoints by passing the key in a request header.
 
 The examples below assume your server runs at `https://bookings.example.com`. Replace it with your own origin. The API is served under `/api` on the same origin as the admin UI.
 
@@ -53,21 +53,21 @@ Query parameters, request bodies, and response shapes are identical to those use
 
 ```bash
 # Today's bookings at location 2
-curl -H "X-API-Key: $OPENRESTO_API_KEY" \
+curl -H "X-API-Key: $BOOKINGPRO_API_KEY" \
   "https://bookings.example.com/api/admin/bookings?restaurantId=2&date=2026-01-31"
 
 # Cancel a booking
-curl -X POST -H "X-API-Key: $OPENRESTO_API_KEY" \
+curl -X POST -H "X-API-Key: $BOOKINGPRO_API_KEY" \
   https://bookings.example.com/api/admin/bookings/57/cancel
 
 # Record a booking taken over the phone
-curl -X POST -H "X-API-Key: $OPENRESTO_API_KEY" -H "Content-Type: application/json" \
+curl -X POST -H "X-API-Key: $BOOKINGPRO_API_KEY" -H "Content-Type: application/json" \
   -d '{"restaurantId":2,"sectionId":3,"tableId":11,"seats":2,
        "date":"2026-01-31T19:00:00Z","customerEmail":"ada@example.com","customerName":"Ada"}' \
   https://bookings.example.com/api/admin/bookings
 ```
 
-The [API reference](/api/reference/) documents every endpoint, parameter, and response schema. It is generated from the running API and checked in CI for drift. You can also import the committed OpenAPI specification at [`openresto-cli/openapi/v1.json`](https://github.com/HalloWebseitede/bookingpro/blob/main/openresto-cli/openapi/v1.json) into Postman, Insomnia, or a client generator.
+The [API reference](/api/reference/) documents every endpoint, parameter, and response schema. It is generated from the running API and checked in CI for drift. You can also import the committed OpenAPI specification at [`bookingpro-cli/openapi/v1.json`](https://github.com/HalloWebseitede/bookingpro/blob/main/bookingpro-cli/openapi/v1.json) into Postman, Insomnia, or a client generator.
 
 ## Permissions
 
@@ -96,16 +96,16 @@ Booking confirmations are sent on a best-effort basis: if delivery fails, the fa
 
 ```bash
 # Check whether SMTP is configured and confirmations are enabled
-curl -H "X-API-Key: $OPENRESTO_API_KEY" \
+curl -H "X-API-Key: $BOOKINGPRO_API_KEY" \
   https://bookings.example.com/api/admin/email-settings/status
 
 # List recent delivery failures
-curl -H "X-API-Key: $OPENRESTO_API_KEY" \
+curl -H "X-API-Key: $BOOKINGPRO_API_KEY" \
   https://bookings.example.com/api/admin/email-settings/failures
 
 # Render a preview of the guest confirmation email (nothing is sent)
 # Add ?restaurantId=<id> to preview a location other than the first
-curl -H "X-API-Key: $OPENRESTO_API_KEY" \
+curl -H "X-API-Key: $BOOKINGPRO_API_KEY" \
   https://bookings.example.com/api/admin/email-settings/preview
 ```
 
@@ -141,12 +141,12 @@ Requests with an API key receive a higher rate limit than unkeyed traffic (1000 
 
 ## Handling the secret
 
-- **Keep secrets out of URLs and command arguments:** Process arguments are visible to other users on the machine via `ps`. Pass keys via environment variables (`$OPENRESTO_API_KEY`) or a secrets file.
+- **Keep secrets out of URLs and command arguments:** Process arguments are visible to other users on the machine via `ps`. Pass keys via environment variables (`$BOOKINGPRO_API_KEY`) or a secrets file.
 - **Use one key per integration:** Separate keys allow individual revocation and make the activity trail clear about which caller made each change.
 - **Set an expiry:** Configure an expiration date unless the integration has a separate rotation process.
 - **Always use HTTPS:** An API key is a bearer credential; anyone who intercepts the header can use it until it is revoked.
 
 ## See also
 
-- [`openresto-cli`](https://github.com/HalloWebseitede/bookingpro/tree/main/openresto-cli): Official CLI client with named profiles, hidden-input login, and table or `--json` output.
+- [`bookingpro-cli`](https://github.com/HalloWebseitede/bookingpro/tree/main/bookingpro-cli): Official CLI client with named profiles, hidden-input login, and table or `--json` output.
 - [API reference](/api/reference/): Complete endpoint, parameter, and response documentation generated from the OpenAPI spec.

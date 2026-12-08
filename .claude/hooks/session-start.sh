@@ -63,12 +63,12 @@ echo "Installing root npm dependencies…"
 npm ci --no-audit --no-fund --silent
 
 echo "Installing frontend npm dependencies…"
-npm ci --prefix openresto-frontend --no-audit --no-fund --silent
+npm ci --prefix bookingpro-frontend --no-audit --no-fund --silent
 
 # ── NuGet restore ───────────────────────────────────────────────────────────
 # Warms ~/.nuget so the first `dotnet build`/`dotnet test` of the session isn't
 # paying for a cold package graph.
 echo "Restoring NuGet packages…"
-dotnet restore openresto.sln --nologo --verbosity quiet
+dotnet restore bookingpro.sln --nologo --verbosity quiet
 
 echo "✓ Environment ready — dotnet build/test and npm test are available."

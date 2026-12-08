@@ -2,10 +2,10 @@
 
 # Node / frontend
 node_modules/
-openresto-frontend/.expo/
-openresto-frontend/dist/
-openresto-frontend/web-build/
-openresto-cli/dist/
+bookingpro-frontend/.expo/
+bookingpro-frontend/dist/
+bookingpro-frontend/web-build/
+bookingpro-cli/dist/
 
 # .NET build outputs
 **/bin/
@@ -53,7 +53,7 @@ coverage/
 **/coverage-report*/
 docs/superpowers/plans/2026-05-24-highlights-tags.md
 # Uploaded media files
-OpenRestoApi/wwwroot/media/
+BookingProApi/wwwroot/media/
 
 # VPS runtime files (live DB, SSL certs/keys, deploy scripts, logs)
 data/

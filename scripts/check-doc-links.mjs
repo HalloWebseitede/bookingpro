@@ -5,14 +5,14 @@
 //
 // Two forms are checked: the TypeScript JSDoc "see" tag followed by a markdown
 // link to a relative path, and the C# `<seealso>` tag naming a test method,
-// which must match a method declared by a class in OpenRestoApi.Tests.
+// which must match a method declared by a class in BookingProApi.Tests.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const TEST_PROJECT = join(REPO_ROOT, "OpenRestoApi.Tests");
+const TEST_PROJECT = join(REPO_ROOT, "BookingProApi.Tests");
 
 const SKIP_DIRS = new Set([
   "node_modules",

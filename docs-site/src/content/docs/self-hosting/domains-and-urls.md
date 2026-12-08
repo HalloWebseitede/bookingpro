@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-OpenResto has several URL settings that serve different purposes. Mixing them up is the most common reason browser logins fail, confirmation email links point to `localhost`, or a native app connects to the wrong host.
+BookingPro has several URL settings that serve different purposes. Mixing them up is the most common reason browser logins fail, confirmation email links point to `localhost`, or a native app connects to the wrong host.
 
 The examples below assume your public address is `https://bookings.example.com`.
 

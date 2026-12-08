@@ -4,7 +4,7 @@
   "name": "Receipt Printer",
   "version": "1.0.0",
   "description": "Prints reservation tickets (new, updated, cancelled, and test) to local ESC/POS thermal printers via an outbound HTTPS pull agent.",
-  "author": "OpenResto",
+  "author": "BookingPro",
   "homepageUrl": "https://github.com/HalloWebseitede/bookingpro/tree/main/plugins/receipt-printer",
   "transport": "pull",
   "events": ["booking.created", "booking.updated", "booking.cancelled"],
@@ -48,9 +48,9 @@
     }
   ],
   "setupSteps": [
-    "Save the one-time API key to a root-only file (mode 0600) on the host running openresto-print-agent.",
-    "Configure config.json with your OpenResto HTTPS origin and map the printer alias to your local ESC/POS printer (host:9100).",
-    "Start openresto-print-agent and verify the status indicator turns Online in OpenResto.",
+    "Save the one-time API key to a root-only file (mode 0600) on the host running bookingpro-print-agent.",
+    "Configure config.json with your BookingPro HTTPS origin and map the printer alias to your local ESC/POS printer (host:9100).",
+    "Start bookingpro-print-agent and verify the status indicator turns Online in BookingPro.",
     "Click Test to print a sample receipt and check physical paper output before enabling automatic printing."
   ]
 }

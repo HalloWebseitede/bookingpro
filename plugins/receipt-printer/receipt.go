@@ -131,7 +131,7 @@ func previewCommand(w io.Writer, width string) error {
 
 func writePreview(w io.Writer, text string, p printer) error {
 	var b strings.Builder
-	fmt.Fprintf(&b, `<!doctype html><html lang="en"><meta charset="utf-8"><title>OpenResto receipt preview</title><style>body{background:#eee;font-family:monospace;padding:20px}.receipt{background:white;padding:12px;width:%dch;line-height:1.35;box-shadow:0 2px 8px #bbb}.line{white-space:pre;transform-origin:top left}.cut{margin-top:4em;border-top:1px dashed #999}</style><p>Offline preview — %d mm (approximate)</p><div class="receipt">`, columns(p), p.PaperWidthMM)
+	fmt.Fprintf(&b, `<!doctype html><html lang="en"><meta charset="utf-8"><title>BookingPro receipt preview</title><style>body{background:#eee;font-family:monospace;padding:20px}.receipt{background:white;padding:12px;width:%dch;line-height:1.35;box-shadow:0 2px 8px #bbb}.line{white-space:pre;transform-origin:top left}.cut{margin-top:4em;border-top:1px dashed #999}</style><p>Offline preview — %d mm (approximate)</p><div class="receipt">`, columns(p), p.PaperWidthMM)
 	for _, line := range layout(text, p) {
 		weight := "normal"
 		if line.Bold {

@@ -7,6 +7,6 @@
       "paperWidthMm": 80
     }
   },
-  "stateDir": "/var/lib/openresto-print-agent",
-  "tokenFile": "/run/credentials/openresto-print-agent.service/token"
+  "stateDir": "/var/lib/bookingpro-print-agent",
+  "tokenFile": "/run/credentials/bookingpro-print-agent.service/token"
 }

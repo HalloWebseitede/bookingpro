@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-OpenResto is configured through environment variables in the `.env` file next to `docker-compose.yml`. Email (SMTP) is the exception and is configured in the admin UI (see [Email](/self-hosting/email/)).
+BookingPro is configured through environment variables in the `.env` file next to `docker-compose.yml`. Email (SMTP) is the exception and is configured in the admin UI (see [Email](/self-hosting/email/)).
 
 After editing `.env`, apply changes with `docker compose up -d`. Docker Compose recreates only the containers whose settings changed.
 
@@ -23,23 +23,23 @@ The variable names below are the `.env` names read by the release `docker-compos
 
 | Variable                   | Default                       | Description |
 | -------------------------- | ----------------------------- | ----------- |
-| `ADMIN_EMAIL`              | `admin@openresto.com`         | Email for the initial Owner account. Read only on first boot when no accounts exist. |
+| `ADMIN_EMAIL`              | `admin@bookingpro.com`         | Email for the initial Owner account. Read only on first boot when no accounts exist. |
 | `HOST_PORT`                | `80`                          | Host port the reverse proxy listens on. |
-| `OPENRESTO_VERSION`        | `latest`                      | Image tag to run. Read only by `docker-compose.release.yml`; the `docker-compose.yml` attached to a release pins its image tags (see [Installation](/self-hosting/installation/#which-version-you-are-running)). |
+| `BOOKINGPRO_VERSION`        | `latest`                      | Image tag to run. Read only by `docker-compose.release.yml`; the `docker-compose.yml` attached to a release pins its image tags (see [Installation](/self-hosting/installation/#which-version-you-are-running)). |
 | `WEBSITE_URL`              | First entry of `CORS_ORIGINS` | Public URL used in email links, Wallet passes, and native app checks when different from `CORS_ORIGINS`. Uncomment its line in `docker-compose.yml` to use it. See [Which URL goes where](/self-hosting/domains-and-urls/). |
-| `OPENRESTO_DEFAULT_LOCALE` | `en`                          | Default UI language for new visitors (`en`, `fr`, `es`, or `de`; falls back to `en` if unset or unsupported). Uncomment its line in `docker-compose.yml` to use it. |
+| `BOOKINGPRO_DEFAULT_LOCALE` | `en`                          | Default UI language for new visitors (`en`, `fr`, `es`, or `de`; falls back to `en` if unset or unsupported). Uncomment its line in `docker-compose.yml` to use it. |
 
-The database path (`/data/openresto.db`) and Data Protection key directory (`/data/dp-keys`) are fixed by the compose file on the `db_data` volume. Leave them unchanged unless relocating storage.
+The database path (`/data/bookingpro.db`) and Data Protection key directory (`/data/dp-keys`) are fixed by the compose file on the `db_data` volume. Leave them unchanged unless relocating storage.
 
 ## Admin screen links
 
-The API Keys screen links to the CLI package, API guide, and source repository. These default to the upstream OpenResto project and only need to be changed on a fork. Uncomment their lines in `docker-compose.yml` to enable them. Non-`http(s)` values are ignored.
+The API Keys screen links to the CLI package, API guide, and source repository. These default to the upstream BookingPro project and only need to be changed on a fork. Uncomment their lines in `docker-compose.yml` to enable them. Non-`http(s)` values are ignored.
 
 | Variable                    | Default                      |
 | --------------------------- | ---------------------------- |
-| `OPENRESTO_CLI_PACKAGE_URL` | npm page for `openresto-cli` |
-| `OPENRESTO_API_DOCS_URL`    | The API guide on these docs  |
-| `OPENRESTO_REPOSITORY_URL`  | The GitHub repository        |
+| `BOOKINGPRO_CLI_PACKAGE_URL` | npm page for `bookingpro-cli` |
+| `BOOKINGPRO_API_DOCS_URL`    | The API guide on these docs  |
+| `BOOKINGPRO_REPOSITORY_URL`  | The GitHub repository        |
 
 ## Push notifications
 
@@ -90,4 +90,4 @@ These limits are built into the backend and cannot be changed via `.env`:
 
 ## Running from a clone
 
-When running the API directly from source instead of Docker, start from `.env.example` or put local overrides in `OpenRestoApi/appsettings.Local.json` (loaded automatically when present and ignored by `.gitignore`). Environment variable names use `__` for nested configuration keys (for example, `Vapid__PublicKey` or `Jwt__Key`).
+When running the API directly from source instead of Docker, start from `.env.example` or put local overrides in `BookingProApi/appsettings.Local.json` (loaded automatically when present and ignored by `.gitignore`). Environment variable names use `__` for nested configuration keys (for example, `Vapid__PublicKey` or `Jwt__Key`).

@@ -6,8 +6,8 @@ const links = [
   { label: "hallo-webseite.de", href: "https://hallo-webseite.de" },
   { label: "get.hallo-webseite.de", href: "https://get.hallo-webseite.de" },
   { label: "GitHub", href: "https://github.com/HalloWebseitede/bookingpro" },
-  { label: "Instagram", href: "https://www.instagram.com/openresto.app/" },
-  { label: "Threads", href: "https://www.threads.com/@openresto.app" },
+  { label: "Instagram", href: "https://www.instagram.com/bookingpro.app/" },
+  { label: "Threads", href: "https://www.threads.com/@bookingpro.app" },
 ];
 ---
 
@@ -15,10 +15,10 @@ const links = [
 <div class="brand-row">
   <span class="brand">
     <img src={logo.src} width="24" height="24" alt="" />
-    <span class="name">OpenResto</span>
+    <span class="name">BookingPro</span>
     <span class="tag">Simple. Secure. Self hosted. MIT licensed.</span>
   </span>
-  <nav class="links" aria-label="OpenResto elsewhere">
+  <nav class="links" aria-label="BookingPro elsewhere">
     {links.map(({ label, href }) => <a {href}>{label}</a>)}
   </nav>
 </div>
