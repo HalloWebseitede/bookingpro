@@ -45,9 +45,9 @@ jobs:
           # HEAD is the PR's merge commit, whose first parent is the base branch tip.
           changed=$(git diff --name-only HEAD^1 HEAD)
           touches() { grep -qE "$1" <<< "$changed" && echo true || echo false; }
-          echo "backend=$(touches '^(OpenRestoApi(\.Core|\.Infrastructure|\.Tests)?/|tools/|openresto\.sln$|Directory\.Build\.props$|\.editorconfig$|\.github/workflows/ci\.yml$)')" >> "$GITHUB_OUTPUT"
-          echo "frontend=$(touches '^(openresto-frontend/|nginx(-vps)?/|\.editorconfig$|\.github/workflows/ci\.yml$)')" >> "$GITHUB_OUTPUT"
-          echo "docs=$(touches '^(docs-site/|openresto-cli/openapi/|\.github/workflows/ci\.yml$)')" >> "$GITHUB_OUTPUT"
+          echo "backend=$(touches '^(BookingProApi(\.Core|\.Infrastructure|\.Tests)?/|tools/|bookingpro\.sln$|Directory\.Build\.props$|\.editorconfig$|\.github/workflows/ci\.yml$)')" >> "$GITHUB_OUTPUT"
+          echo "frontend=$(touches '^(bookingpro-frontend/|nginx(-vps)?/|\.editorconfig$|\.github/workflows/ci\.yml$)')" >> "$GITHUB_OUTPUT"
+          echo "docs=$(touches '^(docs-site/|bookingpro-cli/openapi/|\.github/workflows/ci\.yml$)')" >> "$GITHUB_OUTPUT"
 
   frontend:
     name: Frontend CI
@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -66,7 +66,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: openresto-frontend/package-lock.json
+          cache-dependency-path: bookingpro-frontend/package-lock.json
 
       - name: Install Dependencies
         run: npm ci
@@ -88,7 +88,7 @@ jobs:
         continue-on-error: true
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          file: openresto-frontend/coverage/lcov.info
+          file: bookingpro-frontend/coverage/lcov.info
           flag-name: frontend
           parallel: true
           fail-on-error: false
@@ -98,7 +98,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: frontend-coverage
-          path: openresto-frontend/coverage/
+          path: bookingpro-frontend/coverage/
 
   # Frontend CI's test run is the iOS half: jest-expo's default preset sets
   # haste.defaultPlatform to ios, so on its own it never executes the Android branch of a
@@ -111,7 +111,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -121,7 +121,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: openresto-frontend/package-lock.json
+          cache-dependency-path: bookingpro-frontend/package-lock.json
 
       - name: Install Dependencies
         run: npm ci
@@ -136,7 +136,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -146,7 +146,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: openresto-frontend/package-lock.json
+          cache-dependency-path: bookingpro-frontend/package-lock.json
 
       - name: Install Dependencies
         run: npm ci
@@ -169,7 +169,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -179,7 +179,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: openresto-frontend/package-lock.json
+          cache-dependency-path: bookingpro-frontend/package-lock.json
 
       - name: Install Dependencies
         run: npm ci
@@ -233,7 +233,7 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      # The API reference renders openresto-cli/openapi/v1.json, so this also fails when the
+      # The API reference renders bookingpro-cli/openapi/v1.json, so this also fails when the
       # committed contract stops parsing.
       - name: Build
         run: npm run build
@@ -281,7 +281,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: openresto-cli/package-lock.json
+          cache-dependency-path: bookingpro-cli/package-lock.json
 
       - name: Restore Dependencies
         run: dotnet restore
@@ -291,25 +291,25 @@ jobs:
 
       - name: Regenerate OpenAPI document
         working-directory: tools/OpenApiExport
-        run: dotnet run --no-build --configuration Release -- ../../openresto-cli/openapi/v1.json
+        run: dotnet run --no-build --configuration Release -- ../../bookingpro-cli/openapi/v1.json
 
       - name: Install CLI Dependencies
-        working-directory: openresto-cli
+        working-directory: bookingpro-cli
         run: npm ci
 
       - name: Regenerate CLI transport types
-        working-directory: openresto-cli
+        working-directory: bookingpro-cli
         run: npm run generate:types
 
       # Same shape as the frontend's Route Manifest job: the committed file is the source of
       # truth, and this job's only job is to prove `dotnet build` + the type generator still
       # reproduce it byte-for-byte. A diff here means someone changed an API shape without
-      # regenerating openresto-cli/openapi/v1.json and src/generated/api.d.ts.
+      # regenerating bookingpro-cli/openapi/v1.json and src/generated/api.d.ts.
       - name: Check for drift
         run: |
-          if ! git diff --exit-code -- openresto-cli/openapi/v1.json openresto-cli/src/generated/api.d.ts; then
-            echo "::error::openresto-cli/openapi/v1.json and/or src/generated/api.d.ts are out of date."
-            echo "Run: dotnet build && (cd tools/OpenApiExport && dotnet run --no-build -- ../../openresto-cli/openapi/v1.json) && (cd openresto-cli && npm run generate:types)"
+          if ! git diff --exit-code -- bookingpro-cli/openapi/v1.json bookingpro-cli/src/generated/api.d.ts; then
+            echo "::error::bookingpro-cli/openapi/v1.json and/or src/generated/api.d.ts are out of date."
+            echo "Run: dotnet build && (cd tools/OpenApiExport && dotnet run --no-build -- ../../bookingpro-cli/openapi/v1.json) && (cd bookingpro-cli && npm run generate:types)"
             exit 1
           fi
 
@@ -338,7 +338,7 @@ jobs:
           dotnet test --no-build --configuration Release --verbosity normal
           --logger "trx;LogFileName=test-results.trx"
           --collect:"XPlat Code Coverage"
-          --settings OpenRestoApi.Tests/coverlet.runsettings
+          --settings BookingProApi.Tests/coverlet.runsettings
           --results-directory TestResults
 
       - name: Install ReportGenerator
@@ -414,8 +414,8 @@ jobs:
 
       - name: Patch backend env file for CI
         run: |
-          sed -i 's|CONNECTION_STRING=.*|CONNECTION_STRING=Data Source=/tmp/openresto.db|' \
-            ./OpenRestoApi/.env.docker
+          sed -i 's|CONNECTION_STRING=.*|CONNECTION_STRING=Data Source=/tmp/bookingpro.db|' \
+            ./BookingProApi/.env.docker
 
       - name: Build all containers
         run: docker compose build
@@ -538,8 +538,8 @@ jobs:
 
       - name: Patch backend env file for CI
         run: |
-          sed -i 's|CONNECTION_STRING=.*|CONNECTION_STRING=Data Source=/tmp/openresto.db|' \
-            ./OpenRestoApi/.env.docker
+          sed -i 's|CONNECTION_STRING=.*|CONNECTION_STRING=Data Source=/tmp/bookingpro.db|' \
+            ./BookingProApi/.env.docker
 
       - name: Build all containers
         run: docker compose build
@@ -581,20 +581,20 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: openresto-frontend/package-lock.json
+          cache-dependency-path: bookingpro-frontend/package-lock.json
 
       - name: Install Frontend Dependencies
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
         run: npm ci
 
       - name: Install Playwright Browsers
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
         run: npx playwright install --with-deps chromium webkit
 
       - name: Run Playwright Smoke Tests
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
         env:
-          ADMIN_EMAIL: admin@openresto.com
+          ADMIN_EMAIL: admin@bookingpro.com
           ADMIN_PASSWORD: change-me-before-use
         run: npm run test:e2e:smoke
 
@@ -603,7 +603,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report-smoke
-          path: openresto-frontend/playwright-report/
+          path: bookingpro-frontend/playwright-report/
           if-no-files-found: ignore
 
       - name: Show container logs on failure
@@ -625,8 +625,8 @@ jobs:
 
       - name: Patch backend env file for CI
         run: |
-          sed -i 's|CONNECTION_STRING=.*|CONNECTION_STRING=Data Source=/tmp/openresto.db|' \
-            ./OpenRestoApi/.env.docker
+          sed -i 's|CONNECTION_STRING=.*|CONNECTION_STRING=Data Source=/tmp/bookingpro.db|' \
+            ./BookingProApi/.env.docker
 
       - name: Build all containers
         run: docker compose build
@@ -668,20 +668,20 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: openresto-frontend/package-lock.json
+          cache-dependency-path: bookingpro-frontend/package-lock.json
 
       - name: Install Frontend Dependencies
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
         run: npm ci
 
       - name: Install Playwright Browsers
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
         run: npx playwright install --with-deps chromium webkit
 
       - name: Run Playwright Extensive Tests
-        working-directory: openresto-frontend
+        working-directory: bookingpro-frontend
         env:
-          ADMIN_EMAIL: admin@openresto.com
+          ADMIN_EMAIL: admin@bookingpro.com
           ADMIN_PASSWORD: change-me-before-use
         run: npm run test:e2e:extensive
 
@@ -690,7 +690,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report-extensive
-          path: openresto-frontend/playwright-report/
+          path: bookingpro-frontend/playwright-report/
           if-no-files-found: ignore
 
       - name: Show container logs on failure

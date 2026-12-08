@@ -2,7 +2,7 @@
 /**
  * `npm run dev:native` — the dev stack addressed the way a phone can reach it.
  *
- * `npm run dev` is for a browser on this machine, so `openresto-frontend/.env` points the
+ * `npm run dev` is for a browser on this machine, so `bookingpro-frontend/.env` points the
  * app at `http://localhost:8080`. In Expo Go `localhost` is the phone, so the app resolves
  * it to itself, reaches no API at all, and fails in whatever way the first request does.
  * This resolves the machine's LAN address instead and hands it to Metro, which bakes
@@ -22,7 +22,7 @@ import {
   HOST_ENV,
   pickLanAddress,
   probeRouteAddress,
-} from "../openresto-frontend/scripts/lib/expo-go.mjs";
+} from "../bookingpro-frontend/scripts/lib/expo-go.mjs";
 
 /**
  * Address resolution is the frontend's `scripts/lib/expo-go.mjs`, not a second copy here.
@@ -67,7 +67,7 @@ async function main() {
     process.exit(1);
   }
 
-  const port = process.env.OPENRESTO_API_PORT || DEFAULT_API_PORT;
+  const port = process.env.BOOKINGPRO_API_PORT || DEFAULT_API_PORT;
   const apiUrl = `http://${host}:${port}`;
 
   let entry;
@@ -95,8 +95,8 @@ async function main() {
       "api,fe",
       "--prefix-colors",
       "cyan,magenta",
-      "dotnet watch --project OpenRestoApi",
-      "npm run dev --prefix openresto-frontend",
+      "dotnet watch --project BookingProApi",
+      "npm run dev --prefix bookingpro-frontend",
     ],
     { stdio: "inherit", env: { ...process.env, EXPO_PUBLIC_API_URL: apiUrl } },
   );

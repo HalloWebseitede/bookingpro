@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Guests can browse locations, book tables, and look up reservations in a native iOS and Android app in addition to the web. Each restaurant builds and publishes its own app under its own name and Apple/Google developer accounts, pointed at its own OpenResto server. This keeps branding, support, and store reviews under your control. OpenResto provides a configuration generator (`native:init`) that pulls branding from your server.
+Guests can browse locations, book tables, and look up reservations in a native iOS and Android app in addition to the web. Each restaurant builds and publishes its own app under its own name and Apple/Google developer accounts, pointed at its own BookingPro server. This keeps branding, support, and store reviews under your control. BookingPro provides a configuration generator (`native:init`) that pulls branding from your server.
 
 The admin dashboard remains web-only. Opening `/admin/*` inside the native app redirects back to the home screen.
 
@@ -17,7 +17,7 @@ The complete Android workflow at a glance (each step is detailed below):
 
 ```bash
 # In a clone of this repository at the same release as your server
-cd openresto-frontend
+cd bookingpro-frontend
 npm ci
 
 # 1. Generate configuration from your instance
@@ -36,7 +36,7 @@ npx eas-cli submit --platform android
 # 4. Make confirmation emails open the app (optional, after the first build)
 npx eas-cli credentials --platform android      # prints the signing key's SHA-256 fingerprint
 npm run native:init -- --android-fingerprint <fingerprint>
-scp -r native/.well-known/ you@server:/path/to/openresto/well-known/
+scp -r native/.well-known/ you@server:/path/to/bookingpro/well-known/
 ```
 
 Open **Admin → Settings → Native app** on your instance to run automated checks for store readiness and deep links.
@@ -62,20 +62,20 @@ Each build is bound to one server URL. If you change domains later, you must reb
 ## Before you start
 
 - **Public HTTPS server:** Universal Links and iOS App Transport Security require `https`. The generator only permits plain `http` for `localhost`.
-- **Brand icon:** Pick an icon under **Admin → Settings → Brand** so the generator can download both app icons from your server. Without one, OpenResto's default artwork is used, or you can pass custom PNGs in step 1.
-- **Node 24 and matching repo checkout:** Clone the repository at the same release tag as your server (`git clone --branch v2.4.0 https://github.com/HalloWebseitede/bookingpro`). The app version comes from `openresto-frontend/package.json`, so a `v2.4.0` checkout produces version `2.4.0`.
+- **Brand icon:** Pick an icon under **Admin → Settings → Brand** so the generator can download both app icons from your server. Without one, BookingPro's default artwork is used, or you can pass custom PNGs in step 1.
+- **Node 24 and matching repo checkout:** Clone the repository at the same release tag as your server (`git clone --branch v2.4.0 https://github.com/HalloWebseitede/bookingpro`). The app version comes from `bookingpro-frontend/package.json`, so a `v2.4.0` checkout produces version `2.4.0`.
 - **[Expo account](https://expo.dev):** Required for EAS Build. Cloud builds run from any OS; `eas build --local` works on Linux for Android and macOS for iOS.
 - **Developer accounts:** Google Play Console for Android; Apple Developer Program membership for iOS.
 
 ## 1. Generate your configuration
 
 ```bash
-cd openresto-frontend
+cd bookingpro-frontend
 npm ci
 npm run native:init -- --server https://bookings.example.com --bundle-id com.example.bistro
 ```
 
-Choose the bundle ID carefully (typically reverse-DNS based on a domain you own), as it is permanent on both app stores. `native:init` fetches `/api/brand` from your server and writes to `openresto-frontend/native/`:
+Choose the bundle ID carefully (typically reverse-DNS based on a domain you own), as it is permanent on both app stores. `native:init` fetches `/api/brand` from your server and writes to `bookingpro-frontend/native/`:
 
 | File                                     | Purpose                                                                |
 | ---------------------------------------- | ---------------------------------------------------------------------- |
@@ -85,7 +85,7 @@ Choose the bundle ID carefully (typically reverse-DNS based on a domain you own)
 | `.well-known/apple-app-site-association` | iOS Universal Links file (written once `--apple-team-id` is provided)  |
 | `.well-known/assetlinks.json`            | Android App Links file (written once `--android-fingerprint` is provided) |
 
-`openresto-frontend/native/` is gitignored so your identifiers and artwork are never committed, while `.easignore` mirrors `.gitignore` except for `native/` so EAS still uploads it. Back up this folder alongside your `.env`.
+`bookingpro-frontend/native/` is gitignored so your identifiers and artwork are never committed, while `.easignore` mirrors `.gitignore` except for `native/` so EAS still uploads it. Back up this folder alongside your `.env`.
 
 Re-running `native:init` preserves previous values, so you only need to pass newly added flags:
 
@@ -119,7 +119,7 @@ npx eas-cli build --platform android --profile production
 npx eas-cli submit --platform android            # or upload the .aab manually in Play Console
 ```
 
-`eas.json` sets `appVersionSource: "remote"` with `autoIncrement`, so EAS tracks Android `versionCode` remotely rather than in Git. The visible app version matches the OpenResto release you checked out.
+`eas.json` sets `appVersionSource: "remote"` with `autoIncrement`, so EAS tracks Android `versionCode` remotely rather than in Git. The visible app version matches the BookingPro release you checked out.
 
 Both app stores require a **privacy policy URL** before publication. Configure it under **Admin → Settings → Brand** in the **Contact & Website** card; both the guest web footer and the app's About screen link to it.
 
@@ -149,7 +149,7 @@ Confirmation emails link to `https://bookings.example.com/booking-confirmation/<
 Copy `native/.well-known/` to the `well-known/` folder next to your `docker-compose.yml`. The release compose file mounts `./well-known` into nginx, so no image rebuild is needed:
 
 ```bash
-scp -r openresto-frontend/native/.well-known/ you@server:/path/to/openresto/well-known/
+scp -r bookingpro-frontend/native/.well-known/ you@server:/path/to/bookingpro/well-known/
 ```
 
 Verify both files return JSON directly with no HTTP redirect (neither Apple nor Android follows redirects during verification):
@@ -236,20 +236,20 @@ Google Wallet setup spans two consoles. Follow these steps in order:
    GOOGLE_WALLET_SERVICE_ACCOUNT_KEY_PATH=/wallet/google-wallet.json
    ```
 
-No pass class needs to be pre-created in the console: OpenResto embeds the class inline in the signed JWT save link and never calls the Google Wallet API directly.
+No pass class needs to be pre-created in the console: BookingPro embeds the class inline in the signed JWT save link and never calls the Google Wallet API directly.
 
 New Google Wallet issuers start in **demo mode**, where only Google accounts listed as admins, developers, or test accounts on the issuer can save passes (other users receive an error). Request production access in the console before launch. This uses the Wallet Passes API only, so no merchant account, payment details, or bank information is required.
 
 ### Testing Wallet passes from a local clone
 
-When running from source, use configuration key names (`Wallet__Google__IssuerId` instead of `GOOGLE_WALLET_ISSUER_ID`), or add them to `OpenRestoApi/appsettings.Local.json` (loaded automatically when present and excluded by `.gitignore`):
+When running from source, use configuration key names (`Wallet__Google__IssuerId` instead of `GOOGLE_WALLET_ISSUER_ID`), or add them to `BookingProApi/appsettings.Local.json` (loaded automatically when present and excluded by `.gitignore`):
 
 ```json
 {
   "Wallet": {
     "Google": {
       "IssuerId": "3388000000012345678",
-      "ServiceAccountKeyPath": "C:/Users/you/secrets/openresto-wallet.json"
+      "ServiceAccountKeyPath": "C:/Users/you/secrets/bookingpro-wallet.json"
     }
   }
 }
@@ -270,7 +270,7 @@ When running locally over plain HTTP, passes omit the brand logo (logos require 
 **Admin → Settings → Native app** displays server-side status for your mobile builds:
 
 - **Store readiness:** Verifies that the public URL uses HTTPS, a brand icon is selected, a privacy policy URL is set, and both `.well-known` files return the expected content type and structure. Fetches target the server's resolved public URL (brand Website URL → `WEBSITE_URL` → first `CORS_ORIGINS` entry) and are skipped with an explanation if the address is `localhost` or on a private network. Optional Apple and Google Wallet rows report issuer status without failing readiness when unset.
-- **Installed clients:** Displays active client builds by platform, version, last seen, and 7-day/30-day request counts. Native builds send `X-OpenResto-Client: android/1.9.0` on every request; the server stores only aggregated daily counts per platform and version (no device IDs or IPs) for 90 days.
+- **Installed clients:** Displays active client builds by platform, version, last seen, and 7-day/30-day request counts. Native builds send `X-BookingPro-Client: android/1.9.0` on every request; the server stores only aggregated daily counts per platform and version (no device IDs or IPs) for 90 days.
 - **Minimum supported app version:** Blocks older builds with an update-required screen on launch. Leave empty to allow any version.
 - **Build your app:** Shows a pre-filled `native:init` command for your instance.
 
@@ -306,11 +306,11 @@ All variables are optional. Use the `.env` name in your Docker `.env` file, or t
 
 | Path                                            | Committed | Purpose                                                                 |
 | ----------------------------------------------- | --------- | ----------------------------------------------------------------------- |
-| `openresto-frontend/app.config.ts`              | Yes       | Reads `native/app.native.json` when present; unchanged without it       |
-| `openresto-frontend/eas.json`                   | Yes       | EAS build profiles and remote version source                            |
-| `openresto-frontend/.easignore`                 | Yes       | Mirrors `.gitignore` minus `native/`, so EAS uploads your config        |
-| `openresto-frontend/scripts/native-init.mjs`    | Yes       | Native config and asset generator                                       |
-| `openresto-frontend/native/`                    | **No**    | Generated identifiers, icons, and `.well-known` files                   |
+| `bookingpro-frontend/app.config.ts`              | Yes       | Reads `native/app.native.json` when present; unchanged without it       |
+| `bookingpro-frontend/eas.json`                   | Yes       | EAS build profiles and remote version source                            |
+| `bookingpro-frontend/.easignore`                 | Yes       | Mirrors `.gitignore` minus `native/`, so EAS uploads your config        |
+| `bookingpro-frontend/scripts/native-init.mjs`    | Yes       | Native config and asset generator                                       |
+| `bookingpro-frontend/native/`                    | **No**    | Generated identifiers, icons, and `.well-known` files                   |
 | `well-known/` next to your `docker-compose.yml` | **No**    | Served by nginx at `/.well-known/`                                      |
 | `wallet/` next to your `docker-compose.yml`     | **No**    | Mounted read-only into the backend at `/wallet`                         |
 

@@ -18,7 +18,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ENV_FILE="$SCRIPT_DIR/../.env"
-DB="/data/openresto.db"
+DB="/data/bookingpro.db"
 LOG_TAG="reset-admin"
 
 COMPOSE_FILE="$SCRIPT_DIR/../docker-compose.vps.yml"
@@ -56,7 +56,7 @@ if [[ -z "$NEW_PASSWORD" && -f "$ENV_FILE" ]]; then
 fi
 
 if [[ -z "$NEW_EMAIL" ]]; then
-  NEW_EMAIL="admin@openresto.com"
+  NEW_EMAIL="admin@bookingpro.com"
   log "No email supplied or found in .env — defaulting to $NEW_EMAIL"
 fi
 

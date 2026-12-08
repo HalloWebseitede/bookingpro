@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Web push notifications are optional. Without VAPID keys configured, OpenResto runs normally with push toggles hidden or disabled. With VAPID keys configured, you enable:
+Web push notifications are optional. Without VAPID keys configured, BookingPro runs normally with push toggles hidden or disabled. With VAPID keys configured, you enable:
 
 - **Admin notifications:** Subscribed browsers receive alerts for new bookings, cancellations, and capacity warnings.
 - **Guest reminders and waitlist alerts:** Guests can opt in from booking and waitlist screens to receive booking reminders and "table ready" alerts.

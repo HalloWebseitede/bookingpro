@@ -1,0 +1,103 @@
+Summary
+  Generated on: 2026-05-03 - 6:08:54 PM
+  Parser: OpenCover
+  Assemblies: 1
+  Classes: 82
+  Files: 53
+  Line coverage: 57.4%
+  Covered lines: 2266
+  Uncovered lines: 1675
+  Coverable lines: 3941
+  Total lines: 5939
+  Branch coverage: 63.2% (524 of 828)
+  Covered branches: 524
+  Total branches: 828
+  Method coverage: 89% (397 of 446)
+  Full method coverage: 82.9% (370 of 446)
+  Covered methods: 397
+  Fully covered methods: 370
+  Total methods: 446
+
+BookingProApi                                                                  57.4%
+  Microsoft.AspNetCore.OpenApi.Generated                                       0.9%
+  BookingProApi.Controllers.AdminController                                    89.6%
+  BookingProApi.Controllers.AuthController                                      100%
+  BookingProApi.Controllers.AvailabilityController                             76.9%
+  BookingProApi.Controllers.BookingsController                                 85.7%
+  BookingProApi.Controllers.BrandController                                     100%
+  BookingProApi.Controllers.BrandRequest                                        100%
+  BookingProApi.Controllers.BrandResponse                                       100%
+  BookingProApi.Controllers.EmailSettingsController                            91.4%
+  BookingProApi.Controllers.EmailSettingsRequest                                100%
+  BookingProApi.Controllers.EmailSettingsResponse                               100%
+  BookingProApi.Controllers.HoldsController                                    91.6%
+  BookingProApi.Controllers.RestaurantsController                               100%
+  BookingProApi.Core.Application.DTOs.AdminCreateBookingRequest                 100%
+  BookingProApi.Core.Application.DTOs.AdminOverviewDto                          100%
+  BookingProApi.Core.Application.DTOs.AdminUpdateBookingRequest                 100%
+  BookingProApi.Core.Application.DTOs.AvailabilityResponseDto                   100%
+  BookingProApi.Core.Application.DTOs.BookingDetailDto                          100%
+  BookingProApi.Core.Application.DTOs.BookingDto                                100%
+  BookingProApi.Core.Application.DTOs.ChangePasswordRequest                     100%
+  BookingProApi.Core.Application.DTOs.CreateRestaurantRequest                   100%
+  BookingProApi.Core.Application.DTOs.CreateSectionRequest                      100%
+  BookingProApi.Core.Application.DTOs.CreateTableRequest                        100%
+  BookingProApi.Core.Application.DTOs.ExtendBookingRequest                      100%
+  BookingProApi.Core.Application.DTOs.ExtendRestaurantRequest                   100%
+  BookingProApi.Core.Application.DTOs.HoldResponse                              100%
+  BookingProApi.Core.Application.DTOs.LoginRequest                              100%
+  BookingProApi.Core.Application.DTOs.LookupDto                                 100%
+  BookingProApi.Core.Application.DTOs.MessageResponse                           100%
+  BookingProApi.Core.Application.DTOs.PauseRestaurantRequest                    100%
+  BookingProApi.Core.Application.DTOs.PlaceHoldRequest                          100%
+  BookingProApi.Core.Application.DTOs.PvqStatusDto                              100%
+  BookingProApi.Core.Application.DTOs.ResetPasswordRequest                      100%
+  BookingProApi.Core.Application.DTOs.RestaurantDto                             100%
+  BookingProApi.Core.Application.DTOs.SectionDto                                100%
+  BookingProApi.Core.Application.DTOs.SendBookingEmailRequest                   100%
+  BookingProApi.Core.Application.DTOs.SetupPvqRequest                           100%
+  BookingProApi.Core.Application.DTOs.TableDto                                  100%
+  BookingProApi.Core.Application.DTOs.TimeSlotDto                               100%
+  BookingProApi.Core.Application.DTOs.UpdateBookingRequest                      100%
+  BookingProApi.Core.Application.DTOs.UpdateRestaurantRequest                   100%
+  BookingProApi.Core.Application.DTOs.UpdateSectionRequest                      100%
+  BookingProApi.Core.Application.DTOs.UpdateTableRequest                        100%
+  BookingProApi.Core.Application.DTOs.VerifyPvqRequest                          100%
+  BookingProApi.Core.Application.Interfaces.HoldEntry                          87.5%
+  BookingProApi.Core.Application.Interfaces.HoldResult                          100%
+  BookingProApi.Core.Application.Interfaces.SystemClock                         100%
+  BookingProApi.Core.Application.Mappings.BookingMapper                         100%
+  BookingProApi.Core.Application.Services.AdminService                         94.9%
+  BookingProApi.Core.Application.Services.AvailabilityService                  88.4%
+  BookingProApi.Core.Application.Services.BookingService                         95%
+  BookingProApi.Core.Application.Services.BrandService                          100%
+  BookingProApi.Core.Application.Services.EmailSettingsService                  100%
+  BookingProApi.Core.Application.Services.RestaurantManagementService           100%
+  BookingProApi.Core.Domain.AdminCredential                                    88.8%
+  BookingProApi.Core.Domain.Booking                                             100%
+  BookingProApi.Core.Domain.BookingRefGenerator                                 100%
+  BookingProApi.Core.Domain.BrandSettings                                        80%
+  BookingProApi.Core.Domain.EmailSettings                                      87.5%
+  BookingProApi.Core.Domain.Restaurant                                          100%
+  BookingProApi.Core.Domain.Section                                              80%
+  BookingProApi.Core.Domain.Table                                               100%
+  BookingProApi.Extensions.DatabaseExtensions                                  74.1%
+  BookingProApi.Extensions.ServiceCollectionExtensions                         92.5%
+  BookingProApi.Infrastructure.Cookies.CachedBookingEntry                       100%
+  BookingProApi.Infrastructure.Cookies.RecentBookingsCookie                     100%
+  BookingProApi.Infrastructure.Email.CredentialProtector                        100%
+  BookingProApi.Infrastructure.Email.EmailService                               100%
+  BookingProApi.Infrastructure.Holds.HoldService                                100%
+  BookingProApi.Infrastructure.Persistence.AppDbContext                         100%
+  BookingProApi.Infrastructure.Persistence.DbSeeder                             100%
+  BookingProApi.Infrastructure.Persistence.Repositories.BookingRepository       100%
+  BookingProApi.Infrastructure.Persistence.Repositories.RestaurantRepository    100%
+  BookingProApi.Infrastructure.Persistence.Repositories.SectionRepository       100%
+  BookingProApi.Infrastructure.Persistence.Repositories.TableRepository         100%
+  BookingProApi.Infrastructure.Persistence.SqlitePragmaInterceptor                0%
+  BookingProApi.Migrations.AddBookingsTable                                       0%
+  BookingProApi.Migrations.AddRestaurantPauseUntil                                0%
+  BookingProApi.Migrations.AddSectionsAndTables                                   0%
+  BookingProApi.Migrations.AppDbContextModelSnapshot                              0%
+  Program                                                                     85.7%
+  System.Runtime.CompilerServices                                                0%

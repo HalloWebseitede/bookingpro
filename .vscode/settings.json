@@ -1,5 +1,5 @@
 {
-  "jest.rootPath": "openresto-frontend",
+  "jest.rootPath": "bookingpro-frontend",
   "jest.jestCommandLine": "npm test --",
   "files.eol": "\n"
 }

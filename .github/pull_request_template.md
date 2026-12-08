@@ -8,8 +8,8 @@ Closes #
 
 ## Scope
 
-- [ ] API (OpenRestoApi)
-- [ ] Frontend (openresto-frontend)
+- [ ] API (BookingProApi)
+- [ ] Frontend (bookingpro-frontend)
 - [ ] Database migration
 - [ ] Docs / infra
 
@@ -19,7 +19,7 @@ Closes #
 
 ## Testing
 
-- [ ] `OpenRestoApi.Tests` pass locally
+- [ ] `BookingProApi.Tests` pass locally
 - [ ] Frontend tests/build pass locally
 - [ ] CI passes (build, migration-check)
 - [ ] Manually verified the change end-to-end

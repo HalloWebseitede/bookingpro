@@ -3,19 +3,19 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using OpenRestoApi.Core.Application.Interfaces;
-using OpenRestoApi.Core.Domain;
-using OpenRestoApi.Infrastructure.Persistence;
+using BookingProApi.Core.Application.Interfaces;
+using BookingProApi.Core.Domain;
+using BookingProApi.Infrastructure.Persistence;
 // The backend's entry point is a top-level-statements Program.cs, whose compiler-generated class
 // lands in the global namespace regardless of the project's RootNamespace — same reason
 // TestWebAppFactory references it unqualified as `Program`.
 using BackendEntryPoint = Program;
 
-namespace OpenRestoApi.OpenApiExport;
+namespace BookingProApi.OpenApiExport;
 
 /// <summary>
 /// Emits the backend's OpenAPI document to disk (issue #319 Part 1) — the source
-/// <c>openresto-cli</c>'s generated transport types are compiled from, and the file
+/// <c>bookingpro-cli</c>'s generated transport types are compiled from, and the file
 /// <c>ci.yml</c>'s <c>openapi-drift</c> job re-generates and diffs.
 /// <para>
 /// <c>Microsoft.Extensions.ApiDescription.Server</c>'s build-time generation (the first thing
@@ -35,7 +35,7 @@ namespace OpenRestoApi.OpenApiExport;
 /// </summary>
 internal static class Program
 {
-    private const string DefaultRelativeOutputPath = "../../openresto-cli/openapi/v1.json";
+    private const string DefaultRelativeOutputPath = "../../bookingpro-cli/openapi/v1.json";
 
     private static async Task<int> Main(string[] args)
     {
@@ -100,7 +100,7 @@ internal static class Program
 
         builder.UseSetting("Jwt:Key", "openapi-export-tool-signing-key-not-a-real-secret-32ch");
         builder.UseSetting("Cors:Origins", "http://localhost");
-        builder.UseSetting("Admin:Email", "openapi-export@openresto.local");
+        builder.UseSetting("Admin:Email", "openapi-export@bookingpro.local");
         builder.UseSetting("Admin:Password", "openapi-export-tool-bootstrap-password");
     }
 

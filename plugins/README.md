@@ -1,17 +1,17 @@
-# OpenResto Plugins
+# BookingPro Plugins
 
-OpenResto supports out-of-process plugins over two delivery transports:
+BookingPro supports out-of-process plugins over two delivery transports:
 
 1. **Pull-with-lease agents** (`transport: "pull"`): Outbound HTTPS workers that authenticate with a dedicated `X-API-Key` and poll `/api/plugins/v1/self`, `/api/plugins/v1/claim`, and `/api/plugins/v1/result`. Ideal for LAN hardware behind NAT/firewalls (such as thermal receipt printers) without opening inbound ports.
-2. **Signed outbound webhooks** (`transport: "webhook"`): HTTPS endpoints that receive HMAC-SHA256 signed event envelopes (`X-OpenResto-Signature: t=<unix>,v1=<hex>`).
+2. **Signed outbound webhooks** (`transport: "webhook"`): HTTPS endpoints that receive HMAC-SHA256 signed event envelopes (`X-BookingPro-Signature: t=<unix>,v1=<hex>`).
 
 ## Built-in plugins
 
-- **[Receipt Printer](./receipt-printer/README.md)** (`receipt-printer`): Official Go pull agent for printing localized 58 mm / 80 mm reservation tickets to local ESC/POS thermal printers over TCP. Ships in OpenResto's built-in plugin catalog (`Admin → Settings → API & Plugins`).
+- **[Receipt Printer](./receipt-printer/README.md)** (`receipt-printer`): Official Go pull agent for printing localized 58 mm / 80 mm reservation tickets to local ESC/POS thermal printers over TCP. Ships in BookingPro's built-in plugin catalog (`Admin → Settings → API & Plugins`).
 
-## Building & sharing a third-party plugin (`openresto-plugin.json`)
+## Building & sharing a third-party plugin (`bookingpro-plugin.json`)
 
-Any plugin author can publish an `openresto-plugin.json` manifest (`schemaVersion: 1`). Restaurant owners can import it directly in **Admin → Settings → API & Plugins → Import manifest** (paste JSON or upload `.json`), review the requested scopes and PII access, fill in the plugin's declarative configuration form, and install it with one click.
+Any plugin author can publish an `bookingpro-plugin.json` manifest (`schemaVersion: 1`). Restaurant owners can import it directly in **Admin → Settings → API & Plugins → Import manifest** (paste JSON or upload `.json`), review the requested scopes and PII access, fill in the plugin's declarative configuration form, and install it with one click.
 
 ```json
 {
@@ -50,4 +50,4 @@ Any plugin author can publish an `openresto-plugin.json` manifest (`schemaVersio
 - `boolean`
 - `number`
 
-See [`plugins/receipt-printer/openresto-plugin.json`](./receipt-printer/openresto-plugin.json) for the full production example.
+See [`plugins/receipt-printer/bookingpro-plugin.json`](./receipt-printer/bookingpro-plugin.json) for the full production example.

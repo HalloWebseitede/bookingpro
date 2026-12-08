@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-OpenResto includes a native iOS and Android guest app that you build and publish under your own brand and developer accounts. This page summarizes the prerequisites and workflow; see [Publishing the guest app](/guides/native-app/) for exact commands.
+BookingPro includes a native iOS and Android guest app that you build and publish under your own brand and developer accounts. This page summarizes the prerequisites and workflow; see [Publishing the guest app](/guides/native-app/) for exact commands.
 
 A native app is optional. The web app works on phones and can be installed as a PWA from the browser. Build the native app if you want an App Store / Play Store listing, native Wallet pass integration, or confirmation emails that open directly in your app.
 
@@ -13,7 +13,7 @@ A native app is optional. The web app works on phones and can be installed as a 
 
 | Requirement                                        | Notes                                                                                                    |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| A public HTTPS OpenResto server                    | The server URL is baked into the app at build time; see [Which URL goes where](/self-hosting/domains-and-urls/). |
+| A public HTTPS BookingPro server                    | The server URL is baked into the app at build time; see [Which URL goes where](/self-hosting/domains-and-urls/). |
 | A clone of this repository at your server's release | Check out the tag matching your server version (for example, `v2.4.0`).                                  |
 | Node.js and an [Expo](https://expo.dev) account    | Required for EAS Build.                                                                                  |
 | A Google Play developer account                    | Required for Android store distribution.                                                                 |

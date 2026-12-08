@@ -9,7 +9,7 @@ This page covers managing admin accounts, staff roles, API keys, and account rec
 
 ## The first account
 
-When OpenResto starts with an empty database, it creates the initial **Owner** account from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. On subsequent starts, those two environment variables are ignored. Updating `ADMIN_PASSWORD` in `.env` will not change your password; update it under **Settings → Account** or run the recovery script below.
+When BookingPro starts with an empty database, it creates the initial **Owner** account from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. On subsequent starts, those two environment variables are ignored. Updating `ADMIN_PASSWORD` in `.env` will not change your password; update it under **Settings → Account** or run the recovery script below.
 
 Choose a long, unique password, because `/admin` is reachable by anyone who can access your site.
 
@@ -24,7 +24,7 @@ Accounts can be deactivated without deleting them. At least one active Owner mus
 
 ## API keys
 
-Owners can create API keys under **Settings → API Keys** for scripts, integrations, and [`openresto-cli`](https://github.com/HalloWebseitede/bookingpro/tree/main/openresto-cli). Each key inherits the permissions of the user who created it and is restricted to its assigned scopes. See [Calling the API](/api/authentication/).
+Owners can create API keys under **Settings → API Keys** for scripts, integrations, and [`bookingpro-cli`](https://github.com/HalloWebseitede/bookingpro/tree/main/bookingpro-cli). Each key inherits the permissions of the user who created it and is restricted to its assigned scopes. See [Calling the API](/api/authentication/).
 
 ## Locked out
 
@@ -33,7 +33,7 @@ If you are locked out, run `scripts/reset-admin.sh` on the server hosting your c
 Because the script looks for `.env` in its parent directory, download it into a `scripts/` folder inside your install directory:
 
 ```bash
-cd openresto                      # folder containing docker-compose.yml and .env
+cd bookingpro                      # folder containing docker-compose.yml and .env
 mkdir -p scripts
 curl -fsSLo scripts/reset-admin.sh https://raw.githubusercontent.com/HalloWebseitede/bookingpro/main/scripts/reset-admin.sh
 chmod +x scripts/reset-admin.sh

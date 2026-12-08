@@ -1,5 +1,5 @@
 {
-  "name": "openresto-docs",
+  "name": "bookingpro-docs",
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "./dist" },
   "routes": [{ "pattern": "hallo-webseite.de/bookingpro/dokumentation", "custom_domain": true }]

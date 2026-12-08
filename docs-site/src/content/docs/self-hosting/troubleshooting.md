@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Common problems when running OpenResto, and where to look first.
+description: Common problems when running BookingPro, and where to look first.
 sidebar:
   order: 10
 ---
@@ -35,7 +35,7 @@ Check the first error in `docker compose logs backend`:
 
 ## Uploads fail
 
-OpenResto enforces upload size limits of 5 MB for the hero image, 2 MB for location photos, and 10 MB for menu PDFs. The bundled nginx allows requests up to 12 MB. If you run another reverse proxy in front, allow at least 12 MB there too (for example, `client_max_body_size 12M;` in nginx).
+BookingPro enforces upload size limits of 5 MB for the hero image, 2 MB for location photos, and 10 MB for menu PDFs. The bundled nginx allows requests up to 12 MB. If you run another reverse proxy in front, allow at least 12 MB there too (for example, `client_max_body_size 12M;` in nginx).
 
 ## No emails
 

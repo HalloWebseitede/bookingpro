@@ -6,7 +6,7 @@
       "request": "launch",
       "name": "Debug Frontend (Chrome)",
       "url": "http://localhost:8081",
-      "webRoot": "${workspaceFolder}/openresto-frontend",
+      "webRoot": "${workspaceFolder}/bookingpro-frontend",
       "sourceMaps": true
     },
     {
@@ -14,7 +14,7 @@
       "request": "launch",
       "name": "Debug Frontend (Edge)",
       "url": "http://localhost:8081",
-      "webRoot": "${workspaceFolder}/openresto-frontend",
+      "webRoot": "${workspaceFolder}/bookingpro-frontend",
       "sourceMaps": true
     }
   ]

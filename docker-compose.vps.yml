@@ -5,7 +5,7 @@ services:
   backend:
     build:
       context: .
-      dockerfile: OpenRestoApi/Dockerfile
+      dockerfile: BookingProApi/Dockerfile
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - PORT=8080
@@ -13,7 +13,7 @@ services:
       - JWT_KEY=${JWT_KEY}
       - ADMIN_EMAIL=${ADMIN_EMAIL}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
-      - CONNECTION_STRING=${CONNECTION_STRING:-Data Source=/data/openresto.db}
+      - CONNECTION_STRING=${CONNECTION_STRING:-Data Source=/data/bookingpro.db}
       - DATA_PROTECTION_KEYS_PATH=/data/dp-keys
       - Vapid__PublicKey=${VAPID_PUBLIC_KEY}
       - Vapid__PrivateKey=${VAPID_PRIVATE_KEY}
@@ -31,7 +31,7 @@ services:
 
   frontend:
     build:
-      context: ./openresto-frontend
+      context: ./bookingpro-frontend
       dockerfile: Dockerfile
       args:
         - EXPO_PUBLIC_API_URL=/api

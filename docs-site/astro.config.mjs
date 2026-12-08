@@ -6,8 +6,8 @@ export default defineConfig({
   site: "https://hallo-webseite.de/bookingpro/dokumentation",
   integrations: [
     starlight({
-      title: "OpenResto Docs",
-      description: "Documentation for self-hosting and integrating OpenResto, the self-hosted restaurant booking system.",
+      title: "BookingPro Docs",
+      description: "Documentation for self-hosting and integrating BookingPro, the self-hosted restaurant booking system.",
       favicon: "/favicon.svg",
       customCss: ["@fontsource-variable/inter", "./src/styles/theme.css"],
       components: {
@@ -17,8 +17,8 @@ export default defineConfig({
       },
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/HalloWebseitede/bookingpro" },
-        { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/openresto.app/" },
-        { icon: "threads", label: "Threads", href: "https://www.threads.com/@openresto.app" },
+        { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/bookingpro.app/" },
+        { icon: "threads", label: "Threads", href: "https://www.threads.com/@bookingpro.app" },
       ],
       editLink: { baseUrl: "https://github.com/HalloWebseitede/bookingpro/edit/main/docs-site/" },
       // One dark theme in both modes: commands sit on the landing page's ink terminal.
@@ -50,7 +50,7 @@ export default defineConfig({
           {
             base: "api/reference",
             label: "API reference",
-            schema: "../openresto-cli/openapi/v1.json",
+            schema: "../bookingpro-cli/openapi/v1.json",
           },
         ]),
       ],

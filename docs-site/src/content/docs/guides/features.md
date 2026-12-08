@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-This page documents how OpenResto's booking features work along with the API fields, error codes, CLI commands, and settings behind them. See the [changelog](https://github.com/HalloWebseitede/bookingpro/blob/main/CHANGELOG.md) for release history, the [API guide](/api/authentication/) for calling the API, and the [native app guide](/guides/native-app/) for mobile builds, reminders, and Wallet passes.
+This page documents how BookingPro's booking features work along with the API fields, error codes, CLI commands, and settings behind them. See the [changelog](https://github.com/HalloWebseitede/bookingpro/blob/main/CHANGELOG.md) for release history, the [API guide](/api/authentication/) for calling the API, and the [native app guide](/guides/native-app/) for mobile builds, reminders, and Wallet passes.
 
 When the API rejects a request, the JSON response includes a machine-readable `code` field and a localized error `message`.
 
@@ -42,13 +42,13 @@ Date exceptions override the weekly schedule for specific calendar dates without
 - **API field:** `dateExceptions` on the restaurant, an array of `{ date, type, open?, close?, lastBooking? }` with `date` as `yyyy-MM-dd` and times as `HH:mm`.
 - **`PUT` semantics:** `null` leaves existing exceptions unchanged, `[]` clears all exceptions, and any other array replaces the list. Past dates are dropped on save, and duplicate dates are rejected.
 - **Validation error codes:** `restaurant.date_exception_date_invalid`, `restaurant.date_exception_duplicate_date`, `restaurant.date_exception_type_invalid`, `restaurant.date_exception_hours_required` (`specialHours` missing `open` or `close`), and `restaurant.last_booking_outside_hours`.
-- **CLI:** `openresto locations dates list|add|remove`.
+- **CLI:** `bookingpro locations dates list|add|remove`.
 
 ### Schedule conflicts
 
 Editing opening hours, removing an open day, or changing a location's timezone does not modify existing bookings. If upcoming bookings fall outside the new schedule, the Locations page lists them and the dashboard displays the total count. Walk-in-only days do not create conflicts because the location remains open.
 
-- **CLI:** `openresto locations conflicts`.
+- **CLI:** `bookingpro locations conflicts`.
 
 ### Timezone changes
 
@@ -116,7 +116,7 @@ Four optional restaurant fields restrict online guest bookings. Each defaults to
 
 - Availability, holds, and booking creation all enforce these limits.
 - **API (`PUT /api/restaurants/{id}`):** All four fields are always written on update (`null` clears a limit, matching `maxCoversPerSlot`). Out-of-range values return `restaurant.booking_horizon_invalid`, `restaurant.booking_notice_invalid`, or `restaurant.online_party_size_invalid`.
-- **CLI:** `openresto locations update <id> --max-days-ahead 30 --min-notice 120 --min-party 2 --max-party 8` (pass `none` to clear a limit; the command reads the location first so other settings stay unchanged).
+- **CLI:** `bookingpro locations update <id> --max-days-ahead 30 --min-notice 120 --min-party 2 --max-party 8` (pass `none` to clear a limit; the command reads the location first so other settings stay unchanged).
 
 ## Pausing bookings
 
@@ -126,7 +126,7 @@ Pausing closes sittings that **start** inside the pause window (stopping new arr
 - `endOfService` pauses bookings until the end of the current or next service today in the location's timezone (or yesterday's service if it runs past midnight).
 - The response returns `bookingsPausedUntil` (UTC).
 - **Error codes:** `restaurant.pause_request_invalid` (neither or both fields supplied), `restaurant.no_service_left_today` (`400`, when today is closed or service has already ended).
-- **CLI:** `openresto locations pause <id> --rest-of-today`.
+- **CLI:** `bookingpro locations pause <id> --rest-of-today`.
 
 ## Tables and combinable groups
 
@@ -180,16 +180,16 @@ Brand and location settings autosave 800 ms after you stop typing, with a 10-sec
 
 ## Language
 
-OpenResto supports English (`en`), French (`fr`), Spanish (`es`), and German (`de`). Locale resolution checks the visitor's own selection first, then the instance default (`OPENRESTO_DEFAULT_LOCALE` or `Locale:Default`), then English. The native app also follows the device language.
+BookingPro supports English (`en`), French (`fr`), Spanish (`es`), and German (`de`). Locale resolution checks the visitor's own selection first, then the instance default (`BOOKINGPRO_DEFAULT_LOCALE` or `Locale:Default`), then English. The native app also follows the device language.
 
 ## Configuration reference
 
 | Setting                                                                           | Purpose                                                               |
 | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `OPENRESTO_DEFAULT_LOCALE` / `Locale:Default`                                     | Default language (`en`, `fr`, `es`, `de`)                             |
+| `BOOKINGPRO_DEFAULT_LOCALE` / `Locale:Default`                                     | Default language (`en`, `fr`, `es`, `de`)                             |
 | `Audit:RetentionDays`                                                             | Days to retain activity log entries (default `365`)                   |
 | `GuestPush__ReminderLeadHours`                                                    | Reminder lead times before a booking, in hours (default `24,2`)       |
 | `Wallet__Apple__*`, `Wallet__Google__*`                                           | Wallet pass issuer settings; see [native app guide](/guides/native-app/) |
 | `Vapid__*`                                                                        | Web Push keys for admin notifications and browser reminders           |
-| `OPENRESTO_CLI_PACKAGE_URL`, `OPENRESTO_API_DOCS_URL`, `OPENRESTO_REPOSITORY_URL` | Outbound links on the API Keys screen (for forks)                     |
+| `BOOKINGPRO_CLI_PACKAGE_URL`, `BOOKINGPRO_API_DOCS_URL`, `BOOKINGPRO_REPOSITORY_URL` | Outbound links on the API Keys screen (for forks)                     |
 | `WEBSITE_URL`                                                                     | Public URL used in email links when not set in brand settings         |

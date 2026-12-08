@@ -45,7 +45,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ENV_FILE="$SCRIPT_DIR/../.env"
 GENERATOR="$SCRIPT_DIR/demo_data.py"
-DB="/data/openresto.db"
+DB="/data/bookingpro.db"
 LOG_TAG="purge-bookings"
 
 COMPOSE_FILE="$SCRIPT_DIR/../docker-compose.vps.yml"

@@ -89,14 +89,14 @@ Backend über Umgebungsvariablen oder `appsettings.json`:
 | Variable | Bedeutung | Standard |
 |---|---|---|
 | `JWT_KEY` | JWT-Signaturschlüssel, mindestens 32 Zeichen | Dev-Key in appsettings |
-| `CONNECTION_STRING` | SQLite-Verbindung | `Data Source=./openresto.db` |
+| `CONNECTION_STRING` | SQLite-Verbindung | `Data Source=./bookingpro.db` |
 | `CORS_ORIGINS` | Erlaubte Origins, kommasepariert | localhost-Ports |
 | `Admin:Email` | E-Mail des ersten Admins | siehe appsettings |
 | `Admin:Password` | Passwort des ersten Admins | siehe appsettings |
 
-Optionale Integrations aktivieren sich, sobald konfiguriert: Apple- und Google-Wallet-Pässe (`Wallet__Apple__*`, `Wallet__Google__*`) und Buchungserinnerungen (`Vapid__*` bzw. EAS-Projekt nativ) blenden ihre Buttons aus, solange ungesetzt. Lokale Entwicklungs­settings gehören in `OpenRestoApi/appsettings.Local.json` (wird automatisch geladen, per `.gitignore` ignoriert).
+Optionale Integrations aktivieren sich, sobald konfiguriert: Apple- und Google-Wallet-Pässe (`Wallet__Apple__*`, `Wallet__Google__*`) und Buchungserinnerungen (`Vapid__*` bzw. EAS-Projekt nativ) blenden ihre Buttons aus, solange ungesetzt. Lokale Entwicklungs­settings gehören in `BookingProApi/appsettings.Local.json` (wird automatisch geladen, per `.gitignore` ignoriert).
 
-Für Forks mit eigener Doku, eigenem CLI oder eigenem Repo: die drei Links im Adminbereich lassen sich per `OPENRESTO_CLI_PACKAGE_URL`, `OPENRESTO_API_DOCS_URL` und `OPENRESTO_REPOSITORY_URL` (bzw. `Links:CliPackage`, `Links:ApiDocs`, `Links:Repository`) überschreiben.
+Für Forks mit eigener Doku, eigenem CLI oder eigenem Repo: die drei Links im Adminbereich lassen sich per `BOOKINGPRO_CLI_PACKAGE_URL`, `BOOKINGPRO_API_DOCS_URL` und `BOOKINGPRO_REPOSITORY_URL` (bzw. `Links:CliPackage`, `Links:ApiDocs`, `Links:Repository`) überschreiben.
 
 Frontend:
 
@@ -115,10 +115,10 @@ SMTP-Zugang im Dashboard hinterlegen. Bestätigungs-, Änderungs- und Storno-Mai
 dotnet test
 
 # Frontend (Jest, Coverage-Ziel 100 %)
-cd openresto-frontend && npm test
+cd bookingpro-frontend && npm test
 
 # Mit Coverage-Report
-cd openresto-frontend && npm test -- --coverage
+cd bookingpro-frontend && npm test -- --coverage
 ```
 
 E2E-Tests mit Playwright laufen gegen den Docker-Stack. Der Übersetzungs-Parity-Test erzwingt, dass alle fünf Sprachen identische Key-Mengen haben.
@@ -126,7 +126,7 @@ E2E-Tests mit Playwright laufen gegen den Docker-Stack. Der Übersetzungs-Parity
 ## Backup, Restore und Upgrade
 
 1. Stack stoppen (`docker compose stop`)
-2. SQLite-Datenbank (`openresto.db`) und Bilderverzeichnis kopieren
+2. SQLite-Datenbank (`bookingpro.db`) und Bilderverzeichnis kopieren
 3. Backup immer an einem Ort ablegen, der nicht im gleichen Ordner wie die Produktivdaten liegt
 
 Upgrade: Backup ziehen, dann `docker compose pull && docker compose up -d`. Migrationen laufen automatisch. Nach jedem Upgrade einmal komplett durchklicken und Fehlerlog prüfen.
@@ -144,12 +144,12 @@ Upgrade: Backup ziehen, dann `docker compose pull && docker compose up -d`. Migr
 
 | Ordner | Inhalt |
 |---|---|
-| `OpenRestoApi` | ASP.NET-Core-API (Controller, Konfiguration,http) |
-| `OpenRestoApi.Core` / `OpenRestoApi.Domain` | Geschäftslogik und Domänenmodell |
-| `OpenRestoApi.Infrastructure` | Persistenz, E-Mail-Versand, Seeder |
-| `OpenRestoApi.Tests` | Backend-Tests |
-| `openresto-frontend` | Expo-App (Gäste + Admin), i18n, Theme, Tests |
-| `openresto-cli` | Kommandozeilenwerkzeug für die Admin-API |
+| `BookingProApi` | ASP.NET-Core-API (Controller, Konfiguration,http) |
+| `BookingProApi.Core` / `BookingProApi.Domain` | Geschäftslogik und Domänenmodell |
+| `BookingProApi.Infrastructure` | Persistenz, E-Mail-Versand, Seeder |
+| `BookingProApi.Tests` | Backend-Tests |
+| `bookingpro-frontend` | Expo-App (Gäste + Admin), i18n, Theme, Tests |
+| `bookingpro-cli` | Kommandozeilenwerkzeug für die Admin-API |
 | `nginx` / `nginx-vps` | Reverse-Proxy-Konfigurationen |
 | `plugins` | Plugin-Beispiele |
 | `docs-site` | Dokumentationsseiten |

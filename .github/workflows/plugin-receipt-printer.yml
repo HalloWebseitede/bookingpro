@@ -39,13 +39,13 @@ jobs:
       - name: Stage Linux binaries and previews
         run: |
           mkdir -p /tmp/receipt-printer-artifacts
-          cp /tmp/agent-linux-amd64 /tmp/receipt-printer-artifacts/openresto-print-agent-linux-amd64
-          cp /tmp/agent-linux-arm64 /tmp/receipt-printer-artifacts/openresto-print-agent-linux-arm64
+          cp /tmp/agent-linux-amd64 /tmp/receipt-printer-artifacts/bookingpro-print-agent-linux-amd64
+          cp /tmp/agent-linux-arm64 /tmp/receipt-printer-artifacts/bookingpro-print-agent-linux-arm64
           /tmp/agent-linux-amd64 --preview 80 > /tmp/receipt-printer-artifacts/receipt-80.html
           /tmp/agent-linux-amd64 --preview 58 > /tmp/receipt-printer-artifacts/receipt-58.html
-          cp config.example.json openresto-plugin.json systemd/openresto-print-agent.service /tmp/receipt-printer-artifacts/
+          cp config.example.json bookingpro-plugin.json systemd/bookingpro-print-agent.service /tmp/receipt-printer-artifacts/
           cd /tmp/receipt-printer-artifacts
-          sha256sum openresto-print-agent-linux-* > SHA256SUMS
+          sha256sum bookingpro-print-agent-linux-* > SHA256SUMS
       - uses: actions/upload-artifact@v7
         with:
           name: receipt-printer-plugin-artifacts

@@ -1,0 +1,12 @@
+# The build context is the repo root, because the API spans four project folders.
+# Send only those.
+*
+!BookingProApi/
+!BookingProApi.Core/
+!BookingProApi.Domain/
+!BookingProApi.Infrastructure/
+**/bin
+**/obj
+**/*.db
+**/*.db-shm
+**/*.db-wal

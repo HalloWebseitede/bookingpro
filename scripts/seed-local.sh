@@ -16,7 +16,7 @@
 #
 # Usage:
 #   bash scripts/seed-local.sh
-#   bash scripts/seed-local.sh --db /path/to/openresto.db
+#   bash scripts/seed-local.sh --db /path/to/bookingpro.db
 #   bash scripts/seed-local.sh --config-only        # no bookings
 #   bash scripts/seed-local.sh --bookings-only      # leave config alone
 #   bash scripts/seed-local.sh --seed 42            # reproducible dataset
@@ -25,7 +25,7 @@
 #   bash scripts/seed-local.sh --dry-run            # print the SQL, touch nothing
 #
 # Location images, the hero image and menu PDFs are linked from the files that
-# actually exist in the media directory (default OpenRestoApi/wwwroot/media),
+# actually exist in the media directory (default BookingProApi/wwwroot/media),
 # so anything uploaded through the admin UI survives a reseed.
 #
 # Any other flags are forwarded to demo_data.py, e.g.:
@@ -46,7 +46,7 @@ DB_ARG=""
 SECTION="all"
 DRY_RUN=0
 KEEP_ADMIN=0
-MEDIA_DIR="$REPO_ROOT/OpenRestoApi/wwwroot/media"
+MEDIA_DIR="$REPO_ROOT/BookingProApi/wwwroot/media"
 GEN_ARGS=()
 
 while [[ $# -gt 0 ]]; do
@@ -102,18 +102,18 @@ find_db() {
     [[ -f "$DB_ARG" ]] || die "--db path does not exist: $DB_ARG"
     printf '%s\n' "$DB_ARG"; return
   fi
-  if [[ -n "${OPENRESTO_DB:-}" && -f "$OPENRESTO_DB" ]]; then
-    printf '%s\n' "$OPENRESTO_DB"; return
+  if [[ -n "${BOOKINGPRO_DB:-}" && -f "$BOOKINGPRO_DB" ]]; then
+    printf '%s\n' "$BOOKINGPRO_DB"; return
   fi
   local c
   for c in \
-      "$REPO_ROOT/OpenRestoApi/openresto.db" \
-      "$REPO_ROOT/openresto.db" \
-      "$REPO_ROOT/OpenRestoApi/bin/Debug/net10.0/openresto.db"; do
+      "$REPO_ROOT/BookingProApi/bookingpro.db" \
+      "$REPO_ROOT/bookingpro.db" \
+      "$REPO_ROOT/BookingProApi/bin/Debug/net10.0/bookingpro.db"; do
     if [[ -f "$c" ]]; then printf '%s\n' "$c"; return; fi
   done
   local found
-  found="$(find "$REPO_ROOT" -name 'openresto*.db' \
+  found="$(find "$REPO_ROOT" -name 'bookingpro*.db' \
             -not -path '*/node_modules/*' -not -path '*/.git/*' \
             -not -path '*/data/*' 2>/dev/null | head -n1 || true)"
   [[ -n "$found" ]] && { printf '%s\n' "$found"; return; }
@@ -143,7 +143,7 @@ python3 "$GENERATOR" "$SECTION" "${MEDIA_ARGS[@]+"${MEDIA_ARGS[@]}"}" "${GEN_ARG
 SEED_ACCOUNTS=0
 if [[ $KEEP_ADMIN -eq 0 && "$SECTION" != "bookings" ]]; then
   python3 "$GENERATOR" accounts \
-    --settings-file "$REPO_ROOT/OpenRestoApi/appsettings.Development.json" > "$ACCOUNTS_SQL_FILE" \
+    --settings-file "$REPO_ROOT/BookingProApi/appsettings.Development.json" > "$ACCOUNTS_SQL_FILE" \
     || die "could not generate admin accounts — set Admin:Password in appsettings.Development.json, or pass --keep-admin."
   SEED_ACCOUNTS=1
 fi
@@ -155,7 +155,7 @@ if [[ $DRY_RUN -eq 1 ]]; then
   exit 0
 fi
 
-DB="$(find_db)" || die "Could not find openresto.db. Pass --db PATH or set OPENRESTO_DB, or run the API once first."
+DB="$(find_db)" || die "Could not find bookingpro.db. Pass --db PATH or set BOOKINGPRO_DB, or run the API once first."
 
 if [[ -z "$(query "$DB" "SELECT name FROM sqlite_master WHERE type='table' AND name='Restaurants';")" ]]; then
   die "Restaurants table missing in $DB — run the API once so EF migrations create the schema."

@@ -1,11 +1,11 @@
 ---
 title: HTTPS and reverse proxies
-description: Terminate TLS in front of OpenResto, or use the bundled VPS nginx.
+description: Terminate TLS in front of BookingPro, or use the bundled VPS nginx.
 sidebar:
   order: 4
 ---
 
-The release stack serves plain HTTP on `HOST_PORT`. Because admin sign-ins and API keys travel over the connection, always expose OpenResto over HTTPS (TLS). You can terminate TLS either in an external reverse proxy or with the bundled VPS nginx setup.
+The release stack serves plain HTTP on `HOST_PORT`. Because admin sign-ins and API keys travel over the connection, always expose BookingPro over HTTPS (TLS). You can terminate TLS either in an external reverse proxy or with the bundled VPS nginx setup.
 
 ## Option 1: a TLS-terminating proxy in front (recommended)
 

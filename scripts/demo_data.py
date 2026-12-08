@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-demo_data.py — the single source of truth for OpenResto demo/seed data.
+demo_data.py — the single source of truth for BookingPro demo/seed data.
 
 Emits SQL on stdout. Consumers pipe it straight into sqlite3:
 
@@ -55,7 +55,7 @@ from zoneinfo import ZoneInfo
 # one less thing to explain. Do not reuse this generator on an instance where
 # that is not already true.
 
-DEMO_MANAGER_EMAIL = "manager@openresto.com"
+DEMO_MANAGER_EMAIL = "manager@bookingpro.com"
 DEMO_MANAGER_DISPLAY_NAME = "Dee Reynolds"
 
 # ─── Brand ───────────────────────────────────────────────────────────────────
@@ -745,7 +745,7 @@ def resolve_admin_credentials(settings_file):
         email = admin.get("Email") or None
         password = admin.get("Password") or None
 
-    email = email or os.environ.get("ADMIN_EMAIL") or "admin@openresto.com"
+    email = email or os.environ.get("ADMIN_EMAIL") or "admin@bookingpro.com"
     password = password or os.environ.get("ADMIN_PASSWORD")
     if not password:
         raise SystemExit(
@@ -1558,7 +1558,7 @@ def emit_audit_entries(ds, bookings, queue, now_utc):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Emit OpenResto demo-data SQL on stdout.")
+    p = argparse.ArgumentParser(description="Emit BookingPro demo-data SQL on stdout.")
     p.add_argument(
         "section",
         choices=["config", "bookings", "media", "accounts", "all"],
