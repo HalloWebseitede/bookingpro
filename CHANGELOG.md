@@ -10,6 +10,10 @@ How each feature behaves, its API fields and its error codes are in
 
 ## [Unreleased]
 
+### Changed
+
+- Comprehensive rebranding from OpenResto to BookingPro: folder names (`bookingpro-frontend`, `bookingpro-cli`), .NET projects (`BookingProApi*`), environment variables, CI workflows, Docker Compose and the PWA manifest. Visual identity switched to the blue palette, German is the default locale, Impressum and Datenschutzerklärung are built in. Licensing: `Copyright (c) 2026 Enrico Fischer (Hallo-Webseite.de)`.
+
 ## [2.8.0] - 2026-12-02
 
 ### Added
