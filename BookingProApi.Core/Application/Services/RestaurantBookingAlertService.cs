@@ -18,8 +18,13 @@ public sealed class RestaurantBookingAlertService(
     BrandService brandService,
     IRestaurantRepository restaurantRepository,
     IBookingRepository bookingRepository,
-    ILogger<RestaurantBookingAlertService> logger) : IRestaurantBookingAlertService
+    ILogger<RestaurantBookingAlertService> logger,
+    IMessagingHubClient? messagingHub = null,
+    MessagingHubOptions? messagingHubOptions = null) : IRestaurantBookingAlertService
 {
+    private readonly IMessagingHubClient? _messagingHub = messagingHub;
+    private readonly MessagingHubOptions? _messagingHubOptions = messagingHubOptions;
+
     public Task SendBookingCreatedAsync(Booking booking)
         => SendAsync(booking, RestaurantAlertKind.Created);
 
@@ -29,6 +34,7 @@ public sealed class RestaurantBookingAlertService(
     private async Task SendAsync(Booking booking, RestaurantAlertKind kind)
     {
         string? recipient = null;
+        Restaurant? restaurant = null;
         try
         {
             EmailSettings? settings = await emailSettingsService.GetAsync();
@@ -40,7 +46,7 @@ public sealed class RestaurantBookingAlertService(
             // The worker runs after the request that took the booking has finished, so the
             // entity it was handed may carry no navigation properties; the stored row does.
             booking = await bookingRepository.GetByIdAsync(booking.Id) ?? booking;
-            Restaurant? restaurant = booking.Restaurant ?? await restaurantRepository.GetByIdAsync(booking.RestaurantId);
+            restaurant = booking.Restaurant ?? await restaurantRepository.GetByIdAsync(booking.RestaurantId);
             if (restaurant is null)
             {
                 return;
@@ -65,6 +71,33 @@ public sealed class RestaurantBookingAlertService(
         {
             logger.LogWarning(ex, "[Alert] Booking alert email failed for ref {Ref}", booking.BookingRef);
             await RecordFailureAsync(booking, recipient, ex);
+        }
+
+        await TrySendSmsAlertAsync(booking, restaurant, kind);
+    }
+
+    /// <summary>
+    /// Additional SMS alert to the location's own phone number when the MessagingHub
+    /// integration is configured. Best-effort: never raises, only logs; a missing
+    /// phone number or client is a silent skip, exactly like absent email settings.
+    /// </summary>
+    private async Task TrySendSmsAlertAsync(Booking booking, Restaurant restaurant, RestaurantAlertKind kind)
+    {
+        string? phone = restaurant.PhoneNumber;
+        if (_messagingHub == null || _messagingHubOptions is not { Enabled: true }
+            || string.IsNullOrWhiteSpace(_messagingHubOptions.ApiKey) || string.IsNullOrWhiteSpace(phone))
+        {
+            return;
+        }
+
+        string text = BookingSmsTexts.For(kind, restaurant, booking);
+        try
+        {
+            await _messagingHub.SendSmsAsync(phone, text, $"alert-{booking.BookingRef}");
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "[Alert] Booking alert SMS failed for ref {Ref} to {Phone}", booking.BookingRef, phone);
         }
     }
 

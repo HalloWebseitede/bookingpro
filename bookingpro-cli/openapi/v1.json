@@ -2235,6 +2235,18 @@
         }
       }
     },
+    "/api/mh/webhook": {
+      "post": {
+        "tags": [
+          "MessagingHubWebhook"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/admin/native-app/status": {
       "get": {
         "tags": [
@@ -7346,6 +7358,9 @@
     },
     {
       "name": "Media"
+    },
+    {
+      "name": "MessagingHubWebhook"
     },
     {
       "name": "NativeApp"
