@@ -444,6 +444,13 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IBookingConfirmationService, BookingProApi.Core.Application.Services.BookingConfirmationService>();
         services.AddScoped<IRestaurantBookingAlertService, BookingProApi.Core.Application.Services.RestaurantBookingAlertService>();
         services.AddScoped<INotificationService, BookingProApi.Core.Application.Services.NotificationService>();
+
+        // MessagingHub integration: bound from the "MessagingHub" config section; disabled by
+        // default so existing deployments behave exactly as before.
+        services.AddOptions<BookingProApi.Core.Application.Interfaces.MessagingHubOptions>()
+            .BindConfiguration(BookingProApi.Core.Application.Interfaces.MessagingHubOptions.SectionName);
+        services.AddHttpClient<BookingProApi.Core.Application.Interfaces.IMessagingHubClient,
+            BookingProApi.Infrastructure.Messaging.MessagingHubClient>();
         // Endpoints come from browsers and guests, so the connection is only ever opened to a
         // public address — see PublicOnlyConnector.
         services.AddHttpClient(BookingProApi.Infrastructure.Notifications.PublicOnlyConnector.HttpClientName)
